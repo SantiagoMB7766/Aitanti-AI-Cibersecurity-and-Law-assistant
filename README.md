@@ -23,6 +23,12 @@ Un único modelo Qwen2.5:3b ejecuta seis llamadas con tareas y esquemas JSON dis
 - [Instrucciones por agente](Instrucciones_agentes.txt) · [Esquemas de intercambio](esquemas_agentes.json) · [Implementación](colmena.py).
 - [Fuentes y caso ficticio](datos_proyecto.json) · [Resolución de referencia](docs/RESOLUCION_REFERENCIA_AL026.md), elaborada con asistencia de IA y pendiente de revisión humana.
 
+## Mesa de revisión y presentación
+
+La aplicación incluye un modo presentación que oculta el formulario sin perder los resultados, un seguimiento del agente activo con tiempo observado y avance de etapas, y tarjetas de entradas/salidas. Es posible inspeccionar un agente anterior mientras sigue la ejecución y volver al seguimiento automático. La **Mesa de negociación** reúne los textos originales, riesgos registrados, referencias y propuestas enlazadas; permite filtrar por severidad y distingue propuestas retiradas y no disponibles de las pendientes de revisión. Es una vista determinista de la evidencia, no un agente nuevo ni un dictamen. No añade llamadas de IA. Los documentos y vídeo académicos anteriores representan su propia revisión histórica.
+
+Para ensayar, seleccionar «Nuevo contrato · en blanco» o «AL-032 · Caso breve ficticio». Se puede editar o importar TXT/JSON; el programa avisa si los resultados visibles pertenecen al expediente anterior. No usar datos de clientes reales.
+
 ## Probarlo en Windows
 
 1. En GitHub, Code → Download ZIP. Extraer todos los archivos. No hace falta Git ni cuenta para descargar el repositorio público.
