@@ -102,3 +102,9 @@ La ejecución [48100140548](https://github.com/SantiagoMB7766/Aitanti-AI-Ciberse
 ## Validación uniforme de JSON
 
 Servidor HTTP, transporte Ollama y respuestas generativas comparten el mismo decodificador estricto. Se rechazan claves duplicadas, números no finitos, Unicode inválido, anidación excesiva y respuestas de transporte superiores a 2 MB. Los fragmentos rechazados con Unicode inválido se escapan para conservar una traza exportable. No se cambia el modelo, su contexto ni los criterios jurídicos. Tres nuevas regresiones verifican estas rutas; no equivalen a nueva inferencia real.
+
+## Sexta inferencia y criterios de cierre
+
+[Resultado real 48102518181](evidencias/historico/REVISION_48102518181.md): seis etapas, seis llamadas sin reintentos, 543,009 s, 11.752 tokens, 5/9 controles observables y 16 ajustes. Recupera la ejecución completa tras la quinta inferencia, pero persisten errores de aplicación y cuatro de cinco propuestas retiradas. Se añaden tres regresiones sobre la falsa comparación con una mensualidad de responsabilidad y la calificación positiva de propuestas retiradas. No se declaran resueltos los errores semánticos ni mejorado el rendimiento antes de evaluar otra inferencia.
+
+Criterios de cierre de la entrega académica: (1) CI de software en verde en la revisión final; (2) repetir el caso AL-026 y los cuatro casos no hostiles, conservar errores y justificar cualquier abstención; (3) contrastar las interpretaciones y propuestas con cláusulas y fuentes, sin convertir la rúbrica en un porcentaje de exactitud; (4) justificar la elección de modelo y distinguir tiempos/tokens medidos de RAM y energía no medidas; (5) sincronizar memoria, diapositivas, guion, vídeo histórico y checklist con evidencias verificadas; (6) cotejar enunciado original del profesor y confirmar integrantes. El objetivo es una entrega académica completa y honesta, no garantizar exactitud jurídica absoluta ni uso profesional sin supervisión.

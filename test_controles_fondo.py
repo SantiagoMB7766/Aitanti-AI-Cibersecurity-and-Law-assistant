@@ -122,6 +122,26 @@ class Tests(unittest.TestCase):
         self.assertTrue(any(n['campo']=='R2.aplicacion' for n in notes))
         self.assertTrue(out['analisis'][2]['incertidumbre'].startswith('Revisión manual'))
 
+    def test_sixth_real_false_monthly_comparison(self):
+        trace=json.loads((ROOT/'evidencias/historico/inferencia_48102518181.json').read_text(encoding='utf-8'))
+        case=trace['expediente'];controls=trace['controles_literales'];stages=trace['resultados']
+        out,notes=screen_stage(1,stages[1],case,stages[:1],controls)
+        self.assertEqual(out['contradicciones'],[])
+        self.assertTrue(any(n['campo'].startswith('contradicciones.') for n in notes))
+        out,notes=screen_stage(2,stages[2],case,stages[:2],controls)
+        self.assertTrue(next(r for r in out['riesgos'] if r['id']=='R5')['motivo'].startswith('Revisión manual'))
+    def test_monthly_price_not_automatically_false(self):
+        from controles_fondo import monthly_cap_comparison
+        case={'clausulas':[{'id':'A','texto':'Precio anual de 12.000 euros.'},{'id':'B','texto':'Mensualidad del precio de 500 euros.'},{'id':'C','texto':'Responsabilidad limitada a una mensualidad.'}]}
+        self.assertFalse(monthly_cap_comparison('Precio anual no coincide con la mensualidad de B.',case,['A','B']))
+        self.assertTrue(monthly_cap_comparison('Precio anual no coincide con la mensualidad de C.',case,['A','C']))
+    def test_sixth_real_summary_withdrawn_proposals(self):
+        trace=json.loads((ROOT/'evidencias/historico/inferencia_48102518181.json').read_text(encoding='utf-8'))
+        stages=trace['resultados']
+        out,notes=screen_stage(5,stages[5],trace['expediente'],stages[:5],trace['controles_literales'])
+        self.assertTrue(out['informe'].startswith('Revisión manual'))
+        self.assertTrue(any('propuestas retiradas' in n['motivo'] for n in notes))
+        self.assertEqual(out['estado'],'pendiente_revision')
     def test_non_target_untouched(self):
         case={'clausulas':[{'id':'A','texto':'Precio 100 euros.'},{'id':'B','texto':'Precio 200 euros.'}]}
         sample={'inventario':[],'contradicciones':[{'clausulas':['A','B'],'motivo':'Precios diferentes'}],'alertas':[]}
