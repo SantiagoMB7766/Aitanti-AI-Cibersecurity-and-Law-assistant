@@ -38,11 +38,21 @@ jobs:
           python test_colmena.py
           python test_evaluar_caso.py
           python test_controles_fondo.py
+          python test_benchmark_casos.py
+          python benchmark_casos.py --caso AL-030 --ejecutar --salida evidencias/validacion-ci
           python test_servidor.py 2>&1 | tee pruebas_http_ci.log
-      - name: Instalar Chromium de pruebas
+      - name: Preparar navegador de pruebas
+        timeout-minutes: 6
         run: |
           python -m pip install playwright==1.51.0
-          python -m playwright install --with-deps chromium
+          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          if [ -n "$browser" ]; then
+            echo "APOLO_CHROMIUM=$browser" >> "$GITHUB_ENV"
+            "$browser" --version | tee entorno_navegador_ci.txt
+          else
+            python -m playwright install --with-deps chromium
+            python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()' > entorno_navegador_ci.txt
+          fi
       - name: Pruebas de interfaz HTTP directa (sin modelo)
         run: python browser_test.py
       - name: Conservar evidencias de CI
@@ -55,7 +65,9 @@ jobs:
             pruebas_colmena.json
             pruebas_http_ci.log
             pruebas_interfaz.json
+            entorno_navegador_ci.txt
             evidencias/*.png
             evidencias/traza_reglas_real.json
+            evidencias/validacion-ci/
           if-no-files-found: warn
           retention-days: 14

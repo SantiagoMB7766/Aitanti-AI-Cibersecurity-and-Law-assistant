@@ -1,0 +1,14 @@
+name: APOLO - Comparativa 7B
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/comparativa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidato:
+    uses: ./.github/workflows/inferencia.yml
+    with:
+      model: qwen2.5:7b

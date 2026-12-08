@@ -10,6 +10,11 @@ on:
       - 'Caso_AL-026.json'
       - 'EJECUTAR_PRUEBA_REAL.py'
       - '.github/workflows/inferencia.yml'
+  workflow_call:
+    inputs:
+      model:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       model:
@@ -22,7 +27,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: apolo-inferencia
+  group: apolo-inferencia-${{ inputs.model || 'qwen2.5:3b' }}
   cancel-in-progress: false
 jobs:
   inference:
@@ -55,6 +60,7 @@ jobs:
           exit 1
       - name: Descargar modelo y registrar entorno
         run: |
+          case "$APOLO_MODEL" in qwen2.5:3b|qwen2.5:7b) ;; *) echo "Modelo no permitido"; exit 1 ;; esac
           ollama pull "$APOLO_MODEL"
           ollama --version
           lscpu > entorno_ci.txt

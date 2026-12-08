@@ -42,16 +42,60 @@ def distinct_terms(case, ids):
 
 
 def exclude_dolo(text):
+    """Recognise only clear, affirmative exceptions to a liability cap.
+
+    This is a conservative screening rule, not interpretation of a contract.
+    Ambiguous or unrecognised drafting is sent to human review.
+    """
     t = norm(text)
-    # Explicit exclusion of the cap is required for this narrow trigger.
-    # A mere mention of dolo or a denial of liability is insufficient.
     if re.search(r'\b(?:incluso|tambien|aun)\s+(?:en\s+caso\s+de\s+)?dolo\b', t):
         return False
+    if re.search(r'\b(?:no\s+(?:se\s+)?respond\w*|exim\w*|renunci\w*|exclu\w*\s+la\s+responsabilidad)\b[^.;]{0,90}\bdolo\b', t):
+        return False
+    if re.search(r'\b(?:salvo|excepto)\b[^.;]{0,65}\b(?:no|sin)\b[^.;]{0,35}\bdolo\b', t):
+        return False
+    # Require the grammatical subject to be the cap, not liability itself.
+    cap = r'\b(?:el\s+(?:limite|tope)|la\s+limitacion)(?:\s+de\s+responsabilidad)?'
+    exception = r'\b(?:salvo|excepto)\s+(?:en\s+caso\s+de\s+)?dolo\b'
     return bool(re.search(
-        r'(?:limite|limitacion|tope)\s+[^.;]{0,80}(?:no\s+(?:se\s+)?aplic|no\s+sera\s+aplic|'
-        r'no\s+opera|no\s+rige|exclu)[^.;]{0,70}\bdolo\b|'
-        r'\b(?:salvo|excepto|sin\s+perjuicio\s+de)\b[^.;]{0,65}\bdolo\b|'
-        r'\bdolo\b[^.;]{0,65}(?:queda\s+fuera|queda\s+excluido|no\s+queda\s+limitad)', t))
+        cap + r'\s+(?:no\s+(?:se\s+)?aplica(?:ra)?|no\s+sera\s+aplicable|no\s+opera|no\s+rige)\s+(?:en\s+caso\s+de\s+|al\s+|a\s+)?dolo\b|'
+        r'\b(?:la\s+)?responsabilidad\b[^.;]{0,70}\bse\s+limita\s+a\b[^.;]{1,100}' + exception + r'|'
+        r'\bdolo\s+(?:queda\s+fuera|queda\s+excluido)\s+del\s+(?:limite|tope)\b', t))
+
+
+def bilateral_price(text):
+    """Client's fictitious written-agreement policy, not a rule of law."""
+    t = norm(text)
+    # Remove explicitly prohibited unilateral changes before checking positives.
+    rest = re.sub(r'\bno\s+(?:se\s+)?(?:podra|podran|puede|pueden)\s+modificar\s+unilateralmente\b', '', t)
+    if re.search(r'\b(?:sin|no\s+(?:se\s+)?(?:exige|exigira|requiere|requerira|necesita|necesitara))\b[^.;]{0,40}\b(?:acuerdo|consentimiento)\b', t):
+        return False
+    return ('unilateralmente' not in rest and bool(re.search(
+        r'\bacuerdo\s+(?:previo\s+)?escrito\s+de\s+ambas\s+partes\b|'
+        r'\bacuerdo\s+de\s+ambas\s+partes\s+por\s+escrito\b|'
+        r'\bconsentimiento\s+escrito\s+de\s+ambas\s+partes\b', t)))
+
+
+def renewal_policy(text):
+    """Require one explicit notice period within the fictional 30-day policy."""
+    t = norm(text)
+    days = re.findall(r'\b(\d+)\s+dias?\b', t)
+    return (len(set(days)) == 1 and 0 < int(days[0]) <= 30
+            and bool(re.search(r'\b(?:aviso|preaviso|antelacion)\b', t))
+            and not bool(re.search(r'\bsin\s+(?:previo\s+)?(?:aviso|preaviso)\b', t)))
+
+
+def processing_policy(text):
+    """Fictional client policy: written agreement before signing, not a blanket GDPR timing rule."""
+    t = norm(text)
+    if re.search(r'\b(?:tras|despues de|posterior a)\s+la\s+firma\b', t):
+        return False
+    return bool(re.search(r'\b(?:anexo|acuerdo|contrato)\b[^.;]{0,120}\b(?:antes de|previo a|previamente a)\s+la\s+firma\b', t))
+
+
+def wrong_source_1255(text):
+    t = norm(text)
+    return bool(re.search(r'\b1255\b[^.;]{0,160}\barbitrio\b', t))
 
 
 def screen_stage(i, raw, case, previous, controls):
@@ -113,20 +157,24 @@ def screen_stage(i, raw, case, previous, controls):
                 quarantine(item, field, 'falta examinar expresamente el dolo de la cláusula original y su alcance.', rid+'.'+field)
             if i == 3 and bad_compare(item['incertidumbre'], ids):
                 quarantine(item, 'incertidumbre', 'la diferencia entre precio y límite no acredita nulidad.', rid+'.incertidumbre')
+            if i == 3 and wrong_source_1255(item[field]):
+                quarantine(item, field, 'la regla sobre el arbitrio de una parte corresponde al art. 1256 CC, no al 1255; revisar pertinencia.', rid+'.'+field)
+            if i == 3 and bool(by_kind['encargo'].intersection(ids)) and 'nula' in norm(item['incertidumbre']) and 'antes de la firma' in norm(item[field]):
+                quarantine(item, 'incertidumbre', 'no deducir nulidad por el momento de firma: distinguir política interna y comienzo del tratamiento.', rid+'.incertidumbre')
     elif i == 4:
         for item in x['propuestas']:
             ids, draft = item['clausulas'], item['redaccion']
             reasons = []
             if bool(by_kind['dolo'].intersection(ids)) and not exclude_dolo(draft):
                 reasons.append('no consta una exclusión explícita del dolo del límite de responsabilidad')
-            if bool(by_kind['renovacion'].intersection(ids)):
-                days = set(re.findall(r'\b(\d+)\s+dias?\b', norm(draft)))
-                if len(days) > 1:
-                    reasons.append('la propuesta mezcla varios plazos de días; verificar el preaviso acordado')
+            if bool(by_kind['renovacion'].intersection(ids)) and not renewal_policy(draft):
+                reasons.append('no consta un único preaviso de hasta 30 días conforme a la política ficticia; negociar y revisar')
+            if bool(by_kind['encargo'].intersection(ids)) and not processing_policy(draft):
+                reasons.append('no consta acuerdo de tratamiento antes de la firma conforme a la política ficticia; revisar también antes del inicio del tratamiento')
             if bad_compare(draft, ids) or bad_compare(item['condiciones'], ids):
                 reasons.append('se confunden precio y límite de responsabilidad')
-            if bool(by_kind['precio_unilateral'].intersection(ids)) and 'unilateralmente' in norm(draft) and 'acuerdo escrito' in norm(draft):
-                reasons.append('se mantiene una facultad unilateral junto con un requisito de acuerdo; aclarar consentimiento')
+            if bool(by_kind['precio_unilateral'].intersection(ids)) and not bilateral_price(draft):
+                reasons.append('no consta acuerdo escrito de ambas partes conforme a la política ficticia; revisar la facultad de modificación')
             if reasons:
                 quarantine(item, 'redaccion', '; '.join(reasons)+'.', item['riesgo']+'.redaccion')
                 item['condiciones'] = 'No utilizar como cláusula contractual; pendiente de revisión humana.'
