@@ -2,16 +2,19 @@
 
 Universidad Francisco de Vitoria · NHAD · caso práctico académico. Despacho ficticio e independiente, sin afiliación con Arceus Legal. Todos los datos son ficticios. El prototipo no presta servicios jurídicos ni firma, envía o aprueba contratos.
 
-## Estado de la entrega (evidencias verificadas hasta PR #15 y tercera validación)
+## Entrega académica final · 8/12/2026
 
-- CI: 109 comprobaciones de software superadas (9 reglas, 38 coordinador, 5 auditoría, 24 controles, 9 evaluador, 4 demostración, 12 HTTP y 8 interfaz). [Ejecución 48112071868](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48112071868). Las pruebas con fixtures no miden calidad jurídica.
-- AL-026: 8/9 ejecuciones 3B completas; la [novena](evidencias/historico/REVISION_48108983439.md) completó seis etapas en 345,318 s, 14.383 tokens, dos reintentos y 8/9 observaciones. Las tres propuestas fueron retiradas; no se acredita exactitud.
-- [Comparativa 3B/7B](evidencias/historico/COMPARATIVA_3B_7B.md): 470,840 frente a 739,722 s; 0/4 frente a 2/4 propuestas no retiradas. Se mantiene 3B por defecto provisionalmente.
-- [Tercera validación de casos](evidencias/historico/validacion_48105206161/REVISION.md): 4/4 no hostiles completos, 25 llamadas, un reintento; AL-030 bloqueado. Segunda validación consecutiva con 4/4. Persisten errores de fondo.
-- [Resolución jurídica de referencia](docs/RESOLUCION_REFERENCIA_AL026.md), elaborada con asistencia de IA y separada de resultados generativos; pendiente de revisión humana.
-- [Demostración histórica](docs/DEMOSTRACION.md): visor de las seis etapas y vídeo de un minuto, con limitaciones explícitas.
-- Memoria DOCX/PDF (12 páginas), presentación PPTX/PDF (13 diapositivas), guion y preguntas de defensa sincronizados con las evidencias anteriores; no representan una inferencia posterior a PR #15.
-- Cierre pendiente: contrastar las nuevas inferencias, revisar el fondo, confirmar los datos académicos del grupo y completar la entrega según el [cotejo NHAD](docs/COTEJO_NHAD.md).
+Los cinco archivos de entrega son:
+
+- [Presentación editable (PPTX)](Presentacion_Apolo_Law_Firm.pptx) y [PDF de 13 diapositivas](Presentacion_Apolo_Law_Firm.pdf).
+- [Memoria editable (DOCX)](Memoria_Apolo_Law_Firm.docx) y [PDF de 9 páginas](Memoria_Apolo_Law_Firm.pdf).
+- [Demostración de 60 segundos en MP4](Demo_APOLO.mp4), reproducción de la décima inferencia real, no ejecución en directo.
+
+Los materiales incluyen los cinco integrantes, las seis fichas de agentes, una captura real de la interfaz, las fuentes y una declaración breve de herramientas. No se incluyen guion oral, preguntas de ensayo, checklist ni manifiesto en el paquete académico. El manifiesto de este repositorio se conserva exclusivamente para verificar integridad en CI.
+
+**Resultados comprobados:** 109 pruebas de software superadas antes del cierre ([CI 48116419685](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48116419685)); 9/10 ejecuciones 3B completas de AL-026. La [décima](evidencias/historico/REVISION_48112277383.md) duró 680,041 s, 14.540 tokens, dos reintentos, 6/9 observaciones de la rúbrica y tres propuestas retiradas. La [traza original](evidencias/historico/inferencia_48112277383.json) se conserva intacta. Las dos últimas validaciones concluidas completaron 4/4 casos no hostiles; la inyección AL-030 se bloqueó. El modelo no garantiza exactitud jurídica. La corrección determinista de cierre se comprueba sobre esa traza archivada, no equivale a otra inferencia.
+
+**Recursos:** [instrucciones de los seis agentes](Instrucciones_agentes.txt), [implementación](colmena.py), [esquemas JSON](esquemas_agentes.json), [visor histórico](Demostracion_AL026.html), [resolución de referencia](docs/RESOLUCION_REFERENCIA_AL026.md), [cotejo académico](docs/COTEJO_NHAD.md). No hay seis cuentas de chatbot: el coordinador ejecuta las etapas automáticamente. La revisión humana y la entrega por correo corresponden al grupo.
 
 El resto de la página conserva la evolución de las pruebas, incluidas las versiones anteriores. No se debe presentar una prueba histórica como resultado de la versión actual.
 

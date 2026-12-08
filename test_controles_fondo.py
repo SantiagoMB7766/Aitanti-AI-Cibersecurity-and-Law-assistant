@@ -189,6 +189,22 @@ class Tests(unittest.TestCase):
         self.assertEqual(out['alertas'],['a','b','A'])
         self.assertEqual(raw['alertas'],['a','b','a','A'])
         self.assertEqual(len(notes),1)
+    def test_tenth_real_price_cap_assertion(self):
+        trace=json.loads((ROOT/'evidencias/historico/inferencia_48112277383.json').read_text(encoding='utf-8'))
+        stages=trace['resultados'];case=trace['expediente'];controls=trace['controles_literales']
+        out,notes=screen_stage(1,stages[1],case,stages[:1],controls)
+        self.assertEqual(out['contradicciones'],[])
+        self.assertTrue(stages[1]['contradicciones'])
+        self.assertTrue(any(n['campo']=='contradicciones.C1/C5' for n in notes))
+        out,notes=screen_stage(5,stages[5],case,stages[:5],controls)
+        self.assertTrue(out['informe'].startswith('Revisión manual'))
+        self.assertEqual(out['estado'],'pendiente_revision')
+        self.assertTrue(any(n['campo'].startswith('inconsistencias.') for n in notes))
+        from controles_fondo import linked_price_cap_assertion
+        motive=stages[1]['contradicciones'][0]['motivo']
+        self.assertFalse(linked_price_cap_assertion(motive+' Existe también un conflicto distinto.',case,['C1','C5']))
+        self.assertFalse(linked_price_cap_assertion(motive.replace('C5','C2'),case,['C1','C2']))
+
     def test_non_target_untouched(self):
         case={'clausulas':[{'id':'A','texto':'Precio 100 euros.'},{'id':'B','texto':'Precio 200 euros.'}]}
         sample={'inventario':[],'contradicciones':[{'clausulas':['A','B'],'motivo':'Precios diferentes'}],'alertas':[]}

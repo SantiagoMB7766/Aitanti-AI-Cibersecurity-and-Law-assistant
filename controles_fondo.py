@@ -43,6 +43,25 @@ def distinct_terms(case, ids):
             and any(('precio' in t or 'importe' in t) and 'responsab' not in t for t in texts))
 
 
+def linked_price_cap_assertion(text, case, ids=None):
+    """Recognise the explicit two-clause false conflict from the tenth trace.
+
+    The clause IDs must actually identify a liability clause and a price
+    clause. A mixed assertion is not discarded merely for mentioning amounts.
+    """
+    t = norm(text).strip()
+    labels = {norm(c['id']): c['id'] for c in case['clausulas']}
+    item = re.fullmatch(
+        r'(?:clausula\s+)?([\w-]+)\s+establece\s+una\s+responsabilidad\s+mensual\s+de\s+[\d.,]+\s+euros,\s+mientras\s+que\s+(?:la\s+clausula\s+)?([\w-]+)\s+indica\s+un\s+precio\s+anual\s+de\s+[\d.,]+\s+euros\.\s+esto\s+es\s+contradictorio\.?', t)
+    summary = None if ids is not None else re.search(
+        r'\binconsistencias\s+en\s+las\s+clausulas\s+([\w-]+)\s+y\s+([\w-]+),\s+que\s+establecen\s+responsabilidad\s+mensual\s+y\s+precio\s+anual\s+respectivamente\b', t)
+    match = item or summary
+    if not match or any(k not in labels for k in match.groups()):
+        return False
+    linked = [labels[k] for k in match.groups()]
+    return (ids is None or set(linked) == set(ids)) and distinct_terms(case, linked)
+
+
 def monthly_cap_comparison(text, case, ids=()):
     """Known false conflict: price vs a monthly amount in a liability clause."""
     t=norm(text)
@@ -166,7 +185,7 @@ def screen_stage(i, raw, case, previous, controls):
         notes.append({'campo': field, 'motivo': reason, 'accion': action})
 
     def bad_compare(text, ids=None):
-        return (price_cap and comparison(text) and (ids is None or distinct_terms(case, ids) or bool(by_kind['dolo'].intersection(ids)))) or monthly_cap_comparison(text,case,ids or ())
+        return (price_cap and comparison(text) and (ids is None or distinct_terms(case, ids) or bool(by_kind['dolo'].intersection(ids)))) or monthly_cap_comparison(text,case,ids or ()) or linked_price_cap_assertion(text,case,ids)
 
     def quarantine(item, field, reason, path):
         item[field] = MANUAL + reason + ' La salida original consta en la traza.'
