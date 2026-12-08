@@ -1,18 +1,18 @@
 APOLO LAW FIRM · COMPROBACIÓN DE ENTREGA
-Estado de evidencias: segunda validación independiente y PR #12, 8/12/2026. Consultar README y Actions para revisiones posteriores.
+Estado de evidencias: tercera validación independiente y PR #15, 8/12/2026. Consultar README y Actions para revisiones posteriores.
 
 [X] Empresa ficticia española, inspiración pública Arceus, sin afiliación.
 [X] Seis agentes, instrucciones independientes, entradas/salidas JSON, una acción de ejecución.
 [X] Integración real con Ollama; modo reglas separado.
 [X] Caso ficticio, corpus BOE/EUR-Lex, fuentes y limitaciones.
 [X] Interfaz, trazas, exportación, control humano, gestión de errores.
-[X] CI de PR #10: 92 comprobaciones de software superadas; no acreditan precisión jurídica.
+[X] CI de PR #15: 109 comprobaciones de software superadas; no acreditan precisión jurídica.
 [X] Capturas reales, demostración histórica de seis etapas y vídeo de 60 s; PPTX/PDF, DOCX/PDF, guiones y documentación disponibles.
 [X] Inferencias generativas reales y comparativa inicial 3B/7B archivadas.
-[X] Cinco expedientes adicionales evaluados dos veces: AL-030 bloqueado; finalización de no hostiles de 1/4 a 4/4. Persisten errores de fondo.
-[X] Sexta inferencia AL-026: seis etapas sin reintentos. [ ] Confirmar inferencias de la revisión final, revisar errores de fondo y justificar modelo definitivo.
+[X] Cinco expedientes adicionales evaluados tres veces: AL-030 bloqueado; finalización de no hostiles 1/4, 4/4 y 4/4. Persisten errores de fondo.
+[X] AL-026: 8/9 ejecuciones 3B completas; novena con 8/9 observaciones y tres propuestas retiradas. [ ] Confirmar inferencias de la revisión final y revisar fondo; elección provisional 3B.
 [X] Tiempos y tokens medidos en runners. [ ] RAM de proceso, GPU y energía no medidos.
-[X] Resolución jurídica de referencia AL-026 separada de las inferencias, pendiente de revisión humana. [ ] Sincronizar memoria y presentación con resultados finales; conservar límites y declaración IA.
+[X] Resolución jurídica de referencia AL-026 separada de las inferencias, pendiente de revisión humana. [X] Memoria, PowerPoint, PDF y defensa sincronizados hasta PR #15 y tercera validación, con declaración IA. [ ] Si se añaden evidencias definitivas, actualizar cifras de nuevo.
 [ ] Cotejar con NHAD_Caso_practico.html (no disponible), especialmente fecha, formato y enlaces.
 [ ] Confirmar integrantes restantes y número de grupo; revisar declaración IA y formato UFV.
 [ ] Ensayar y enviar por el canal oficial del profesor.

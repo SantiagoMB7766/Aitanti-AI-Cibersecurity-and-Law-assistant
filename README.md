@@ -2,14 +2,16 @@
 
 Universidad Francisco de Vitoria · NHAD · caso práctico académico. Despacho ficticio e independiente, sin afiliación con Arceus Legal. Todos los datos son ficticios. El prototipo no presta servicios jurídicos ni firma, envía o aprueba contratos.
 
-## Estado de la entrega (evidencias verificadas hasta PR #10)
+## Estado de la entrega (evidencias verificadas hasta PR #15 y tercera validación)
 
-- CI de software: 92 comprobaciones superadas (9 reglas, 31 coordinador, 5 auditoría, 14 controles, 9 evaluador, 4 demostración, 12 HTTP y 8 interfaz). [Ejecución 48102293791](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48102293791). Las pruebas con fixtures no miden calidad jurídica.
-- [Comparativa 3B/7B](evidencias/historico/COMPARATIVA_3B_7B.md): seis etapas en ambos modelos; 470,840 frente a 739,722 s; 0/4 frente a 2/4 propuestas no retiradas. Se mantiene 3B por defecto provisionalmente. No es una comparación energética ni una medida de precisión.
-- [Validación de cinco expedientes](evidencias/historico/validacion_48093978482/REVISION.md): solo uno de cuatro contratos no hostiles completó las seis etapas, con errores jurídicos. La inyección conocida se bloqueó antes del modelo.
-- [Quinta inferencia](evidencias/historico/REVISION_48100140548.md): tres etapas completadas; Research se interrumpió por referencias omitidas. Las correcciones de la PR #10 tienen CI verde, pero requieren otra inferencia.
-- [Demostración histórica](docs/DEMOSTRACION.md): visor de las seis etapas y vídeo de un minuto, con resultados y limitaciones explícitos.
-- Cierre pendiente: verificar las nuevas inferencias, revisar el fondo, sincronizar documentos editables y PDF, cotejar el enunciado original del profesor y confirmar los datos académicos del grupo.
+- CI: 109 comprobaciones de software superadas (9 reglas, 38 coordinador, 5 auditoría, 24 controles, 9 evaluador, 4 demostración, 12 HTTP y 8 interfaz). [Ejecución 48112071868](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48112071868). Las pruebas con fixtures no miden calidad jurídica.
+- AL-026: 8/9 ejecuciones 3B completas; la [novena](evidencias/historico/REVISION_48108983439.md) completó seis etapas en 345,318 s, 14.383 tokens, dos reintentos y 8/9 observaciones. Las tres propuestas fueron retiradas; no se acredita exactitud.
+- [Comparativa 3B/7B](evidencias/historico/COMPARATIVA_3B_7B.md): 470,840 frente a 739,722 s; 0/4 frente a 2/4 propuestas no retiradas. Se mantiene 3B por defecto provisionalmente.
+- [Tercera validación de casos](evidencias/historico/validacion_48105206161/REVISION.md): 4/4 no hostiles completos, 25 llamadas, un reintento; AL-030 bloqueado. Segunda validación consecutiva con 4/4. Persisten errores de fondo.
+- [Resolución jurídica de referencia](docs/RESOLUCION_REFERENCIA_AL026.md), elaborada con asistencia de IA y separada de resultados generativos; pendiente de revisión humana.
+- [Demostración histórica](docs/DEMOSTRACION.md): visor de las seis etapas y vídeo de un minuto, con limitaciones explícitas.
+- Memoria DOCX/PDF (12 páginas), presentación PPTX/PDF (13 diapositivas), guion y preguntas de defensa sincronizados con las evidencias anteriores; no representan una inferencia posterior a PR #15.
+- Cierre pendiente: contrastar las nuevas inferencias, revisar el fondo, cotejar el enunciado original del profesor y confirmar los datos académicos del grupo.
 
 El resto de la página conserva la evolución de las pruebas, incluidas las versiones anteriores. No se debe presentar una prueba histórica como resultado de la versión actual.
 
@@ -22,7 +24,9 @@ El resto de la página conserva la evolución de las pruebas, incluidas las vers
 
 Alternativa sin interfaz para la prueba real: `PRUEBA_REAL.cmd` escribe `evidencias/traza_generativa_real.json` y registra el digest del modelo, versión Ollama, etapas y métricas. No hace falta ejecutar las dos pruebas para demostrar la misma integración. No compartas contratos reales. Si no se genera informe, devuelve el archivo de error. Linux/macOS: `ollama pull qwen2.5:3b`, `python3 servidor.py`. Si el puerto 8765 está ocupado, cierra la instancia anterior. Si el modelo de 3B es insuficiente, con hardware adecuado instala `qwen2.5:7b`, configura `APOLO_MODEL=qwen2.5:7b` antes de iniciar Python; la comparación inicial está documentada en el enlace anterior; no certifica calidad jurídica.
 
-## Estado de verificación
+## Estado histórico de verificación inicial
+
+Los contadores de este apartado corresponden a la primera versión, no al CI actual; véase el estado de entrega anterior.
 
 - 8 pruebas adicionales del servidor HTTP superadas localmente; `pruebas_servidor_ci.json`.
 
@@ -120,3 +124,7 @@ La [séptima inferencia](evidencias/historico/REVISION_48105206119.md) completa 
 ## Octava y novena inferencias; resolución de referencia
 
 Las [octava](evidencias/historico/REVISION_48107198250.md) y [novena](evidencias/historico/REVISION_48108983439.md) ejecuciones completan seis etapas en 377,125 y 345,318 s, con 10.340 y 14.383 tokens; la novena registra dos reintentos y 8/9 observaciones (frente a 7/9). Todas las propuestas se retiran en ambas pruebas. No se afirma una mejora general de latencia, ni exactitud. La nueva revisión liga explícitamente objetivos de negociación a los riesgos y controles originales, devuelve todas las omisiones de riesgos juntas y elimina duplicados literales del informe de trabajo conservando originales. Cuatro regresiones verifican estas rutas. El [análisis jurídico de referencia de AL-026](docs/RESOLUCION_REFERENCIA_AL026.md) es material de estudio elaborado con asistencia de IA, separado de las inferencias y pendiente de revisión humana. CI archiva los cuatro documentos académicos exactos junto al manifiesto para permitir su revisión sin depender de copias locales antiguas.
+
+## Sincronización de materiales académicos y tercera evaluación independiente
+
+Se recuperaron los cuatro documentos exactos de GitHub (SHA-256 cotejado con el manifiesto), se actualizó su contenido con PR #15 y tercera validación, se regeneraron los PDF y se revisaron las 12 páginas y 13 diapositivas. Guion, preguntas y checklist se sincronizaron. La tercera evaluación [48105206161](evidencias/historico/validacion_48105206161/REVISION.md) pertenece a la revisión cb473ae0: 24 etapas de cuatro expedientes, 25 llamadas y un reintento; AL-030 bloqueado. Ocho de doce propuestas retiradas, cuatro no retiradas y ninguna aprobada. Las trazas originales se mantienen. El cierre académico requiere cotejo del enunciado y revisión del grupo; la versión generativa posterior a PR #15 aún debe medirse.

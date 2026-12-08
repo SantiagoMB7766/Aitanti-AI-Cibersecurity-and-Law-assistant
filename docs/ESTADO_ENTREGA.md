@@ -30,7 +30,7 @@ Fuentes oficiales: [Código Civil](https://www.boe.es/buscar/act.php?id=BOE-A-18
 
 - Aplicación y código: servidor local, seis llamadas generativas y modo reglas separado.
 - Demostración: `Demostracion_AL026.html` y `Demo_Generativa_AL026.mp4` muestran una reproducción histórica, no una inferencia en vivo.
-- Memoria y PowerPoint: las versiones actuales necesitan sincronizarse con esta actualización. No sustituir por copias antiguas ni afirmar que se verificó un documento no inspeccionado.
+- Memoria y PowerPoint: versiones editables y PDF sincronizadas con las evidencias de PR #15 y tercera validación. 12 páginas y 13 diapositivas, renderizadas y revisadas. No se atribuyen resultados a revisiones posteriores.
 - Modelo: 3B como opción ligera provisional; 7B disponible. No se declara superioridad jurídica general de ninguno.
 - Queda pendiente el cotejo del enunciado original del profesor y confirmar los datos académicos del grupo, así como una revisión jurídica humana de las propuestas y la versión final.
 - Declaración de IA: conservar la identificación de ChatGPT en el desarrollo y documentación y Ollama/Qwen en las pruebas; sin marcas de agua ni logotipos ajenos.
@@ -40,3 +40,7 @@ Evidencias: [comparativa](../evidencias/historico/COMPARATIVA_3B_7B.md), [valida
 ## Actualización: octava y novena inferencias
 
 6/6 etapas en ambas; 377,125 s y 345,318 s; 10.340 y 14.383 tokens, 0 y 2 reintentos, 7/9 y 8/9 observaciones. Se retiran todas las propuestas (4/4 y 3/3). No se demuestra una mejora general de coste o precisión. [Octava](../evidencias/historico/REVISION_48107198250.md), [novena](../evidencias/historico/REVISION_48108983439.md). La [resolución de referencia](RESOLUCION_REFERENCIA_AL026.md) permite estudiar los hechos y contrastar las propuestas, sin atribuirla al modelo ni contabilizarla como acierto.
+
+## Tercera validación y materiales sincronizados
+
+[Validación 48105206161](../evidencias/historico/validacion_48105206161/REVISION.md): 4/4 no hostiles completos (24 etapas, 25 llamadas, un reintento), AL-030 bloqueado. Ocho de doce propuestas retiradas; las cuatro restantes no están aprobadas. CI #15: 109 comprobaciones de software. Memoria, presentación, guiones y checklist actualizados hasta estas evidencias. La nueva inferencia de PR #15 y el enunciado del profesor siguen pendientes.
