@@ -6,24 +6,9 @@ import json, threading, webbrowser, uuid, copy, argparse, time, socket, logging
 import colmena
 ROOT=Path(__file__).parent; JOBS={}; LOCK=threading.Lock(); PORT=8765
 
-def _unique_pairs(pairs):
-    obj = {}
-    for key, value in pairs:
-        if key in obj:
-            raise ValueError('Clave JSON duplicada')
-        obj[key] = value
-    return obj
-
-def _reject_constant(_):
-    raise ValueError('Número JSON no finito')
-
 def decode_request(data):
-    """Reject ambiguous JSON, non-finite numbers and invalid Unicode."""
-    value = json.loads(data.decode('utf-8'), object_pairs_hook=_unique_pairs,
-                       parse_constant=_reject_constant)
-    # Also rejects overflow (1e309) and escaped unpaired surrogates.
-    json.dumps(value, ensure_ascii=False, allow_nan=False).encode('utf-8')
-    return colmena.validate_case(value)
+    """Use the same strict decoder at all untrusted JSON boundaries."""
+    return colmena.validate_case(colmena.strict_json(data))
 
 def worker(key, c):
     started = time.monotonic()

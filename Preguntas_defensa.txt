@@ -31,7 +31,7 @@ No podemos afirmarlo de manera general. El art. 1256 impide dejar validez y cump
 Usamos datos ficticios, servidor local, corpus local, sin envío automático. Para uso profesional faltarían controles de acceso, seguridad del dispositivo, retención, análisis de encargados y base jurídica, y evaluación del riesgo. El art. 21 del Estatuto General de la Abogacía y los arts. 5, 28 y 32 del RGPD orientan ese análisis.
 
 11. ¿Cuánto cuesta? ¿Cuánto consume?
-No hay suscripción de API prevista. La descarga inicial, equipo y electricidad tienen coste. Un solo modelo residente y límites de contexto y salida reducen recursos por diseño, La primera inferencia tardó 510,132 s en cuatro vCPU; no se han medido vatios ni memoria del proceso.
+No hay suscripción de API prevista. La descarga inicial, equipo y electricidad tienen coste. Un solo modelo residente y límites de contexto y salida reducen recursos por diseño, La comparativa inicial registró 470,840 s con 3B y 739,722 s con 7B en runners de GitHub. No se han medido vatios ni memoria del proceso; una prueba por modelo no basta para una conclusión energética.
 
 12. ¿Cómo gestionáis una inyección de instrucciones?
 Las instrucciones del sistema separan datos de órdenes. Hay un filtro heurístico que bloquea patrones conocidos, y el modelo no tiene herramientas de envío ni firma. Un ataque novedoso puede pasar el filtro; no garantizamos invulnerabilidad.
@@ -50,3 +50,12 @@ Por el modelo público de revisión contractual comercial, precio fijo y combina
 
 17. ¿Qué mejoraríais para un uso real?
 Validación con corpus autorizado de contratos, medición de sensibilidad/precisión y latencia, pruebas contra ataques variados, control de versiones del corpus, autenticación, permisos, auditoría y revisión legal antes de desplegar.
+
+18. ¿Qué pasó al probar otros contratos?
+En la primera validación, uno de los cuatro contratos no hostiles completó las seis etapas, pero con errores de fondo. Tres se interrumpieron por formato o cobertura y AL-030 se bloqueó antes del modelo. No se pueden contabilizar etapas no ejecutadas como aciertos. La evidencia está archivada en GitHub.
+
+19. ¿Por qué no habéis sustituido 3B por 7B?
+En AL-026, 7B conservó dos de cuatro borradores frente a ninguno de 3B, pero tardó más y también produjo errores. Mantener 3B por defecto es una decisión provisional de recursos. Las propuestas conservadas requieren revisión humana, no son cláusulas aprobadas.
+
+20. ¿Qué se muestra en el vídeo?
+Una reproducción de la tercera inferencia real archivada, no una inferencia en directo. Se muestran salidas originales, controles y errores. La aplicación principal permite ejecutar la colmena con Ollama; el vídeo permite enseñar el flujo dentro del tiempo de clase.

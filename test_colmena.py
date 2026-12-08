@@ -210,6 +210,29 @@ class Tests(unittest.TestCase):
         next(r for r in good['riesgos'] if r['clausulas']==['C2'])['motivo']='Preaviso de 90 días, superior a la política ficticia.'
         screened,notes=screen_stage(2,good,case,prev,m.legal_checks(case))
         self.assertEqual(next(r for r in screened['riesgos'] if r['clausulas']==['C2'])['motivo'],'Preaviso de 90 días, superior a la política ficticia.')
+    def test_duplicate_generated_keys(self):
+        def b(i,c,p,r):
+            if i==0 and not r:
+                return '{"ficha":"primera","ficha":"segunda","faltantes":[],"alertas":[]}',{}
+            return backend(i,c,p,r)
+        x=self.run_case(b=b)
+        self.assertEqual(x['estado'],'pendiente_revision')
+        self.assertIn('duplicada',x['traza'][0]['intentos'][0]['error'])
+        self.assertEqual(len(x['traza'][0]['intentos']),2)
+    def test_reject_ambiguous_json_nested(self):
+        for raw in ('{"x":{"y":1,"y":2}}','{"x":NaN}','{"x":1e309}','{"x":"\\ud800"}','['*1500+'0'+']'*1500):
+            with self.subTest(raw=raw[:40]):
+                with self.assertRaises(ValueError):m.strict_json(raw)
+        self.assertEqual(m.strict_json('{"texto":"á","importe":0}'),{'texto':'á','importe':0})
+    def test_bad_unicode_rejected_trace_serializable(self):
+        def b(i,c,p,r):
+            if i==0 and not r:
+                return '{"ficha":"'+chr(0xd800)+'","faltantes":[],"alertas":[]}',{}
+            return backend(i,c,p,r)
+        x=self.run_case(b=b)
+        self.assertEqual(x['estado'],'pendiente_revision')
+        self.assertTrue(x['traza'][0]['intentos'][0]['fragmento_unicode_escapado'])
+        m.compact(x).encode('utf-8')
     def test_size(self):
         c=copy.deepcopy(C);c['objetivo']='x'*7000;self.assertIn('6.500',self.run_case(c)['error'])
 class Recorder(unittest.TextTestResult):
