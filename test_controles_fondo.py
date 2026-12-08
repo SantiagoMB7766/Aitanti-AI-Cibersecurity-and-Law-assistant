@@ -174,6 +174,21 @@ class Tests(unittest.TestCase):
         self.assertTrue(unchanged_draft('Cláusula A.  Cláusula B.',['Cláusula A.','Cláusula B.']))
         self.assertFalse(unchanged_draft('Cláusula A modificada.',['Cláusula A.']))
         self.assertFalse(unchanged_draft('Mantener: no se acredita un riesgo.',['Cláusula A.']))
+    def test_ninth_qc_duplicate_entries(self):
+        trace=json.loads((ROOT/'evidencias/historico/inferencia_48108983439.json').read_text(encoding='utf-8'))
+        stages=trace['resultados'];raw=stages[5]
+        out,notes=screen_stage(5,raw,trace['expediente'],stages[:5],trace['controles_literales'])
+        self.assertEqual(out['inconsistencias'],list(dict.fromkeys(raw['inconsistencias'])))
+        self.assertEqual(len(raw['inconsistencias'])-len(out['inconsistencias']),2)
+        self.assertTrue(any(n['campo']=='inconsistencias' for n in notes))
+        self.assertEqual(out['estado'],'pendiente_revision')
+    def test_duplicate_entries_keep_distinct_claims(self):
+        raw={'ficha':'Caso','faltantes':[],'alertas':['a','b','a','A']}
+        case={'id':'A','cliente':'A','proveedor':'B','importe':1,'plazo':'1 mes','objetivo':'prueba','clausulas':[]}
+        out,notes=screen_stage(0,raw,case,[],[])
+        self.assertEqual(out['alertas'],['a','b','A'])
+        self.assertEqual(raw['alertas'],['a','b','a','A'])
+        self.assertEqual(len(notes),1)
     def test_non_target_untouched(self):
         case={'clausulas':[{'id':'A','texto':'Precio 100 euros.'},{'id':'B','texto':'Precio 200 euros.'}]}
         sample={'inventario':[],'contradicciones':[{'clausulas':['A','B'],'motivo':'Precios diferentes'}],'alertas':[]}

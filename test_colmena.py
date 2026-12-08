@@ -248,6 +248,19 @@ class Tests(unittest.TestCase):
         self.assertEqual([v['clausula'] for v in facts],['C2'])
         self.assertIn('90 días',facts[0]['hecho'])
         self.assertEqual(len(m.legal_checks(C)),4)
+    def test_drafting_targets_link_multiple_controls(self):
+        path=Path(__file__).parent/'evidencias/historico/inferencia_48108983439.json'
+        trace=json.loads(path.read_text(encoding='utf-8'))
+        case=trace['expediente'];p=trace['resultados'][:4]
+        targets=m.context(4,case,p)['controles']
+        self.assertEqual([(t['clausula'],t['riesgos']) for t in targets],[('C1',['R1']),('C2',['R1']),('C3',['R2']),('C4',['R3'])])
+        self.assertTrue(all(t['objetivo_negociacion'] for t in targets))
+        self.assertIn('30 días',targets[1]['objetivo_negociacion'])
+    def test_aggregate_literal_risk_omissions(self):
+        with self.assertRaises(m.Invalid) as err:
+            m.validate(2,{'riesgos':[],'alertas':[]},C,[])
+        for cid in ('C1 dolo','C2 renovacion','C3 encargo','C4 precio_unilateral'):
+            self.assertIn(cid,str(err.exception))
     def test_size(self):
         c=copy.deepcopy(C);c['objetivo']='x'*7000;self.assertIn('6.500',self.run_case(c)['error'])
 class Recorder(unittest.TextTestResult):
