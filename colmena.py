@@ -67,8 +67,8 @@ SCHEMAS=[
 EXTRA=[
  'Resume hechos originales. Precio anual y límite de responsabilidad son conceptos distintos. Faltantes solo entre id, cliente, proveedor, importe, plazo, objetivo; si están todos, lista vacía. No exijas formalidades no sustentadas.',
  'Incluye cada cláusula exactamente una vez con cita literal completa. Usa controles como guía de tema. Una contradicción requiere textos incompatibles; precio y tope de responsabilidad distintos no constituyen por sí solos contradicción.',
- 'IDs R1, R2... únicos; cubre cada cláusula marcada en controles, incluso encargo. Describe el problema literal (p. ej., dolo, preaviso) y no una supuesta contradicción de importes. Separa ley y política comercial. No cambies cifras ni unidades.',
- 'Para cada riesgo aplica el corpus a la cláusula original, no repitas conclusiones de otros agentes. Explica por qué la fuente es pertinente. Art. 1102: no renunciar a exigir responsabilidad por dolo; art. 28 RGPD: el acuerdo debe regir el tratamiento, no exige siempre anexo antes de firma; art. 1256: examinar arbitrio de una parte. Si falta fuente, lista vacía. Sin formalidades inventadas.',
+ 'IDs R1, R2... únicos. Cubre cada control literal; separa cuestiones distintas (dolo, renovación, encargo, tarifas) en riesgos independientes. Agrupa cláusulas solo si comparten el mismo problema. Describe el problema real sin confundir precio con responsabilidad. Separa ley y política; conserva cifras y unidades.',
+ 'Usa los IDs exactos de riesgos, no su posición. Cada control con fuente no nula exige esa referencia en al menos uno de los IDs de su campo riesgos. Si un riesgo es el único de varios controles, incluye todas sus fuentes requeridas. Aplica las fuentes a las cláusulas originales; distingue los problemas de cada cláusula. CC1102: no renunciar a exigir responsabilidad por dolo. RGPD28: el acuerdo debe regir el tratamiento, no siempre antes de la firma. CC1256: limita el arbitrio de una parte, no autoriza cambios unilaterales. Sin formalidades inventadas.',
  'Una propuesta por riesgo y mismas cláusulas. Si hay límite por dolo, excluir expresamente el dolo de ese límite. Si se negocia preaviso, proponer un único plazo sin contradicción. Cambios de precio por acuerdo de ambas partes, no unilateral. Conserva los demás hechos. Si no puedes redactar con seguridad, revisión manual.',
  'Contrasta riesgos, investigación y propuestas con cláusulas originales y controles. Señala errores de cifras, unidades, plazos, dolo, referencias o formalidades no sustentadas; no repitas conclusiones dudosas como hechos. Resume prioridades; estado pendiente_revision. No autorices firma ni envío.']
 
@@ -121,6 +121,14 @@ def check_schema(x,s,path='$'):
     elif t=='string':
         if not isinstance(x,str) or not x.strip() or ('enum' in s and x not in s['enum']) or len(x)>s.get('maxLength',10000): raise Invalid(path+': texto/valor inválido')
 
+def linked_controls(controls, risks):
+    """Attach the actual risk IDs to each literal control, independent of list order."""
+    by_clause={}
+    for risk in risks:
+        for cid in risk['clausulas']:
+            by_clause.setdefault(cid,[]).append(risk['id'])
+    return [{**control,'riesgos':by_clause.get(control['clausula'],[])} for control in controls]
+
 def validate(i,x,c,prev):
     check_schema(x,SCHEMAS[i]); clauses={v['id']:v['texto'] for v in c['clausulas']}
     def ids_ok(ids):
@@ -149,10 +157,14 @@ def validate(i,x,c,prev):
         risks={v['id']:v for v in prev[2]['riesgos']}; items=x['analisis' if i==3 else 'propuestas']; found=[v['riesgo'] for v in items]
         if len(found)!=len(set(found)) or set(found)!=set(risks): raise Invalid('No se han cubierto exactamente los riesgos anteriores')
         if i==3:
-            for control in legal_checks(c):
-                source=control['fuente']; cid=control['clausula']
-                if source and not any(cid in risks[v['riesgo']]['clausulas'] and source in v['referencias'] for v in items):
-                    raise Invalid('Fuente pertinente omitida: '+cid+' '+source)
+            refs={v['riesgo']:set(v['referencias']) for v in items}
+            missing=[]
+            for control in linked_controls(legal_checks(c),list(risks.values())):
+                source=control['fuente']
+                if source and not any(source in refs[rid] for rid in control['riesgos']):
+                    missing.append(control['clausula']+' '+source+' ('+'/'.join(control['riesgos'])+')')
+            if missing:
+                raise Invalid('Fuente pertinente omitida: '+'; '.join(missing))
         if i==4:
             for v in items:
                 ids_ok(v['clausulas'])
@@ -173,7 +185,7 @@ def context(i,c,p):
     links=[{k:v[k] for k in ('id','clausulas','nivel','naturaleza')} for v in risks]
     corpus=[{k:v[k] for k in ('id','text')} for v in SOURCES]
     if i==3:
-        return {'riesgos':links,'clausulas_originales':clauses,'fuentes':corpus,'politica':POLICY,'controles':controls}
+        return {'riesgos':links,'clausulas_originales':clauses,'fuentes':corpus,'politica':POLICY,'controles':linked_controls(controls,risks)}
     if i==4:
         refs=[{k:v[k] for k in ('riesgo','referencias')} for v in p[3]['analisis']]
         selected={ref for v in refs for ref in v['referencias']}
@@ -202,7 +214,7 @@ def generate(i,c,prev,retry=''):
     if i==1: sys+=' Identificadores obligatorios: '+compact([v['id'] for v in c['clausulas']])+'.'
     if i==2: sys+=' Usa R1, R2 y siguientes, sin repetir identificadores; no añadas riesgos de relleno.'
     if i in (3,4): sys+=' Identificadores de riesgo obligatorios, una vez cada uno: '+compact([v['id'] for v in prev[2]['riesgos']])+'. Limita cada explicación a dos frases.'
-    if retry: sys+=' Corrige este error de validación: '+retry[:250]+' Prioriza cobertura exacta, evita repetir explicaciones y alertas.'
+    if retry: sys+=' Corrige este error de validación: '+retry[:600]+' Prioriza cobertura exacta, evita repetir explicaciones y alertas.'
     payload={'model':MODEL,'messages':[{'role':'system','content':sys},{'role':'user','content':compact(data)}],'format':schema,'stream':False,'keep_alive':'5m' if i<5 else 0,'options':{'temperature':0,'num_ctx':8192,'num_predict':2400 if retry and i in (1,4,5) else 1800 if i in (1,4,5) else 1200}}
     if len(compact(payload['messages']))>24000: raise Invalid('Contexto excesivo para el presupuesto local; reduce el expediente')
     r=request_json('/api/chat',payload,timeout=240)
