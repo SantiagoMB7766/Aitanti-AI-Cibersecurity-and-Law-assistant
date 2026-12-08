@@ -1,0 +1,30 @@
+{
+  "id": "AL-026",
+  "cliente": "Nébula Retail, S.L. (ficticia)",
+  "proveedor": "Bruma Cloud, S.L. (ficticia)",
+  "importe": 24000,
+  "plazo": "12 meses",
+  "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+  "clausulas": [
+    {
+      "id": "C1",
+      "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+    },
+    {
+      "id": "C2",
+      "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+    },
+    {
+      "id": "C3",
+      "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+    },
+    {
+      "id": "C4",
+      "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+    },
+    {
+      "id": "C5",
+      "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+    }
+  ]
+}

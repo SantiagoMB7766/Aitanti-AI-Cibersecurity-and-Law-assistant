@@ -1,0 +1,84 @@
+name: APOLO - Inferencia real
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'colmena.py'
+      - 'datos_proyecto.json'
+      - 'Caso_AL-026.json'
+      - 'EJECUTAR_PRUEBA_REAL.py'
+      - '.github/workflows/inferencia.yml'
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Modelo local en el runner CPU
+        type: choice
+        options:
+          - 'qwen2.5:3b'
+          - 'qwen2.5:7b'
+        default: 'qwen2.5:3b'
+permissions:
+  contents: read
+concurrency:
+  group: apolo-inferencia
+  cancel-in-progress: false
+jobs:
+  inference:
+    name: Seis agentes con Ollama (caso ficticio)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      APOLO_MODEL: ${{ inputs.model || 'qwen2.5:3b' }}
+      OLLAMA_HOST: '127.0.0.1:11434'
+      OLLAMA_NUM_PARALLEL: '1'
+      OLLAMA_MAX_LOADED_MODELS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar Ollama
+        run: |
+          curl --fail --silent --show-error --location https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          if ! curl -fsS http://127.0.0.1:11434/api/version; then
+            nohup ollama serve > /tmp/ollama.log 2>&1 &
+          fi
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/version; then exit 0; fi
+            sleep 2
+          done
+          exit 1
+      - name: Descargar modelo y registrar entorno
+        run: |
+          ollama pull "$APOLO_MODEL"
+          ollama --version
+          lscpu > entorno_ci.txt
+          free -h >> entorno_ci.txt
+          ollama list >> entorno_ci.txt
+      - name: Ejecutar seis inferencias reales
+        run: |
+          python EJECUTAR_PRUEBA_REAL.py
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('evidencias/traza_generativa_real.json').read_text(encoding='utf-8'))
+          assert x['modo']=='generativo_local' and x['estado']=='pendiente_revision'
+          assert x['modelo']['digest'] and len(x['resultados'])==len(x['traza'])==6
+          assert all(t['intentos'][-1]['estado']=='validado' for t in x['traza'])
+          assert all(t['intentos'][-1]['metricas'].get('eval_count',0)>0 for t in x['traza'])
+          assert not x['firma'] and not x['envio']
+          print('Inferencia completada; revisión jurídica humana pendiente.')
+          PY
+      - name: Conservar traza real, incluso si falla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apolo-inferencia-real
+          path: |
+            evidencias/traza_generativa_real.json
+            entorno_ci.txt
+          if-no-files-found: warn
+          retention-days: 14

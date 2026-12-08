@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.log
+.DS_Store
+Thumbs.db
+# Evidence generated from local runs must be inspected before public upload.
+evidencias/traza_generativa_real.json

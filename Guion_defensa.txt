@@ -1,0 +1,44 @@
+APOLO LAW FIRM · GUION ORAL
+
+Duración objetivo: 10 min 45 s de exposición; 3 min de preguntas; 1 min 15 s de cambio y margen. Integrante confirmado: Aitana López González (integrante 1). Los otros cinco puestos son turnos de exposición provisionales; adaptar al reparto real. No leer las diapositivas. Cada persona debe conocer el caso completo. Si sois menos de seis, una persona puede explicar dos agentes contiguos.
+
+0:00–0:25 · Portada (integrante 1)
+«Nuestro proyecto es Apolo Law Firm, un despacho ficticio centrado en contratos empresariales. Queríamos que una revisión de contrato se pudiera dividir en tareas concretas, con resultados que otro abogado pueda comprobar. La aplicación no firma ni toma decisiones por el abogado».
+
+0:25–1:05 · Empresa y arquitectura (integrante 1)
+«Nos inspiramos en el modelo público de Arceus Legal: revisión comercial con abogados habilitados y precio fijo. No tenemos relación con la empresa ni copiamos su tecnología. En nuestro prototipo hay seis llamadas separadas a un mismo modelo local. Cada una tiene una responsabilidad y un esquema JSON. Las etapas intercambian resultados a través de un servidor Python».
+
+1:05–1:45 · Caso AL-026 (integrante 1)
+«Nébula Retail quiere contratar software de inventario por 24.000 euros al año. La cláusula de responsabilidad incluye el dolo, la renovación exige 90 días, el anexo de datos se deja para después y las tarifas pueden cambiar unilateralmente. Nuestra política ficticia fija una posición negociadora: doce mensualidades, aviso de 30 días y cambios de precio acordados. Esos criterios comerciales no son automáticamente mandatos legales».
+
+1:45–2:40 · Intake (integrante 1)
+«Mi agente recibe los datos del asunto y abre la ficha. En lugar de obligar a rellenar todo antes de leer el contrato, distingue lo que se sabe de lo que falta. Recibe el contrato ficticio, devuelve ficha, ausencias y alertas, y lo pasa al analista contractual. Una alternativa sería un formulario fijo; es previsible, pero no interpreta el texto. La prueba sin importe lo mantiene como faltante. El riesgo es que el modelo confunda una cifra deducida con un dato aportado. Todavía no hemos probado esa extracción con Ollama en este entorno».
+
+2:40–3:35 · Contract Analyst (integrante 2)
+«Mi parte identifica cláusulas y posibles contradicciones. Recibe el expediente y la ficha de Intake, y crea un inventario con citas literales. Se valida que estén todos los identificadores y que el texto coincida con el original. Una búsqueda de palabras sería más rápida, pero no detectaría bien las formulaciones indirectas. Probamos dos avisos de renovación, de 90 y 15 días: el motor de reglas marca una posible contradicción. Una cita alterada en un fixture fue rechazada. La interpretación real de cláusulas indirectas sigue pendiente de comprobar con el modelo».
+
+3:35–4:30 · Risk Analyst (integrante 3)
+«Mi agente toma el inventario y la política del cliente. Ordena los riesgos por gravedad y distingue si son jurídicos, comerciales, mixtos o inciertos. En el caso de reglas obtenemos cinco riesgos, tres altos. El límite por dolo no es igual que un desacuerdo sobre el plazo de renovación. Un checklist solo no entiende el contexto; la llamada generativa puede aportar explicación, aunque también puede equivocarse. En las pruebas de enlace, se bloqueó un riesgo con la cláusula inexistente C999. No podemos afirmar una tasa de acierto del modelo».
+
+4:30–5:25 · Legal Research (integrante 4)
+«El agente recibe los riesgos y un corpus cerrado de fuentes oficiales. Solo puede devolver identificadores permitidos y debe explicar aplicación e incertidumbre. No le dejamos inventar sentencias ni enlaces. El art. 1102 del Código Civil es relevante para el dolo; el 1256 para el arbitrio de las partes; el 28 del RGPD si existe un encargado. Frente a una búsqueda abierta, tenemos menos cobertura pero más control. En las pruebas rechazamos STS999999. También vimos que una afirmación falsa puede utilizar una referencia válida: el abogado tiene que leer la norma».
+
+5:25–6:20 · Contract Drafting (integrante 5)
+«Recibo los riesgos y la investigación. La propuesta debe estar asociada al riesgo y a las cláusulas originales. Por ejemplo, negociar que el dolo quede fuera del límite ordinario, ajustar el preaviso a 30 días y que las tarifas solo cambien por acuerdo escrito. Son propuestas, no cambios efectivos. Una plantilla genérica no se adapta a todas las cláusulas. Probamos que el coordinador rechaza una propuesta omitida. Todavía puede haber incompatibilidades en el texto generado, por eso no se sustituye el original».
+
+6:20–7:15 · Quality Control (integrante 6)
+«El último agente recibe todo lo anterior y busca incoherencias, omisiones y pendientes. El estado permitido es pendiente de revisión. No existe una acción de firmar o enviar. Probamos que el estado aprobado se rechaza y que una caída en mitad de la cadena no pasa como un informe terminado. Usar el mismo modelo para todas las llamadas reduce recursos, pero puede repetir errores. El control de calidad no es independiente en sentido profesional: la revisión humana sigue siendo necesaria».
+
+7:15–8:25 · Demostración (integrante 6, o persona asignada)
+Abrir aplicación o reproducir el vídeo de 60 s. Mostrar claramente el modo seleccionado. Si el grupo completa la prueba generativa, enseñar la traza real de seis etapas y el modelo/versión. Si no, decir que el vídeo demuestra el modo de reglas y no inferencia. Mostrar caso base, registro de riesgos, enlaces oficiales, propuesta y exportación. No esperar una inferencia lenta durante la defensa; llevar traza y capturas reales preparadas.
+
+8:25–9:15 · Pruebas (integrante 3)
+«Repetimos ocho pruebas de reglas y añadimos una de contradicción. Hay 16 pruebas del coordinador con respuestas controladas, y ocho comprobaciones de interfaz mediante un puente al servidor HTTP. Las respuestas controladas no son IA. Se comprobó una caída real de Ollama en el entorno de creación. Si la prueba de nuestro equipo se ha realizado después, mostramos su resultado y limitaciones exactas».
+
+9:15–10:15 · Eficiencia y deberes jurídicos (integrante 4)
+«Usamos un modelo residente, no seis, llamadas secuenciales y un contexto limitado. No pagamos por llamada, pero la descarga, equipo y energía tienen coste. No hemos medido el consumo del modelo aquí. El RGPD y el secreto profesional obligan a estudiar el tratamiento antes de introducir datos de clientes. El prototipo usa datos ficticios y no tiene autenticación corporativa. Local no equivale a seguro o legal automáticamente».
+
+10:15–10:45 · Declaración y cierre (integrante 1)
+«Utilizamos ChatGPT GPT-6.2 para diseño, código y documentación. Las pruebas técnicas usan Node.js, Python y Chromium. Ollama está integrado; el resultado generativo real se declara tal como se haya obtenido. Las fuentes y pruebas quedan en la memoria. Con eso, dejamos tiempo para preguntas».
+
+Preparación: sustituir las frases condicionales únicamente por resultados comprobados. No ocultar la falta de prueba generativa si continúa pendiente. Confirmar fecha, integrantes y requisitos exactos con el enunciado.

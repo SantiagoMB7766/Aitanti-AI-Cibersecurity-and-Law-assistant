@@ -1,0 +1,1 @@
+{"modo":"reglas","prueba":"Dos plazos de renovación: 90 y 15 días en cláusulas distintas","resultado":"PASS","nota":"Heurística de posible contradicción; no prueba de inferencia"}
