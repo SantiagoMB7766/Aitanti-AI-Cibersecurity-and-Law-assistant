@@ -43,6 +43,20 @@ def distinct_terms(case, ids):
             and any(('precio' in t or 'importe' in t) and 'responsab' not in t for t in texts))
 
 
+def monthly_cap_comparison(text, case, ids=()):
+    """Known false conflict: price vs a monthly amount in a liability clause."""
+    t=norm(text)
+    if not re.search(r'\b(?:precio|importe)\s+anual\b[^;\n]{0,120}\bno\s+coincide\b[^;\n]{0,80}\bmensualidad\b',t):
+        return False
+    clauses={c['id']:norm(c['texto']) for c in case['clausulas']}
+    linked=set(ids)
+    linked.update(cid for cid in clauses if re.search(r'(?<![\w-])'+re.escape(norm(cid))+r'(?![\w-])',t))
+    caps={cid for cid,body in clauses.items() if 'responsab' in body and 'mensualidad' in body and 'precio' not in body and 'importe' not in body}
+    prices={cid for cid,body in clauses.items() if 'precio' in body and 'responsab' not in body}
+    # Require explicit linkage to a liability clause, never just two unequal amounts.
+    return bool(linked & caps and prices and (linked & prices or len(prices)==1))
+
+
 def exclude_dolo(text):
     """Recognise only clear, affirmative exceptions to a liability cap.
 
@@ -117,7 +131,7 @@ def screen_stage(i, raw, case, previous, controls):
         notes.append({'campo': field, 'motivo': reason, 'accion': action})
 
     def bad_compare(text, ids=None):
-        return price_cap and comparison(text) and (ids is None or distinct_terms(case, ids) or bool(by_kind['dolo'].intersection(ids)))
+        return (price_cap and comparison(text) and (ids is None or distinct_terms(case, ids) or bool(by_kind['dolo'].intersection(ids)))) or monthly_cap_comparison(text,case,ids or ())
 
     def quarantine(item, field, reason, path):
         item[field] = MANUAL + reason + ' La salida original consta en la traza.'
@@ -142,7 +156,7 @@ def screen_stage(i, raw, case, previous, controls):
                 note('inventario.'+item['clausula']+'.tipo', 'Tema literal detectado por el control, no por inferencia.', 'etiqueta determinista')
         kept = []
         for item in x['contradicciones']:
-            if len(item['clausulas']) == 2 and distinct_terms(case, item['clausulas']) and comparison(item['motivo']):
+            if len(item['clausulas']) == 2 and distinct_terms(case, item['clausulas']) and bad_compare(item['motivo'],item['clausulas']):
                 note('contradicciones.'+'/'.join(item['clausulas']), 'Importes de conceptos distintos no prueban contradicción; revisar si existe otra causa.', 'retirado del informe de trabajo')
             else:
                 kept.append(item)
@@ -186,6 +200,9 @@ def screen_stage(i, raw, case, previous, controls):
     elif i == 5:
         if bad_compare(x['informe']):
             quarantine(x, 'informe', 'el resumen vuelve a confundir precio y responsabilidad. Consultar cláusulas originales y controles literales.', 'informe')
+        withdrawn=[p['riesgo'] for p in (previous[4].get('propuestas',[]) if len(previous)>4 else []) if p['redaccion'].startswith(MANUAL) and p['condiciones']=='No utilizar como cláusula contractual; pendiente de revisión humana.']
+        if withdrawn and re.search(r'\bpropuestas\b[^.;]{0,180}\b(?:adecuadas|correctas|resueltas)\b',norm(x['informe'])):
+            quarantine(x,'informe','el resumen califica de adecuadas propuestas retiradas por controles: '+', '.join(withdrawn)+'. Consultar el registro de propuestas.', 'informe')
         for field in ('pendientes', 'inconsistencias'):
             for j, value in enumerate(x[field]):
                 if bad_compare(value):
