@@ -252,4 +252,11 @@ def screen_stage(i, raw, case, previous, controls):
             if bad_compare(value):
                 x['alertas'][j] = MANUAL + 'no asumir contradicción por diferencia entre precio y límite.'
                 note(f'alertas.{j}', 'Comparación no sustentada.', 'retirado del informe de trabajo')
+    # Keep order and remove only exact duplicates; preserve all originals in trace.
+    for field in ('alertas','pendientes','inconsistencias'):
+        if field in x:
+            unique=list(dict.fromkeys(x[field]))
+            if len(unique)!=len(x[field]):
+                note(field,'Se eliminaron '+str(len(x[field])-len(unique))+' entradas idénticas.','deduplicación literal')
+                x[field]=unique
     return x, notes

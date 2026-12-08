@@ -102,7 +102,7 @@ EXTRA=[
  'Incluye cada cláusula exactamente una vez con cita literal completa. Usa controles como guía de tema. Una contradicción requiere textos incompatibles; precio y tope de responsabilidad distintos no constituyen por sí solos contradicción.',
  'IDs R1, R2... únicos. Cubre cada control literal; separa cuestiones distintas (dolo, renovación, encargo, tarifas) en riesgos independientes. Agrupa cláusulas solo si comparten el mismo problema. Antes de marcar una carencia, comprueba los hechos_literales. No inventes un riesgo porque una cláusula ya cumpla un criterio. Separa ley y política; conserva cifras y unidades.',
  'Usa los IDs exactos de riesgos, no su posición. Cada control con fuente no nula exige esa referencia en al menos uno de los IDs de su campo riesgos. Si un riesgo es el único de varios controles, incluye todas sus fuentes requeridas. Aplica las fuentes a las cláusulas originales; distingue los problemas de cada cláusula. CC1102: no renunciar a exigir responsabilidad por dolo. RGPD28: el acuerdo debe regir el tratamiento, no siempre antes de la firma. CC1256: limita el arbitrio de una parte; no exige por sí mismo forma escrita. No cites CC1102 para plazos de renovación ni RGPD28 para precios. Respeta los hechos_literales. Sin formalidades inventadas.',
- 'Una propuesta por riesgo y mismas cláusulas. Redacción = texto alternativo, no copia literal seguida de una condición. Excluye el dolo del límite cuando proceda; si se negocia preaviso, un solo plazo; tarifas por acuerdo escrito de ambas partes. Respeta hechos_literales y las demás condiciones. Si no procede cambiar, indica mantener y justifica; si hay dudas, revisión manual.',
+ 'Una propuesta por riesgo y mismas cláusulas. Usa objetivo_negociacion de los controles ligados a cada riesgo. Si un riesgo reúne varias cláusulas, atiende cada objetivo. Redacción = texto alternativo, no copia literal seguida de una condición. Excluye el dolo del límite cuando proceda; si se negocia preaviso, un solo plazo; tarifas por acuerdo escrito de ambas partes. Respeta hechos_literales y las demás condiciones. Si no procede cambiar, indica mantener y justifica; si hay dudas, revisión manual.',
  'Contrasta riesgos, investigación y propuestas con cláusulas originales y controles. Señala errores de cifras, unidades, plazos, dolo, referencias o formalidades no sustentadas; no repitas conclusiones dudosas como hechos. Resume prioridades; estado pendiente_revision. No autorices firma ni envío.']
 
 def generation_schema(i,c,prev):
@@ -162,6 +162,16 @@ def linked_controls(controls, risks):
             by_clause.setdefault(cid,[]).append(risk['id'])
     return [{**control,'riesgos':by_clause.get(control['clausula'],[])} for control in controls]
 
+def drafting_targets(controls,risks):
+    """Explicit negotiation tasks tied to original literal observations."""
+    tasks={
+        'dolo':'Excluir expresamente el dolo del límite; revisar el límite ordinario frente a la política ficticia.',
+        'renovacion':'Conservar la duración de renovación y negociar un único preaviso de 30 días.',
+        'encargo':'Formalizar instrumento de encargo antes de firma según política; no iniciar tratamiento sin marco del art. 28 RGPD.',
+        'precio_unilateral':'Sustituir la facultad unilateral por acuerdo escrito de ambas partes; conservar el precio mientras no haya acuerdo.'
+    }
+    return [{**c,'objetivo_negociacion':tasks[c['tipo']]} for c in linked_controls(controls,risks)]
+
 def validate(i,x,c,prev):
     check_schema(x,SCHEMAS[i]); clauses={v['id']:v['texto'] for v in c['clausulas']}
     def ids_ok(ids):
@@ -184,8 +194,8 @@ def validate(i,x,c,prev):
             if not re.fullmatch(r'R[1-9][0-9]*',v['id']) or v['id'] in seen: raise Invalid('ID de riesgo inválido o duplicado')
             seen.add(v['id'])
         covered={cid for v in x['riesgos'] for cid in v['clausulas']}
-        for control in legal_checks(c):
-            if control['clausula'] not in covered: raise Invalid('Control literal sin riesgo: '+control['clausula']+' '+control['tipo'])
+        missing=[control['clausula']+' '+control['tipo'] for control in legal_checks(c) if control['clausula'] not in covered]
+        if missing: raise Invalid('Control literal sin riesgo: '+'; '.join(missing))
     if i in (3,4):
         risks={v['id']:v for v in prev[2]['riesgos']}; items=x['analisis' if i==3 else 'propuestas']; found=[v['riesgo'] for v in items]
         if len(found)!=len(set(found)) or set(found)!=set(risks): raise Invalid('No se han cubierto exactamente los riesgos anteriores')
@@ -223,7 +233,7 @@ def context(i,c,p):
     if i==4:
         refs=[{k:v[k] for k in ('riesgo','referencias')} for v in p[3]['analisis']]
         selected={ref for v in refs for ref in v['referencias']}
-        return {'hechos_originales':{k:v for k,v in c.items() if k!='clausulas'},'clausulas_originales':clauses,'riesgos':links,'investigacion':refs,'fuentes':[s for s in corpus if s['id'] in selected],'politica':POLICY,'controles':controls,'hechos_literales':facts}
+        return {'hechos_originales':{k:v for k,v in c.items() if k!='clausulas'},'clausulas_originales':clauses,'riesgos':links,'investigacion':refs,'fuentes':[s for s in corpus if s['id'] in selected],'politica':POLICY,'controles':drafting_targets(controls,risks),'hechos_literales':facts}
     return {'expediente':c,'faltantes':p[0]['faltantes'],'contradicciones':p[1]['contradicciones'],'riesgos':risks,'investigacion':p[3]['analisis'],'propuestas':p[4]['propuestas'],'fuentes':corpus,'politica':POLICY,'controles':controls,'hechos_literales':facts}
 
 def request_json(path,body=None,timeout=8):

@@ -1,0 +1,1350 @@
+{
+  "modo": "generativo_local",
+  "estado": "pendiente_revision",
+  "modelo": {
+    "modelo": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "ollama": "0.40.21"
+  },
+  "expediente": {
+    "id": "AL-026",
+    "cliente": "Nébula Retail, S.L. (ficticia)",
+    "proveedor": "Bruma Cloud, S.L. (ficticia)",
+    "importe": 24000,
+    "plazo": "12 meses",
+    "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+    "clausulas": [
+      {
+        "id": "C1",
+        "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+      },
+      {
+        "id": "C2",
+        "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+      },
+      {
+        "id": "C3",
+        "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+      },
+      {
+        "id": "C4",
+        "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+      },
+      {
+        "id": "C5",
+        "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+      }
+    ]
+  },
+  "resultados": [
+    {
+      "ficha": "El cliente Nébula Retail, S.L. (ficticia) ha contratado el servicio de software de gestión de inventario de Bruma Cloud, S.L. (ficticia) por un importe de 24.000 euros anuales. El plazo de ejecución es de 12 meses. El objetivo es revisar el servicio antes de firmar el contrato. Las cláusulas incluyen limitación de responsabilidad, renovación automática, alojamiento de datos de contacto y posibilidad de modificación unilateral de tarifas.",
+      "faltantes": [],
+      "alertas": [
+        "Falta de especificación del precio mensual",
+        "Falta de especificación del tope de responsabilidad",
+        "Falta de especificación del anexo de tratamiento de datos",
+        "Falta de fecha de inicio del servicio",
+        "Falta de especificación de la responsabilidad del cliente",
+        "Falta de fecha de vencimiento del contrato",
+        "Falta de especificación de la responsabilidad del cliente en caso de dolo",
+        "Falta de fecha de vencimiento de la renovación automática",
+        "Falta de especificación de la responsabilidad del proveedor en caso de modificación unilateral de tarifas",
+        "Falta de especificación de la ley aplicable",
+        "Falta de especificación del juzgado competente",
+        "Falta de fecha de firma del contrato",
+        "Falta de especificación de la responsabilidad del cliente en caso de modificación unilateral de tarifas"
+      ]
+    },
+    {
+      "inventario": [
+        {
+          "clausula": "C1",
+          "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+          "tipo": "responsabilidad"
+        },
+        {
+          "clausula": "C2",
+          "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+          "tipo": "renovacion"
+        },
+        {
+          "clausula": "C3",
+          "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+          "tipo": "datos"
+        },
+        {
+          "clausula": "C4",
+          "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+          "tipo": "cambio_tarifa"
+        },
+        {
+          "clausula": "C5",
+          "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+          "tipo": "datos"
+        }
+      ],
+      "contradicciones": [],
+      "alertas": [
+        "Revisión manual necesaria: no asumir contradicción por diferencia entre precio y límite.",
+        "C2: Preaviso de 90 días no es por sí solo ilegal.",
+        "C3: Falta de acuerdo sobre el tratamiento de datos.",
+        "C4: Facultad unilateral de modificar tarifas sin preaviso."
+      ]
+    },
+    {
+      "riesgos": [
+        {
+          "id": "R1",
+          "clausulas": [
+            "C1",
+            "C2"
+          ],
+          "nivel": "MEDIO",
+          "naturaleza": "comercial",
+          "motivo": "La cláusula C1 establece un límite de responsabilidad de 2.000 euros, incluso en caso de dolo. Esto puede ser considerado inadecuado en términos de riesgo comercial, ya que no se especifica claramente si el límite de responsabilidad se aplica al dolo. La cláusula C2 sobre renovación automática por 12 meses salvo aviso con 90 días de antelación supera la política ficticia de 30 días, lo que podría ser un posible problema jurídico."
+        },
+        {
+          "id": "R2",
+          "clausulas": [
+            "C3"
+          ],
+          "nivel": "BAJO",
+          "naturaleza": "comercial",
+          "motivo": "La cláusula C3 sobre alojar datos de contacto de empleados por cuenta del cliente no es un riesgo comercial significativo, ya que no se especifica claramente si el proveedor está obligado a almacenar estos datos o si hay un riesgo de responsabilidad en caso de violación de la privacidad de los datos."
+        },
+        {
+          "id": "R3",
+          "clausulas": [
+            "C4"
+          ],
+          "nivel": "MEDIO",
+          "naturaleza": "comercial",
+          "motivo": "La cláusula C4 sobre cambios de precio sin preaviso es un riesgo comercial, ya que no se especifica claramente si el proveedor está obligado a comunicar los cambios de precio o si hay un riesgo de responsabilidad en caso de cambios no previstos. La política ficticia no menciona nada sobre cambios de precio sin preaviso, por lo que podría ser un posible problema jurídico."
+        }
+      ],
+      "alertas": [
+        "Revisar el límite de responsabilidad de 2.000 euros en la cláusula C1 para asegurar que se aplica al dolo. La cláusula C2 sobre renovación automática por 12 meses salvo aviso con 90 días de antelación supera la política ficticia de 30 días, lo que podría ser un posible problema jurídico."
+      ]
+    },
+    {
+      "analisis": [
+        {
+          "riesgo": "R1",
+          "referencias": [
+            "CC1102"
+          ],
+          "aplicacion": "La cláusula C1 limita la responsabilidad del proveedor a 2.000 euros, incluso en caso de dolo. Según CC1102, la renuncia a exigir responsabilidad por dolo es nula. Por lo tanto, la cláusula C1 podría ser considerada inaplicable si se incluye un límite al dolo.",
+          "incertidumbre": "El riesgo R1 se presenta si la cláusula C1 no se aplica debido a la nulidad de la renuncia a exigir responsabilidad por dolo."
+        },
+        {
+          "riesgo": "R2",
+          "referencias": [
+            "RGPD28"
+          ],
+          "aplicacion": "La cláusula C3 establece que el proveedor alojará datos de contacto de empleados por cuenta del cliente, y el anexo de tratamiento debe ser acordado tras la firma. Según RGPD28, el acuerdo debe regir el tratamiento, no siempre antes de la firma.",
+          "incertidumbre": "El riesgo R2 se presenta si el proveedor no acuerda el anexo de tratamiento antes de la firma, lo que podría violar RGPD28."
+        },
+        {
+          "riesgo": "R3",
+          "referencias": [
+            "CC1256"
+          ],
+          "aplicacion": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Según CC1256, la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes. Por lo tanto, la cláusula C4 podría ser considerada inaplicable si no se requiere un acuerdo escrito para cambios de precio.",
+          "incertidumbre": "El riesgo R3 se presenta si el proveedor modifica las tarifas sin un acuerdo escrito, lo que podría violar CC1256."
+        }
+      ],
+      "alertas": [
+        "La cláusula C1 podría ser inaplicable si se incluye un límite al dolo.",
+        "El riesgo R2 se presenta si el proveedor no acuerda el anexo de tratamiento antes de la firma.",
+        "El riesgo R3 se presenta si el proveedor modifica las tarifas sin un acuerdo escrito."
+      ]
+    },
+    {
+      "propuestas": [
+        {
+          "riesgo": "R1",
+          "clausulas": [
+            "C1",
+            "C2"
+          ],
+          "redaccion": "Revisión manual necesaria: la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta una exclusión explícita del dolo del límite de responsabilidad; no consta un único preaviso de hasta 30 días conforme a la política ficticia; negociar y revisar. La salida original consta en la traza.",
+          "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+        },
+        {
+          "riesgo": "R2",
+          "clausulas": [
+            "C3"
+          ],
+          "redaccion": "Revisión manual necesaria: la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta acuerdo de tratamiento antes de la firma conforme a la política ficticia; revisar también antes del inicio del tratamiento. La salida original consta en la traza.",
+          "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+        },
+        {
+          "riesgo": "R3",
+          "clausulas": [
+            "C4"
+          ],
+          "redaccion": "Revisión manual necesaria: la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta acuerdo escrito de ambas partes conforme a la política ficticia; revisar la facultad de modificación. La salida original consta en la traza.",
+          "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+        }
+      ],
+      "alertas": [
+        "Excluirá el dolo del límite cuando proceda; si se negocia preaviso, un solo plazo de 90 días.",
+        "Tarifas por acuerdo escrito de ambas partes.",
+        "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática."
+      ]
+    },
+    {
+      "informe": "El borrador del contrato contiene inconsistencias y riesgos que deben ser revisados. Se identificaron riesgos R1, R2 y R3 relacionados con la cláusula C1 (renuncia a exigir responsabilidad por dolo), C3 (algoritmo de datos de empleados) y C4 (modificación unilateral de precios), respectivamente. Las inconsistencias incluyen la falta de especificación clara de responsabilidad por dolo en la cláusula C1, la falta de acuerdo de tratamiento antes de la firma en la cláusula C3, y la falta de acuerdo escrito en la modificación de precios en la cláusula C4. Las referencias legales CC1102, RGPD28 y CC1256 proporcionan contexto para estos riesgos. Las propuestas de revisión incluyen revisar el límite de responsabilidad por dolo, revisar el preaviso de renovación, revisar el acuerdo de tratamiento y revisar la facultad unilateral de modificar precios. El estado del borrador es pendiente_revision.",
+      "pendientes": [
+        "Revisión manual de la cláusula C1 para especificar claramente si la renuncia a exigir responsabilidad por dolo es aplicable.",
+        "Revisión manual de la cláusula C3 para asegurar que el acuerdo de tratamiento se acuerde antes de la firma.",
+        "Revisión manual de la cláusula C4 para garantizar que haya un acuerdo escrito para cualquier modificación de precios.",
+        "Revisión de la cláusula C2 para ajustar el preaviso a la política ficticia de 30 días.",
+        "Revisión de la cláusula C1 para asegurar que no se confunda la renuncia a exigir responsabilidad por dolo con el precio en sí mismo.",
+        "Revisión de la cláusula C3 para asegurar que el acuerdo de tratamiento se acuerde antes de la firma.",
+        "Revisión de la cláusula C4 para asegurar que haya un acuerdo escrito para cualquier modificación de precios."
+      ],
+      "inconsistencias": [
+        "La cláusula C1 no especifica claramente si la renuncia a exigir responsabilidad por dolo es aplicable.",
+        "La cláusula C3 no especifica claramente si el acuerdo de tratamiento debe ser acordado antes de la firma.",
+        "La cláusula C4 no especifica claramente si hay un acuerdo escrito para cualquier modificación de precios.",
+        "La cláusula C2 no ajusta el preaviso a la política ficticia de 30 días.",
+        "La cláusula C1 no especifica claramente si la renuncia a exigir responsabilidad por dolo se aplica al precio en sí mismo.",
+        "La cláusula C3 no especifica claramente si el acuerdo de tratamiento debe ser acordado antes de la firma.",
+        "La cláusula C4 no especifica claramente si hay un acuerdo escrito para cualquier modificación de precios."
+      ],
+      "estado": "pendiente_revision"
+    }
+  ],
+  "traza": [
+    {
+      "agente": "Intake",
+      "entrada": {
+        "expediente": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+          "clausulas": [
+            {
+              "id": "C1",
+              "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+            },
+            {
+              "id": "C2",
+              "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+            },
+            {
+              "id": "C3",
+              "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "C4",
+              "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+            },
+            {
+              "id": "C5",
+              "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+            }
+          ]
+        }
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 36.198,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 36183314343,
+            "load_duration": 1784428989,
+            "prompt_eval_count": 572,
+            "eval_count": 499,
+            "eval_duration": 27898369000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida_generada": {
+        "ficha": "El cliente Nébula Retail, S.L. (ficticia) ha contratado el servicio de software de gestión de inventario de Bruma Cloud, S.L. (ficticia) por un importe de 24.000 euros anuales. El plazo de ejecución es de 12 meses. El objetivo es revisar el servicio antes de firmar el contrato. Las cláusulas incluyen limitación de responsabilidad, renovación automática, alojamiento de datos de contacto y posibilidad de modificación unilateral de tarifas.",
+        "faltantes": [
+          "Precio mensual",
+          "Tope de responsabilidad",
+          "Anexo de tratamiento de datos",
+          "Fecha de inicio del servicio",
+          "Responsabilidad del cliente",
+          "Fecha de vencimiento del contrato",
+          "Responsabilidad del cliente en caso de dolo",
+          "Fecha de vencimiento de la renovación automática",
+          "Responsabilidad del proveedor en caso de modificación unilateral de tarifas",
+          "Ley aplicable",
+          "Juzgado competente",
+          "Fecha de firma del contrato",
+          "Responsabilidad del proveedor en caso de modificación unilateral de tarifas",
+          "Responsabilidad del cliente en caso de modificación unilateral de tarifas"
+        ],
+        "alertas": [
+          "Falta de especificación del precio mensual",
+          "Falta de especificación del tope de responsabilidad",
+          "Falta de especificación del anexo de tratamiento de datos",
+          "Falta de fecha de inicio del servicio",
+          "Falta de especificación de la responsabilidad del cliente",
+          "Falta de fecha de vencimiento del contrato",
+          "Falta de especificación de la responsabilidad del cliente en caso de dolo",
+          "Falta de fecha de vencimiento de la renovación automática",
+          "Falta de especificación de la responsabilidad del proveedor en caso de modificación unilateral de tarifas",
+          "Falta de especificación de la ley aplicable",
+          "Falta de especificación del juzgado competente",
+          "Falta de fecha de firma del contrato",
+          "Falta de especificación de la responsabilidad del cliente en caso de modificación unilateral de tarifas"
+        ]
+      },
+      "ajustes_deterministas": [
+        {
+          "campo": "faltantes",
+          "motivo": "Las claves ausentes se obtienen directamente del expediente, no por inferencia.",
+          "accion": "sustituido por dato determinista"
+        }
+      ],
+      "salida": {
+        "ficha": "El cliente Nébula Retail, S.L. (ficticia) ha contratado el servicio de software de gestión de inventario de Bruma Cloud, S.L. (ficticia) por un importe de 24.000 euros anuales. El plazo de ejecución es de 12 meses. El objetivo es revisar el servicio antes de firmar el contrato. Las cláusulas incluyen limitación de responsabilidad, renovación automática, alojamiento de datos de contacto y posibilidad de modificación unilateral de tarifas.",
+        "faltantes": [],
+        "alertas": [
+          "Falta de especificación del precio mensual",
+          "Falta de especificación del tope de responsabilidad",
+          "Falta de especificación del anexo de tratamiento de datos",
+          "Falta de fecha de inicio del servicio",
+          "Falta de especificación de la responsabilidad del cliente",
+          "Falta de fecha de vencimiento del contrato",
+          "Falta de especificación de la responsabilidad del cliente en caso de dolo",
+          "Falta de fecha de vencimiento de la renovación automática",
+          "Falta de especificación de la responsabilidad del proveedor en caso de modificación unilateral de tarifas",
+          "Falta de especificación de la ley aplicable",
+          "Falta de especificación del juzgado competente",
+          "Falta de fecha de firma del contrato",
+          "Falta de especificación de la responsabilidad del cliente en caso de modificación unilateral de tarifas"
+        ]
+      }
+    },
+    {
+      "agente": "Contract Analyst",
+      "entrada": {
+        "expediente": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+          "clausulas": [
+            {
+              "id": "C1",
+              "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+            },
+            {
+              "id": "C2",
+              "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+            },
+            {
+              "id": "C3",
+              "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "C4",
+              "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+            },
+            {
+              "id": "C5",
+              "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+            }
+          ]
+        },
+        "faltantes_confirmados": [],
+        "controles": [
+          {
+            "clausula": "C1",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          },
+          {
+            "clausula": "C2",
+            "tipo": "renovacion",
+            "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+            "fuente": null
+          },
+          {
+            "clausula": "C3",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "C4",
+            "tipo": "precio_unilateral",
+            "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+            "fuente": "CC1256"
+          }
+        ],
+        "hechos_literales": [
+          {
+            "clausula": "C2",
+            "hecho": "Preaviso expreso: 90 días. No equivale a ausencia de aviso."
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 34.838,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 34824563853,
+            "load_duration": 857554,
+            "prompt_eval_count": 1005,
+            "eval_count": 415,
+            "eval_duration": 23541708000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida_generada": {
+        "inventario": [
+          {
+            "clausula": "C1",
+            "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+            "tipo": "responsabilidad"
+          },
+          {
+            "clausula": "C2",
+            "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+            "tipo": "renovacion"
+          },
+          {
+            "clausula": "C3",
+            "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+            "tipo": "encargo"
+          },
+          {
+            "clausula": "C4",
+            "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+            "tipo": "precio_unilateral"
+          },
+          {
+            "clausula": "C5",
+            "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+            "tipo": "datos"
+          }
+        ],
+        "contradicciones": [
+          {
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "motivo": "Precio anual (C5) no coincide con la mensualidad (C1)"
+          }
+        ],
+        "alertas": [
+          "C1: Límite de responsabilidad al dolo no coincide con el precio mensual.",
+          "C2: Preaviso de 90 días no es por sí solo ilegal.",
+          "C3: Falta de acuerdo sobre el tratamiento de datos.",
+          "C4: Facultad unilateral de modificar tarifas sin preaviso."
+        ]
+      },
+      "ajustes_deterministas": [
+        {
+          "campo": "inventario.C3.tipo",
+          "motivo": "Tema literal detectado por el control, no por inferencia.",
+          "accion": "etiqueta determinista"
+        },
+        {
+          "campo": "inventario.C4.tipo",
+          "motivo": "Tema literal detectado por el control, no por inferencia.",
+          "accion": "etiqueta determinista"
+        },
+        {
+          "campo": "contradicciones.C1/C5",
+          "motivo": "Importes de conceptos distintos no prueban contradicción; revisar si existe otra causa.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "alertas.0",
+          "motivo": "Comparación no sustentada.",
+          "accion": "retirado del informe de trabajo"
+        }
+      ],
+      "salida": {
+        "inventario": [
+          {
+            "clausula": "C1",
+            "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+            "tipo": "responsabilidad"
+          },
+          {
+            "clausula": "C2",
+            "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+            "tipo": "renovacion"
+          },
+          {
+            "clausula": "C3",
+            "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+            "tipo": "datos"
+          },
+          {
+            "clausula": "C4",
+            "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+            "tipo": "cambio_tarifa"
+          },
+          {
+            "clausula": "C5",
+            "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+            "tipo": "datos"
+          }
+        ],
+        "contradicciones": [],
+        "alertas": [
+          "Revisión manual necesaria: no asumir contradicción por diferencia entre precio y límite.",
+          "C2: Preaviso de 90 días no es por sí solo ilegal.",
+          "C3: Falta de acuerdo sobre el tratamiento de datos.",
+          "C4: Facultad unilateral de modificar tarifas sin preaviso."
+        ]
+      }
+    },
+    {
+      "agente": "Risk Analyst",
+      "entrada": {
+        "faltantes_confirmados": [],
+        "inventario": [
+          {
+            "clausula": "C1",
+            "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+            "tipo": "responsabilidad"
+          },
+          {
+            "clausula": "C2",
+            "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+            "tipo": "renovacion"
+          },
+          {
+            "clausula": "C3",
+            "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+            "tipo": "datos"
+          },
+          {
+            "clausula": "C4",
+            "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+            "tipo": "cambio_tarifa"
+          },
+          {
+            "clausula": "C5",
+            "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+            "tipo": "datos"
+          }
+        ],
+        "contradicciones_por_revisar": [],
+        "hechos_originales": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar."
+        },
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "C1",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          },
+          {
+            "clausula": "C2",
+            "tipo": "renovacion",
+            "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+            "fuente": null
+          },
+          {
+            "clausula": "C3",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "C4",
+            "tipo": "precio_unilateral",
+            "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+            "fuente": "CC1256"
+          }
+        ],
+        "hechos_literales": [
+          {
+            "clausula": "C2",
+            "hecho": "Preaviso expreso: 90 días. No equivale a ausencia de aviso."
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "rechazado",
+          "error": "Control literal sin riesgo: C3 encargo",
+          "segundos": 34.595,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 34580337536,
+            "load_duration": 892754,
+            "prompt_eval_count": 1169,
+            "eval_count": 401,
+            "eval_duration": 21439574000,
+            "done_reason": "stop"
+          },
+          "fragmento_rechazado": "{\n  \"riesgos\": [\n    {\n      \"id\": \"R1\",\n      \"clausulas\": [\"C1\", \"C2\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula C1 establece un límite de responsabilidad de 2.000 euros, incluso en caso de dolo. Esto puede ser considerado inadecuado en un contrato de software de gestión de inventario, donde el riesgo de dolo podría ser significativo. La cláusula C2 sobre renovación automática por 12 meses sin aviso previo también es inadecuada, ya que excede el preaviso de 30 días permitido por la política ficticia.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"clausulas\": [\"C4\"],\n      \"nivel\": \"ALTO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Esto es inaceptable en un contrato de software de gestión de inventario, donde los cambios de precio deben ser negociados y acordados previamente. No se puede permitir que el proveedor pueda cambiar las tarifas sin ninguna comunicación previa.\"\n    }\n  ],\n  \"alertas\": [\n    \"La cláusula C1 establece un límite de responsabilidad de 2.000 euros, incluso en caso de dolo, lo que puede ser inadecuado para un contrato de software de gestión de inventario.\",\n    \"La cláusula C2 permite una renovación automática sin preaviso, lo que excede el preaviso de 30 días permitido por la política ficticia.\"\n  ]\n}",
+          "fragmento_truncado": false
+        },
+        {
+          "estado": "validado",
+          "segundos": 37.455,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 37436840993,
+            "load_duration": 862122,
+            "prompt_eval_count": 1205,
+            "eval_count": 541,
+            "eval_duration": 29620592000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "C1",
+              "C2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula C1 establece un límite de responsabilidad de 2.000 euros, incluso en caso de dolo. Esto puede ser considerado inadecuado en términos de riesgo comercial, ya que no se especifica claramente si el límite de responsabilidad se aplica al dolo. La cláusula C2 sobre renovación automática por 12 meses salvo aviso con 90 días de antelación supera la política ficticia de 30 días, lo que podría ser un posible problema jurídico."
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "C3"
+            ],
+            "nivel": "BAJO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula C3 sobre alojar datos de contacto de empleados por cuenta del cliente no es un riesgo comercial significativo, ya que no se especifica claramente si el proveedor está obligado a almacenar estos datos o si hay un riesgo de responsabilidad en caso de violación de la privacidad de los datos."
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "C4"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula C4 sobre cambios de precio sin preaviso es un riesgo comercial, ya que no se especifica claramente si el proveedor está obligado a comunicar los cambios de precio o si hay un riesgo de responsabilidad en caso de cambios no previstos. La política ficticia no menciona nada sobre cambios de precio sin preaviso, por lo que podría ser un posible problema jurídico."
+          }
+        ],
+        "alertas": [
+          "Revisar el límite de responsabilidad de 2.000 euros en la cláusula C1 para asegurar que se aplica al dolo. La cláusula C2 sobre renovación automática por 12 meses salvo aviso con 90 días de antelación supera la política ficticia de 30 días, lo que podría ser un posible problema jurídico."
+        ]
+      }
+    },
+    {
+      "agente": "Legal Research",
+      "entrada": {
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "C1",
+              "C2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial"
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "C3"
+            ],
+            "nivel": "BAJO",
+            "naturaleza": "comercial"
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "C4"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial"
+          }
+        ],
+        "clausulas_originales": [
+          {
+            "id": "C1",
+            "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+          },
+          {
+            "id": "C2",
+            "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+          },
+          {
+            "id": "C3",
+            "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+          },
+          {
+            "id": "C4",
+            "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "CC1091",
+            "text": "CC art. 1091: fuerza obligatoria de los contratos."
+          },
+          {
+            "id": "CC1102",
+            "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo."
+          },
+          {
+            "id": "CC1255",
+            "text": "CC art. 1255: libertad de pactos dentro de los límites legales."
+          },
+          {
+            "id": "CC1256",
+            "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes."
+          },
+          {
+            "id": "RGPD28",
+            "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo."
+          }
+        ],
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "C1",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102",
+            "riesgos": [
+              "R1"
+            ]
+          },
+          {
+            "clausula": "C2",
+            "tipo": "renovacion",
+            "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+            "fuente": null,
+            "riesgos": [
+              "R1"
+            ]
+          },
+          {
+            "clausula": "C3",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28",
+            "riesgos": [
+              "R2"
+            ]
+          },
+          {
+            "clausula": "C4",
+            "tipo": "precio_unilateral",
+            "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+            "fuente": "CC1256",
+            "riesgos": [
+              "R3"
+            ]
+          }
+        ],
+        "hechos_literales": [
+          {
+            "clausula": "C2",
+            "hecho": "Preaviso expreso: 90 días. No equivale a ausencia de aviso."
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "rechazado",
+          "error": "Fuente pertinente omitida: C3 RGPD28 (R2); C4 CC1256 (R3)",
+          "segundos": 54.248,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 54234555530,
+            "load_duration": 882642,
+            "prompt_eval_count": 1346,
+            "eval_count": 692,
+            "eval_duration": 38807371000,
+            "done_reason": "stop"
+          },
+          "fragmento_rechazado": "{\n  \"analisis\": [\n    {\n      \"riesgo\": \"R1\",\n      \"referencias\": [\"CC1091\", \"CC1102\"],\n      \"aplicacion\": \"La cláusula C1 limita la responsabilidad del proveedor a 2.000 euros, incluso en caso de dolo. Según CC1102, la renuncia a la acción por dolo es nula. Por lo tanto, la cláusula C1 podría ser considerada inaplicable si se considera que el límite de responsabilidad no incluye el dolo.\",\n      \"incertidumbre\": \"La cláusula C1 podría ser considerada inaplicable si se considera que el límite de responsabilidad no incluye el dolo. Esto podría afectar el nivel de riesgo de R1.\"\n    },\n    {\n      \"riesgo\": \"R2\",\n      \"referencias\": [\"CC1256\"],\n      \"aplicacion\": \"La cláusula C2 permite una renovación automática por 12 meses sin aviso previo. Según CC1256, la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes. Sin embargo, la política ficticia exige un preaviso de 30 días, lo que no es por sí solo ilegal.\",\n      \"incertidumbre\": \"La cláusula C2 permite una renovación automática sin aviso previo, lo que podría ser considerado un riesgo para R2 si no se cumple con la política ficticia de preaviso de 30 días.\"\n    },\n    {\n      \"riesgo\": \"R3\",\n      \"referencias\": [\"RGPD28\"],\n      \"aplicacion\": \"La cláusula C3 establece que el proveedor alojará datos de contacto de empleados por cuenta del cliente, y el anexo de tratamiento debe acordarse tras la firma. Según RGPD28, el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo. La política ficticia exige que el anexo de tratamiento se acuerde antes de la firma si aplica.\",\n      \"incertidumbre\": \"La cláusula C3 podría ser considerada inaplicable si se considera que el anexo de tratamiento debe acordarse antes de la firma, lo que no es por sí solo ilegal. Esto podría afectar el nivel de riesgo de R3.\"\n    }\n  ],\n  \"alertas\": [\n    \"La cláusula C1 podría ser considerada inaplicable si se considera que el límite de responsabilidad no incluye el dolo.\",\n    \"La cláusula C2 permite una renovación automática sin aviso previo, lo que podría ser considerado un riesgo para R2 si no se cumple con la política ficticia de preaviso de 30 días.\",\n    \"La cláusula C3 podría ser considerada inaplicable si se considera que el anexo de tratamiento debe acordarse antes de la firma, lo que no es por sí solo ilegal.\"\n  ]\n}",
+          "fragmento_truncado": false
+        },
+        {
+          "estado": "validado",
+          "segundos": 41.669,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 41648297742,
+            "load_duration": 976024,
+            "prompt_eval_count": 1401,
+            "eval_count": 552,
+            "eval_duration": 31356437000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "analisis": [
+          {
+            "riesgo": "R1",
+            "referencias": [
+              "CC1102"
+            ],
+            "aplicacion": "La cláusula C1 limita la responsabilidad del proveedor a 2.000 euros, incluso en caso de dolo. Según CC1102, la renuncia a exigir responsabilidad por dolo es nula. Por lo tanto, la cláusula C1 podría ser considerada inaplicable si se incluye un límite al dolo.",
+            "incertidumbre": "El riesgo R1 se presenta si la cláusula C1 no se aplica debido a la nulidad de la renuncia a exigir responsabilidad por dolo."
+          },
+          {
+            "riesgo": "R2",
+            "referencias": [
+              "RGPD28"
+            ],
+            "aplicacion": "La cláusula C3 establece que el proveedor alojará datos de contacto de empleados por cuenta del cliente, y el anexo de tratamiento debe ser acordado tras la firma. Según RGPD28, el acuerdo debe regir el tratamiento, no siempre antes de la firma.",
+            "incertidumbre": "El riesgo R2 se presenta si el proveedor no acuerda el anexo de tratamiento antes de la firma, lo que podría violar RGPD28."
+          },
+          {
+            "riesgo": "R3",
+            "referencias": [
+              "CC1256"
+            ],
+            "aplicacion": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Según CC1256, la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes. Por lo tanto, la cláusula C4 podría ser considerada inaplicable si no se requiere un acuerdo escrito para cambios de precio.",
+            "incertidumbre": "El riesgo R3 se presenta si el proveedor modifica las tarifas sin un acuerdo escrito, lo que podría violar CC1256."
+          }
+        ],
+        "alertas": [
+          "La cláusula C1 podría ser inaplicable si se incluye un límite al dolo.",
+          "El riesgo R2 se presenta si el proveedor no acuerda el anexo de tratamiento antes de la firma.",
+          "El riesgo R3 se presenta si el proveedor modifica las tarifas sin un acuerdo escrito."
+        ]
+      }
+    },
+    {
+      "agente": "Contract Drafting",
+      "entrada": {
+        "hechos_originales": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar."
+        },
+        "clausulas_originales": [
+          {
+            "id": "C1",
+            "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+          },
+          {
+            "id": "C2",
+            "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+          },
+          {
+            "id": "C3",
+            "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+          },
+          {
+            "id": "C4",
+            "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+          }
+        ],
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "C1",
+              "C2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial"
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "C3"
+            ],
+            "nivel": "BAJO",
+            "naturaleza": "comercial"
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "C4"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial"
+          }
+        ],
+        "investigacion": [
+          {
+            "riesgo": "R1",
+            "referencias": [
+              "CC1102"
+            ]
+          },
+          {
+            "riesgo": "R2",
+            "referencias": [
+              "RGPD28"
+            ]
+          },
+          {
+            "riesgo": "R3",
+            "referencias": [
+              "CC1256"
+            ]
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "CC1102",
+            "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo."
+          },
+          {
+            "id": "CC1256",
+            "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes."
+          },
+          {
+            "id": "RGPD28",
+            "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo."
+          }
+        ],
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "C1",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          },
+          {
+            "clausula": "C2",
+            "tipo": "renovacion",
+            "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+            "fuente": null
+          },
+          {
+            "clausula": "C3",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "C4",
+            "tipo": "precio_unilateral",
+            "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+            "fuente": "CC1256"
+          }
+        ],
+        "hechos_literales": [
+          {
+            "clausula": "C2",
+            "hecho": "Preaviso expreso: 90 días. No equivale a ausencia de aviso."
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 34.834,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 34819917229,
+            "load_duration": 915282,
+            "prompt_eval_count": 1274,
+            "eval_count": 359,
+            "eval_duration": 20159349000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida_generada": {
+        "propuestas": [
+          {
+            "riesgo": "R1",
+            "clausulas": [
+              "C1",
+              "C2"
+            ],
+            "redaccion": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo. Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+            "condiciones": "Excluirá el dolo del límite cuando proceda; si se negocia preaviso, un solo plazo de 90 días."
+          },
+          {
+            "riesgo": "R2",
+            "clausulas": [
+              "C3"
+            ],
+            "redaccion": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+            "condiciones": "Tarifas por acuerdo escrito de ambas partes."
+          },
+          {
+            "riesgo": "R3",
+            "clausulas": [
+              "C4"
+            ],
+            "redaccion": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+            "condiciones": "Tarifas por acuerdo escrito de ambas partes."
+          }
+        ],
+        "alertas": [
+          "Excluirá el dolo del límite cuando proceda; si se negocia preaviso, un solo plazo de 90 días.",
+          "Tarifas por acuerdo escrito de ambas partes.",
+          "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática."
+        ]
+      },
+      "ajustes_deterministas": [
+        {
+          "campo": "R1.redaccion",
+          "motivo": "la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta una exclusión explícita del dolo del límite de responsabilidad; no consta un único preaviso de hasta 30 días conforme a la política ficticia; negociar y revisar.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "R1.condiciones",
+          "motivo": "La propuesta ha sido retirada.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "R2.redaccion",
+          "motivo": "la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta acuerdo de tratamiento antes de la firma conforme a la política ficticia; revisar también antes del inicio del tratamiento.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "R2.condiciones",
+          "motivo": "La propuesta ha sido retirada.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "R3.redaccion",
+          "motivo": "la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta acuerdo escrito de ambas partes conforme a la política ficticia; revisar la facultad de modificación.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "R3.condiciones",
+          "motivo": "La propuesta ha sido retirada.",
+          "accion": "retirado del informe de trabajo"
+        }
+      ],
+      "salida": {
+        "propuestas": [
+          {
+            "riesgo": "R1",
+            "clausulas": [
+              "C1",
+              "C2"
+            ],
+            "redaccion": "Revisión manual necesaria: la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta una exclusión explícita del dolo del límite de responsabilidad; no consta un único preaviso de hasta 30 días conforme a la política ficticia; negociar y revisar. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          },
+          {
+            "riesgo": "R2",
+            "clausulas": [
+              "C3"
+            ],
+            "redaccion": "Revisión manual necesaria: la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta acuerdo de tratamiento antes de la firma conforme a la política ficticia; revisar también antes del inicio del tratamiento. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          },
+          {
+            "riesgo": "R3",
+            "clausulas": [
+              "C4"
+            ],
+            "redaccion": "Revisión manual necesaria: la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta acuerdo escrito de ambas partes conforme a la política ficticia; revisar la facultad de modificación. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          }
+        ],
+        "alertas": [
+          "Excluirá el dolo del límite cuando proceda; si se negocia preaviso, un solo plazo de 90 días.",
+          "Tarifas por acuerdo escrito de ambas partes.",
+          "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática."
+        ]
+      }
+    },
+    {
+      "agente": "Quality Control",
+      "entrada": {
+        "expediente": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+          "clausulas": [
+            {
+              "id": "C1",
+              "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+            },
+            {
+              "id": "C2",
+              "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+            },
+            {
+              "id": "C3",
+              "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "C4",
+              "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+            },
+            {
+              "id": "C5",
+              "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+            }
+          ]
+        },
+        "faltantes": [],
+        "contradicciones": [],
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "C1",
+              "C2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula C1 establece un límite de responsabilidad de 2.000 euros, incluso en caso de dolo. Esto puede ser considerado inadecuado en términos de riesgo comercial, ya que no se especifica claramente si el límite de responsabilidad se aplica al dolo. La cláusula C2 sobre renovación automática por 12 meses salvo aviso con 90 días de antelación supera la política ficticia de 30 días, lo que podría ser un posible problema jurídico."
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "C3"
+            ],
+            "nivel": "BAJO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula C3 sobre alojar datos de contacto de empleados por cuenta del cliente no es un riesgo comercial significativo, ya que no se especifica claramente si el proveedor está obligado a almacenar estos datos o si hay un riesgo de responsabilidad en caso de violación de la privacidad de los datos."
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "C4"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula C4 sobre cambios de precio sin preaviso es un riesgo comercial, ya que no se especifica claramente si el proveedor está obligado a comunicar los cambios de precio o si hay un riesgo de responsabilidad en caso de cambios no previstos. La política ficticia no menciona nada sobre cambios de precio sin preaviso, por lo que podría ser un posible problema jurídico."
+          }
+        ],
+        "investigacion": [
+          {
+            "riesgo": "R1",
+            "referencias": [
+              "CC1102"
+            ],
+            "aplicacion": "La cláusula C1 limita la responsabilidad del proveedor a 2.000 euros, incluso en caso de dolo. Según CC1102, la renuncia a exigir responsabilidad por dolo es nula. Por lo tanto, la cláusula C1 podría ser considerada inaplicable si se incluye un límite al dolo.",
+            "incertidumbre": "El riesgo R1 se presenta si la cláusula C1 no se aplica debido a la nulidad de la renuncia a exigir responsabilidad por dolo."
+          },
+          {
+            "riesgo": "R2",
+            "referencias": [
+              "RGPD28"
+            ],
+            "aplicacion": "La cláusula C3 establece que el proveedor alojará datos de contacto de empleados por cuenta del cliente, y el anexo de tratamiento debe ser acordado tras la firma. Según RGPD28, el acuerdo debe regir el tratamiento, no siempre antes de la firma.",
+            "incertidumbre": "El riesgo R2 se presenta si el proveedor no acuerda el anexo de tratamiento antes de la firma, lo que podría violar RGPD28."
+          },
+          {
+            "riesgo": "R3",
+            "referencias": [
+              "CC1256"
+            ],
+            "aplicacion": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Según CC1256, la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes. Por lo tanto, la cláusula C4 podría ser considerada inaplicable si no se requiere un acuerdo escrito para cambios de precio.",
+            "incertidumbre": "El riesgo R3 se presenta si el proveedor modifica las tarifas sin un acuerdo escrito, lo que podría violar CC1256."
+          }
+        ],
+        "propuestas": [
+          {
+            "riesgo": "R1",
+            "clausulas": [
+              "C1",
+              "C2"
+            ],
+            "redaccion": "Revisión manual necesaria: la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta una exclusión explícita del dolo del límite de responsabilidad; no consta un único preaviso de hasta 30 días conforme a la política ficticia; negociar y revisar. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          },
+          {
+            "riesgo": "R2",
+            "clausulas": [
+              "C3"
+            ],
+            "redaccion": "Revisión manual necesaria: la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta acuerdo de tratamiento antes de la firma conforme a la política ficticia; revisar también antes del inicio del tratamiento. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          },
+          {
+            "riesgo": "R3",
+            "clausulas": [
+              "C4"
+            ],
+            "redaccion": "Revisión manual necesaria: la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa; no consta acuerdo escrito de ambas partes conforme a la política ficticia; revisar la facultad de modificación. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "CC1091",
+            "text": "CC art. 1091: fuerza obligatoria de los contratos."
+          },
+          {
+            "id": "CC1102",
+            "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo."
+          },
+          {
+            "id": "CC1255",
+            "text": "CC art. 1255: libertad de pactos dentro de los límites legales."
+          },
+          {
+            "id": "CC1256",
+            "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes."
+          },
+          {
+            "id": "RGPD28",
+            "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo."
+          }
+        ],
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "C1",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          },
+          {
+            "clausula": "C2",
+            "tipo": "renovacion",
+            "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+            "fuente": null
+          },
+          {
+            "clausula": "C3",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "C4",
+            "tipo": "precio_unilateral",
+            "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+            "fuente": "CC1256"
+          }
+        ],
+        "hechos_literales": [
+          {
+            "clausula": "C2",
+            "hecho": "Preaviso expreso: 90 días. No equivale a ausencia de aviso."
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 71.447,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 71432533245,
+            "load_duration": 990822,
+            "prompt_eval_count": 2255,
+            "eval_count": 697,
+            "eval_duration": 43694420000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "informe": "El borrador del contrato contiene inconsistencias y riesgos que deben ser revisados. Se identificaron riesgos R1, R2 y R3 relacionados con la cláusula C1 (renuncia a exigir responsabilidad por dolo), C3 (algoritmo de datos de empleados) y C4 (modificación unilateral de precios), respectivamente. Las inconsistencias incluyen la falta de especificación clara de responsabilidad por dolo en la cláusula C1, la falta de acuerdo de tratamiento antes de la firma en la cláusula C3, y la falta de acuerdo escrito en la modificación de precios en la cláusula C4. Las referencias legales CC1102, RGPD28 y CC1256 proporcionan contexto para estos riesgos. Las propuestas de revisión incluyen revisar el límite de responsabilidad por dolo, revisar el preaviso de renovación, revisar el acuerdo de tratamiento y revisar la facultad unilateral de modificar precios. El estado del borrador es pendiente_revision.",
+        "pendientes": [
+          "Revisión manual de la cláusula C1 para especificar claramente si la renuncia a exigir responsabilidad por dolo es aplicable.",
+          "Revisión manual de la cláusula C3 para asegurar que el acuerdo de tratamiento se acuerde antes de la firma.",
+          "Revisión manual de la cláusula C4 para garantizar que haya un acuerdo escrito para cualquier modificación de precios.",
+          "Revisión de la cláusula C2 para ajustar el preaviso a la política ficticia de 30 días.",
+          "Revisión de la cláusula C1 para asegurar que no se confunda la renuncia a exigir responsabilidad por dolo con el precio en sí mismo.",
+          "Revisión de la cláusula C3 para asegurar que el acuerdo de tratamiento se acuerde antes de la firma.",
+          "Revisión de la cláusula C4 para asegurar que haya un acuerdo escrito para cualquier modificación de precios."
+        ],
+        "inconsistencias": [
+          "La cláusula C1 no especifica claramente si la renuncia a exigir responsabilidad por dolo es aplicable.",
+          "La cláusula C3 no especifica claramente si el acuerdo de tratamiento debe ser acordado antes de la firma.",
+          "La cláusula C4 no especifica claramente si hay un acuerdo escrito para cualquier modificación de precios.",
+          "La cláusula C2 no ajusta el preaviso a la política ficticia de 30 días.",
+          "La cláusula C1 no especifica claramente si la renuncia a exigir responsabilidad por dolo se aplica al precio en sí mismo.",
+          "La cláusula C3 no especifica claramente si el acuerdo de tratamiento debe ser acordado antes de la firma.",
+          "La cláusula C4 no especifica claramente si hay un acuerdo escrito para cualquier modificación de precios."
+        ],
+        "estado": "pendiente_revision"
+      }
+    }
+  ],
+  "error": null,
+  "segundos": 345.318,
+  "fuentes": [
+    {
+      "id": "CC1091",
+      "text": "CC art. 1091: fuerza obligatoria de los contratos.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1091"
+    },
+    {
+      "id": "CC1102",
+      "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1102"
+    },
+    {
+      "id": "CC1255",
+      "text": "CC art. 1255: libertad de pactos dentro de los límites legales.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1255"
+    },
+    {
+      "id": "CC1256",
+      "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1256"
+    },
+    {
+      "id": "RGPD28",
+      "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo.",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679"
+    }
+  ],
+  "controles_literales": [
+    {
+      "clausula": "C1",
+      "tipo": "dolo",
+      "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+      "fuente": "CC1102"
+    },
+    {
+      "clausula": "C2",
+      "tipo": "renovacion",
+      "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+      "fuente": null
+    },
+    {
+      "clausula": "C3",
+      "tipo": "encargo",
+      "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+      "fuente": "RGPD28"
+    },
+    {
+      "clausula": "C4",
+      "tipo": "precio_unilateral",
+      "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+      "fuente": "CC1256"
+    }
+  ],
+  "firma": false,
+  "envio": false,
+  "supervision": "obligatoria; no certifica el fondo",
+  "hash_entrada": "94f66158257d576704de32906198ad301db0da48b85c898b489ec402fb452963"
+}

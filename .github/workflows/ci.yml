@@ -72,3 +72,16 @@ jobs:
             evidencias/validacion-ci/
           if-no-files-found: warn
           retention-days: 14
+      - name: Conservar versión exacta de documentos académicos
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apolo-documentos-academicos
+          path: |
+            Memoria_Apolo_Law_Firm.docx
+            Memoria_Apolo_Law_Firm.pdf
+            Presentacion_Apolo_Law_Firm.pptx
+            Presentacion_Apolo_Law_Firm.pdf
+            MANIFIESTO_SHA256.txt
+          if-no-files-found: error
+          retention-days: 7
