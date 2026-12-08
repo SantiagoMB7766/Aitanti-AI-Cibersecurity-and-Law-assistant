@@ -29,7 +29,7 @@ Revisión de la presentación docente «Vuestro enjambre de agentes», caso prá
 No hay seis chats públicos alojados: son seis agentes locales que hacen llamadas independientes a Ollama con instrucciones y esquemas específicos. Se aportan enlaces a la implementación, al visor y a la traza real archivada como registro de las interacciones; confirmar que el profesor acepta este equivalente al enlace a conversaciones.
 
 - [Implementación de los seis agentes](../colmena.py).
-- [Instrucciones por agente: Intake, Contract Analyst, Risk Analyst, Legal Research, Contract Drafting y Quality Control](../Instrucciones_agentes.txt).
+- [Instrucciones por agente: Recepción, Análisis contractual, Análisis de riesgos, Consulta jurídica, Redacción contractual y Control de calidad](../Instrucciones_agentes.txt).
 - [Esquemas de intercambio](../esquemas_agentes.json).
 - [Visor de las seis etapas](../Demostracion_interactiva.html) y [vídeo de 70 s](../Demo_APOLO.mp4).
 - [Traza real de la tercera ejecución](../evidencias/historico/inferencia_48088222904.json) y [ejecución original de Actions](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48088222904).

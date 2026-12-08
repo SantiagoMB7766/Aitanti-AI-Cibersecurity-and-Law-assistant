@@ -1,12 +1,15 @@
-APOLO LAW FIRM — INICIO EN MAC
-1. Extraer el ZIP entero en Descargas. No abrir archivos dentro del ZIP.
-2. Instalar Python 3.10+ desde https://www.python.org/downloads/macos/ (instalador universal2).
-3. Para IA generativa: macOS 14 o posterior, instalar Ollama desde https://ollama.com/download/mac. Mover a Aplicaciones y abrir. Recomendado un Mac con chip M y memoria suficiente; Intel funciona por CPU y puede tardar mucho.
-4. Abrir PREPARAR_APOLO_MAC.command. Descarga el modelo local qwen2.5:3b si falta y abre la aplicación. Mantener Terminal abierto.
-5. En adelante, abrir INICIAR_APOLO_MAC.command. Si el navegador no se abre, acceder a http://127.0.0.1:8765.
-Si Finder no abre el archivo: abre Terminal, escribe /bin/bash seguido de un espacio, arrastra PREPARAR_APOLO_MAC.command a Terminal y pulsa Intro. No desactives la seguridad del Mac.
-Prueba rápida: seleccionar AL-032 o importar CASO_CLASE_AL032.json. Seleccionar Generativo local · seis agentes y Ejecutar revisión. No existe plazo garantizado ni aprobación jurídica.
-Para comprobar el programa sin Ollama: abrir INICIAR_APOLO_MAC.command, elegir Reglas · demostración sin modelo. El resultado de reglas NO es IA generativa.
-El modo presentación amplía los resultados; se pueden inspeccionar los agentes y las propuestas. Exportar el JSON y revisar las fuentes antes de usar cualquier conclusión.
-Demostracion_interactiva.html contiene una ejecución real histórica; se puede abrir sin instalación y no ejecuta IA nueva.
-No usar datos reales de clientes. Proyecto académico ficticio.
+APOLO LAW FIRM — ARRANQUE DESDE TERMINAL
+Con Python 3.10+, Ollama y Git instalados, abrir Terminal y pegar una línea cada vez:
+cd ~/Desktop
+git clone https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant.git APOLO-Law-Firm
+cd APOLO-Law-Firm
+open -a Ollama
+bash INICIAR_APOLO_MAC.command --check
+bash INICIAR_APOLO_MAC.command --prepare
+
+No cerrar Terminal. Si no aparece el navegador: http://127.0.0.1:8765
+La próxima vez: cd ~/Desktop/APOLO-Law-Firm && bash INICIAR_APOLO_MAC.command
+Si ya existe la carpeta, entrar en ella y ejecutar git pull --ff-only con la aplicación cerrada.
+No se necesita sudo, pip, Homebrew ni desactivar Gatekeeper.
+Si descargaste el ZIP, extrae todo y ejecuta /bin/bash seguido del archivo INICIAR_APOLO_MAC.command y --prepare desde Terminal.
+Prueba AL-032 con IA local; AL-026 para ver el caso de clase. El modo reglas no es IA generativa. El visor HTML y el vídeo son reproducciones históricas. No usar datos reales ni considerar el informe como autorización para firmar.

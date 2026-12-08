@@ -21,10 +21,10 @@ La inferencia duró 450,562 segundos y registró 10.403 tokens, seis llamadas y 
 ## Uso en clase (aprox. 1 min y 30 s)
 
 1. Abrir la vista de resumen e identificar que es una ejecución real registrada, no una simulación ni una ejecución en vivo. Explicar por qué no se espera siete minutos durante una exposición de quince.
-2. Mostrar Contract Analyst para localizar C1 y diferenciar el precio anual del límite de responsabilidad; abrir la respuesta original si preguntan por los ajustes.
-3. Mostrar Legal Research y explicar el art. 1102 CC. El corpus usa fuentes oficiales, pero una cita presente no garantiza interpretación correcta.
-4. Mostrar Contract Drafting y las propuestas retiradas. Explicar la diferencia entre un texto generado y una cláusula que puede utilizarse tras revisión jurídica.
-5. Terminar en Quality Control: firma y envío no autorizados. Si es necesario, reproducir el vídeo en lugar de la navegación (no ambos dentro del mismo tramo de exposición).
+2. Mostrar Análisis contractual para localizar C1 y diferenciar el precio anual del límite de responsabilidad; abrir la respuesta original si preguntan por los ajustes.
+3. Mostrar Consulta jurídica y explicar el art. 1102 CC. El corpus usa fuentes oficiales, pero una cita presente no garantiza interpretación correcta.
+4. Mostrar Redacción contractual y las propuestas retiradas. Explicar la diferencia entre un texto generado y una cláusula que puede utilizarse tras revisión jurídica.
+5. Terminar en Control de calidad: firma y envío no autorizados. Si es necesario, reproducir el vídeo en lugar de la navegación (no ambos dentro del mismo tramo de exposición).
 
 La ejecución en directo sigue disponible en la aplicación principal mediante Ollama; el vídeo y el visor son respaldo para la exposición. El grupo no debe afirmar que ha ejecutado personalmente una prueba que se realizó en un runner ni que todos los borradores son correctos.
 

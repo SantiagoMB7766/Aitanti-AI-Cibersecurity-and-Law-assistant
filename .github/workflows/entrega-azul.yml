@@ -1,0 +1,63 @@
+name: Regenerar entrega APOLO azul
+on:
+  push:
+    branches: [apolo/entrega-azul-es]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apolo-entrega-azul
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/apolo/entrega-azul-es'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar herramientas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-impress libreoffice-writer ffmpeg poppler-utils
+          python -m pip install playwright==1.51.0 python-pptx python-docx reportlab Pillow
+          browser="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$browser" ]; then
+            echo "APOLO_CHROMIUM=$browser" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Pruebas y materiales sincronizados
+        run: |
+          node test.js > /tmp/reglas.json
+          python test_colmena.py
+          python test_servidor.py
+          python test_demostracion.py
+          python browser_test.py
+          python reconstruir_entrega.py
+          git restore -- evidencias pruebas_colmena.json pruebas_interfaz.json
+          python -c 'from reconstruir_entrega import manifest; manifest()'
+          sha256sum -c MANIFIESTO_SHA256.txt
+          mkdir -p /tmp/revision-visual
+          pdftoppm -scale-to 1200 -png Presentacion_Apolo_Law_Firm.pdf /tmp/revision-visual/diapositiva
+          pdftoppm -scale-to 1200 -png docs/Guia_del_equipo.pdf /tmp/revision-visual/guia
+      - name: Conservar entrega y render de revisión
+        uses: actions/upload-artifact@v4
+        with:
+          name: apolo-entrega-academica-azul
+          path: |
+            descargables/Entrega_Academica_APOLO.zip
+            descargables/APOLO_Mac.zip
+            descargables/APOLO_Windows.zip
+            /tmp/revision-visual/
+      - name: Publicar materiales en la rama de entrega
+        run: |
+          git add -- Presentacion_Apolo_Law_Firm.pptx Presentacion_Apolo_Law_Firm.pdf Memoria_Apolo_Law_Firm.docx Memoria_Apolo_Law_Firm.pdf docs/Guia_del_equipo.pdf Demo_APOLO.mp4 descargables/APOLO_Mac.zip descargables/APOLO_Windows.zip descargables/Entrega_Academica_APOLO.zip MANIFIESTO_SHA256.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenerar y sincronizar entrega académica APOLO'
+          git push origin HEAD:apolo/entrega-azul-es
