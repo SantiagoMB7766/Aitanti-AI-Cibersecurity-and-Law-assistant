@@ -6,11 +6,12 @@ Revisión de contratos empresariales con seis agentes de IA locales. Proyecto ac
 
 | Archivo | Uso |
 |---|---|
+| [Entrega académica completa — ZIP](descargables/Entrega_Academica_APOLO.zip?raw=true) | Presentación, memoria, vídeo, guía, instrucciones y evidencias para el profesor |
 | [Windows 64 bits — ZIP con ejecutable](descargables/APOLO_Windows.zip?raw=true) | Extraer y abrir `APOLO_Windows.exe` |
 | [Mac — ZIP con lanzadores](descargables/APOLO_Mac.zip?raw=true) | Extraer y abrir `PREPARAR_APOLO_MAC.command` |
 | [Guía del equipo (PDF)](docs/Guia_del_equipo.pdf?raw=true) | Instalación, campos, casos, seis agentes y defensa |
 | [PowerPoint](Presentacion_Apolo_Law_Firm.pptx?raw=true) · [PDF](Presentacion_Apolo_Law_Firm.pdf?raw=true) | Presentación académica de 14 diapositivas |
-| [Memoria PDF](Memoria_Apolo_Law_Firm.pdf?raw=true) · [Word](Memoria_Apolo_Law_Firm.docx?raw=true) | Documentación académica, 9 páginas |
+| [Memoria PDF](Memoria_Apolo_Law_Firm.pdf?raw=true) · [Word](Memoria_Apolo_Law_Firm.docx?raw=true) | Documentación académica |
 | [Vídeo (70 s)](Demo_APOLO.mp4?raw=true) | Reproducción de una inferencia registrada |
 | [Visor interactivo](Demostracion_interactiva.html?raw=true) | Descargar HTML y abrir en el navegador; sin IA nueva ni instalación |
 
@@ -52,7 +53,7 @@ La última orden comprueba y descarga el modelo si falta y abre la interfaz. No 
 
 Seleccionar AL-032 (caso breve), AL-026 (caso del vídeo) o Nuevo contrato. Referencia interna, cliente y proveedor ficticios, importe numérico en euros, duración, objetivo y cláusulas. Una cláusula por línea (`C1 | texto`), identificadores únicos; hasta 15 cláusulas y 6.500 caracteres JSON. Si falta un dato, dejarlo vacío.
 
-Elegir Generativo local · seis agentes y pulsar Ejecutar revisión. El modo presentación permite seguir las etapas y mostrar la mesa de negociación. Exportar el JSON y revisar las fuentes y propuestas. **Reglas no es IA generativa.** La inferencia puede tardar varios minutos o interrumpirse; ensayar antes de clase.
+Elegir IA local · seis agentes y pulsar Ejecutar revisión. El modo presentación permite seguir las etapas y mostrar la mesa de negociación. Exportar el JSON y revisar las fuentes y propuestas. **Reglas no es IA generativa.** La inferencia puede tardar varios minutos o interrumpirse; ensayar antes de clase.
 
 ## Enjambre
 
@@ -64,10 +65,20 @@ La aplicación no firma, envía ni aprueba contratos. No introducir datos reales
 
 ## Evidencias y desarrollo
 
-[Requisitos del profesor](docs/COTEJO_NHAD.md) · [Estado y límites](docs/ESTADO_ENTREGA.md) · [Demostración](docs/DEMOSTRACION.md) · [Validación](docs/VALIDACION.md) · [Historial](docs/HISTORIAL.md).
+[Requisitos del profesor](docs/COTEJO_NHAD.md) · [Estado y límites](docs/ESTADO_ENTREGA.md) · [Demostración](docs/DEMOSTRACION.md) · [Validación](docs/VALIDACION.md) · [Historial anterior a la limpieza](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/blob/9133dff29b1de0bdca97077b1ec8cb750a13a94c/docs/HISTORIAL.md).
 
 El vídeo y la presentación conservan sus evidencias históricas. Las nuevas inferencias y validación de la revisión 3f4eb7a terminaron correctamente ([inferencia](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48125022376), [validación](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48125022271)). El arranque Linux y pruebas de software son verificables; no se ha completado la prueba nativa de macOS ni Windows. Los dos intentos del runner Mac se cancelaron antes de ejecutar código. Las comprobaciones nativas quedan en el workflow manual separado; no son pruebas de inferencia.
 
-Los descargables son archivos permanentes del repositorio. El código de los lanzadores, pruebas y evidencias se conserva para reproducibilidad; no hay que instalar dependencias de desarrollo para usar APOLO.
+Los descargables son archivos permanentes del repositorio. Se mantienen los archivos necesarios para ejecutar, probar y regenerar la entrega, y las trazas originales usadas como casos de regresión. Las antiguas capturas, vídeos, informes y resultados de pruebas se conservan en el [archivo histórico de Git](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/tree/9133dff29b1de0bdca97077b1ec8cb750a13a94c/). No hay que instalar dependencias de desarrollo para usar APOLO.
+
+## Estructura
+
+- Aplicación: `servidor.py`, `colmena.py`, `controles_fondo.py`, `datos_proyecto.json`, `engine.js` y `Apolo_Law_Firm.html`.
+- Lanzadores: `INICIAR_APOLO*`, preparación del modelo y `launcher/`.
+- Entrega: presentación, memoria, vídeo y visor vigentes; `descargables/` contiene los tres ZIP oficiales.
+- `docs/` contiene las guías y referencias académicas vigentes; `evidencias/` conserva únicamente las trazas necesarias para demostrar y probar el proyecto.
+- Pruebas y compilación: `test_*.py`, `test.js`, `browser_test.py` y scripts de empaquetado. Sus resultados locales se ignoran; CI publica los nuevos como artefactos.
+
+Para regenerar documentos, vídeo y paquetes, consultar [Demostración](docs/DEMOSTRACION.md). El manifiesto SHA-256 verifica los archivos publicados.
 
 **IA utilizada:** ChatGPT (GPT-6.2) para asistencia en desarrollo y documentación; Qwen2.5:3b/7b mediante Ollama para inferencias. Consultar memoria y referencias. El grupo debe ensayar, repartir los agentes, cotejar el enunciado Word de Canvas y revisar sus propias pruebas antes de la entrega.

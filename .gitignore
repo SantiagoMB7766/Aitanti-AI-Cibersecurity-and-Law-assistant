@@ -86,3 +86,9 @@ $RECYCLE.BIN/
 /APOLO_Windows.exe
 /capturas_video/
 /launcher/app/
+
+# Resultados generados de pruebas y capturas (no versionar)
+/pruebas_colmena.json
+/pruebas_interfaz.json
+/evidencias/*.png
+/evidencias/traza_reglas_real.json

@@ -1,33 +1,28 @@
-# Demostración para la defensa oral
+# Demostración de APOLO LAW FIRM
 
-## Material audiovisual actualizado
+## Materiales vigentes
 
-- [Demostracion_interactiva.html](../Demostracion_interactiva.html): ocho pantallas con el caso, los seis agentes y el resultado. Contiene la traza íntegra de la décima ejecución en JSON, con explicaciones separadas y originales desplegables. Navegación sin red ni dependencias. Se comprobó en Chromium con contenido cargado en modo offline; no se pudo abrir file:// en el entorno de creación por restricciones del navegador. La prueba de doble clic queda para el portátil del grupo.
-- [Demo_APOLO.mp4](../Demo_APOLO.mp4): 70 segundos, 1920 × 1080, H.264, sin audio. Capturas de la aplicación actual reproduciendo la décima inferencia histórica, con tiempo comprimido; no grabación de una inferencia nueva. Se comprobó la decodificación completa.
-- [Guía del equipo](Guia_del_equipo.pdf): 9 páginas: instalación Mac, campos, casos AL-026 y AL-032, seis agentes, ensayo, ocho requisitos docentes, evidencias y preguntas. No asigna agentes a personas.
+- [Visor interactivo](../Demostracion_interactiva.html): ocho pantallas, seis agentes en español, entrada, salida, ajustes y resultado. Conserva íntegra la [traza histórica](../evidencias/historico/inferencia_48112277383.json) de la décima ejecución. No llama a Ollama ni necesita internet.
+- [Vídeo](../Demo_APOLO.mp4): 70 segundos, H.264, sin audio. Reproduce esa misma ejecución histórica en la interfaz azul, con el tiempo comprimido. No es una inferencia nueva.
+- [Guía del equipo](Guia_del_equipo.pdf) y [guía de clase](GUIA_CLASE.md): instalación, reparto, ejemplos y preparación de la defensa.
+- [Entrega académica ZIP](../descargables/Entrega_Academica_APOLO.zip): incluye los materiales y las capturas actuales.
 
-## Material anterior (tercera ejecución)
+## Cómo presentarlo
 
-- `Demostracion_AL026.html`: visor navegable y autónomo de la tercera ejecución generativa real de AL-026. Puede abrirse sin Ollama ni conexión. Permite mostrar el expediente, los seis agentes, sus tiempos, salidas de trabajo, entradas, respuestas originales y ajustes registrados. Los enlaces a fuentes oficiales requieren internet si se pulsan. El visor no llama al modelo, no aprueba contratos y no modifica la evidencia.
-- `Demo_Generativa_AL026.mp4`: montaje de siete capturas reales de ese visor, 60 segundos, 1440 × 1000, sin audio. El rótulo permanente identifica que se trata de una reproducción histórica, no de una inferencia en directo. La versión anterior `Demo_Apolo_Law_Firm.mp4` conserva la demostración del motor de reglas y no se debe confundir con esta.
-- `evidencias/demo/`: las siete capturas utilizadas y el registro de pruebas.
+Abrir el software e iniciar AL-032 con Ollama si se ha ensayado previamente. Para explicar todo el flujo en el tiempo disponible, usar el visor o el vídeo de AL-026. Identificar las reproducciones como históricas; el motor de reglas no es IA generativa. Mostrar una cláusula, su riesgo, la referencia y el borrador. El abogado debe revisar las propuestas: en la décima ejecución se retiraron las tres, y se mantuvo una falsa contradicción de importes.
 
-## Procedencia y límites
+La [ejecución original de Actions](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48112277383) completó seis etapas en 680,041 segundos. El éxito técnico no acredita precisión jurídica. La declaración de IA y las limitaciones se conservan en los documentos.
 
-La fuente es [GitHub Actions 48088222904](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48088222904), ejecutada con Qwen2.5:3b y Ollama 0.40.21. La traza original está archivada en `evidencias/historico/inferencia_48088222904.json`. El generador comprueba su SHA-256 antes de mostrarla. Se añaden por separado las observaciones de la revisión posterior recogidas en `REVISION_48088222904.md`; no se altera ninguna salida del modelo. El visor corresponde a la versión probada, no necesariamente a la revisión más reciente del coordinador.
+## Regeneración para desarrollo
 
-La inferencia duró 450,562 segundos y registró 10.403 tokens, seis llamadas y nueve ajustes deterministas. Las tres referencias requeridas están vinculadas a los riesgos; las nueve comprobaciones observables de la rúbrica no son una medida de precisión jurídica. Se detectaron errores de fondo. Dos propuestas se retiraron durante la ejecución; las otras dos no se ajustaban a la política ficticia del cliente. El visor expone estas limitaciones de forma expresa.
+Con Python 3.10+, Go, LibreOffice, ffmpeg, Playwright, Chromium, python-pptx, reportlab y Pillow disponibles:
 
-## Uso en clase (aprox. 1 min y 30 s)
+```bash
+python test_demostracion.py
+python reconstruir_entrega.py
+python test_paquetes.py
+```
 
-1. Abrir la vista de resumen e identificar que es una ejecución real registrada, no una simulación ni una ejecución en vivo. Explicar por qué no se espera siete minutos durante una exposición de quince.
-2. Mostrar Análisis contractual para localizar C1 y diferenciar el precio anual del límite de responsabilidad; abrir la respuesta original si preguntan por los ajustes.
-3. Mostrar Consulta jurídica y explicar el art. 1102 CC. El corpus usa fuentes oficiales, pero una cita presente no garantiza interpretación correcta.
-4. Mostrar Redacción contractual y las propuestas retiradas. Explicar la diferencia entre un texto generado y una cláusula que puede utilizarse tras revisión jurídica.
-5. Terminar en Control de calidad: firma y envío no autorizados. Si es necesario, reproducir el vídeo en lugar de la navegación (no ambos dentro del mismo tramo de exposición).
+El script captura la aplicación con la traza histórica, actualiza los documentos, genera el vídeo, reconstruye los paquetes y calcula el manifiesto. No realiza inferencia nueva. Para regenerar solo el ZIP académico a partir de los materiales publicados: `python reconstruir_entrega.py --solo-zip`. Se conservan las capturas vigentes del ZIP anterior si no se han generado nuevas.
 
-La ejecución en directo sigue disponible en la aplicación principal mediante Ollama; el vídeo y el visor son respaldo para la exposición. El grupo no debe afirmar que ha ejecutado personalmente una prueba que se realizó en un runner ni que todos los borradores son correctos.
-
-## Reproducción técnica
-
-`python generar_demostracion.py` regenera el HTML a partir de la traza archivada. `python test_demostracion.py` comprueba la igualdad del HTML, la integridad del origen, escape de texto y rótulos. Con Playwright, Chromium y ffmpeg instalados, `python grabar_demostracion.py` regenera las capturas, el registro de pruebas y el vídeo. Se comprobó localmente con Chromium 144.0.7559.96: siete vistas, acceso a las seis salidas originales, cero errores JS y cero solicitudes de red durante la navegación; ffprobe confirmó 60 segundos. No se realizó una nueva inferencia para crear este material. La declaración de IA académica se mantiene.
+Las capturas y las pruebas nuevas se conservan como artefactos de CI o archivos locales ignorados. Los vídeos anteriores, el primer visor, sus scripts y los resultados antiguos están en el [archivo histórico](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/tree/9133dff29b1de0bdca97077b1ec8cb750a13a94c/); no se usan para la distribución actual.
