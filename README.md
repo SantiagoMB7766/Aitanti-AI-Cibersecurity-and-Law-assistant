@@ -2,6 +2,17 @@
 
 Universidad Francisco de Vitoria · NHAD · caso práctico académico. Despacho ficticio e independiente, sin afiliación con Arceus Legal. Todos los datos son ficticios. El prototipo no presta servicios jurídicos ni firma, envía o aprueba contratos.
 
+## Estado de la entrega (evidencias verificadas hasta PR #10)
+
+- CI de software: 92 comprobaciones superadas (9 reglas, 31 coordinador, 5 auditoría, 14 controles, 9 evaluador, 4 demostración, 12 HTTP y 8 interfaz). [Ejecución 48102293791](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48102293791). Las pruebas con fixtures no miden calidad jurídica.
+- [Comparativa 3B/7B](evidencias/historico/COMPARATIVA_3B_7B.md): seis etapas en ambos modelos; 470,840 frente a 739,722 s; 0/4 frente a 2/4 propuestas no retiradas. Se mantiene 3B por defecto provisionalmente. No es una comparación energética ni una medida de precisión.
+- [Validación de cinco expedientes](evidencias/historico/validacion_48093978482/REVISION.md): solo uno de cuatro contratos no hostiles completó las seis etapas, con errores jurídicos. La inyección conocida se bloqueó antes del modelo.
+- [Quinta inferencia](evidencias/historico/REVISION_48100140548.md): tres etapas completadas; Research se interrumpió por referencias omitidas. Las correcciones de la PR #10 tienen CI verde, pero requieren otra inferencia.
+- [Demostración histórica](docs/DEMOSTRACION.md): visor de las seis etapas y vídeo de un minuto, con resultados y limitaciones explícitos.
+- Cierre pendiente: verificar las nuevas inferencias, revisar el fondo, sincronizar documentos editables y PDF, cotejar el enunciado original del profesor y confirmar los datos académicos del grupo.
+
+El resto de la página conserva la evolución de las pruebas, incluidas las versiones anteriores. No se debe presentar una prueba histórica como resultado de la versión actual.
+
 ## Inicio en Windows
 
 1. Descomprime todo el ZIP en una carpeta normal. Instala Python 3.10 o posterior desde https://www.python.org/downloads/ (marca Add Python to PATH), si no lo tienes.
@@ -9,7 +20,7 @@ Universidad Francisco de Vitoria · NHAD · caso práctico académico. Despacho 
 3. Para la colmena generativa, instala Ollama desde https://ollama.com/download/windows, ábrelo y ejecuta `PREPARAR_MODELO.cmd`. Descarga el modelo local `qwen2.5:3b` (requiere internet inicialmente y espacio en disco). Tras instalarlo, `INICIAR_APOLO.cmd` es suficiente. Selecciona «Generativo local · seis agentes», caso AL-026, y pulsa Ejecutar revisión. Mantén abierta la consola. No se usa una API de pago. Si no hay modelo no se produce informe generativo ni se cambia a reglas automáticamente.
 4. Comprueba los seis estados y revisa informe, riesgos y fuentes. Exporta JSON; conserva la captura de la ejecución y devuelve ese JSON al equipo para completar la declaración y evaluación de IA. Si falla, exporta la traza parcial igualmente. Cierra la consola para detener el servidor.
 
-Alternativa sin interfaz para la prueba real: `PRUEBA_REAL.cmd` escribe `evidencias/traza_generativa_real.json` y registra el digest del modelo, versión Ollama, etapas y métricas. No hace falta ejecutar las dos pruebas para demostrar la misma integración. No compartas contratos reales. Si no se genera informe, devuelve el archivo de error. Linux/macOS: `ollama pull qwen2.5:3b`, `python3 servidor.py`. Si el puerto 8765 está ocupado, cierra la instancia anterior. Si el modelo de 3B es insuficiente, con hardware adecuado instala `qwen2.5:7b`, configura `APOLO_MODEL=qwen2.5:7b` antes de iniciar Python; no se ha comparado la calidad de ambos.
+Alternativa sin interfaz para la prueba real: `PRUEBA_REAL.cmd` escribe `evidencias/traza_generativa_real.json` y registra el digest del modelo, versión Ollama, etapas y métricas. No hace falta ejecutar las dos pruebas para demostrar la misma integración. No compartas contratos reales. Si no se genera informe, devuelve el archivo de error. Linux/macOS: `ollama pull qwen2.5:3b`, `python3 servidor.py`. Si el puerto 8765 está ocupado, cierra la instancia anterior. Si el modelo de 3B es insuficiente, con hardware adecuado instala `qwen2.5:7b`, configura `APOLO_MODEL=qwen2.5:7b` antes de iniciar Python; la comparación inicial está documentada en el enlace anterior; no certifica calidad jurídica.
 
 ## Estado de verificación
 
@@ -18,7 +29,7 @@ Alternativa sin interfaz para la prueba real: `PRUEBA_REAL.cmd` escribe `evidenc
 - 8 pruebas originales del motor JS y prueba adicional de contradicción de renovación; resultado en `pruebas.json` y `pruebas_adicionales.json`.
 - 16 pruebas Python sobre coordinación, contratos de datos y errores; respuestas controladas, no IA. `pruebas_colmena.json`.
 - 8 comprobaciones Chromium, usando un puente Playwright-Python hacia HTTP real debido a restricciones del navegador de creación. `pruebas_interfaz.json`, capturas y exportación real de reglas. Navegación directa en el equipo del grupo pendiente.
-- El runner GitHub Actions completó una inferencia real con Qwen2.5:3b en las seis etapas el 8/12/2026 ([ejecución 48067449045](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48067449045)). Tiempo entre Intake y QC: aproximadamente 510 s. La revisión de fondo detectó errores; el éxito estructural no certifica exactitud jurídica. El vídeo sigue siendo un montaje de capturas de reglas y errores, no una grabación generativa.
+- El runner GitHub Actions completó una inferencia real con Qwen2.5:3b en las seis etapas el 8/12/2026 ([ejecución 48067449045](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48067449045)). Tiempo entre Intake y QC: aproximadamente 510 s. La revisión de fondo detectó errores; el éxito estructural no certifica exactitud jurídica. El vídeo original muestra reglas y errores; existe además un vídeo de la reproducción histórica de una inferencia real (véase demostración).
 - El archivo NHAD_Caso_practico.html no estaba adjunto ni dentro del ZIP. Se han usado los requisitos expresos de la solicitud y el checklist anterior; falta cotejo literal con el enunciado.
 
 ## Diseño técnico
@@ -66,7 +77,7 @@ Referencias de diseño: [API y salidas estructuradas de Ollama](https://github.c
 - [Vídeo generativo de 60 segundos](Demo_Generativa_AL026.mp4), montaje de capturas del visor histórico; no es una inferencia en directo.
 - [Guía de demostración](docs/DEMOSTRACION.md) y [protocolo de evaluación de cinco casos ficticios](docs/VALIDACION.md).
 
-El vídeo anterior del motor de reglas se mantiene separado. La comparativa 3B/7B y las pruebas de casos adicionales se han iniciado en GitHub Actions; sus resultados deben revisarse antes de elegir el modelo definitivo.
+El vídeo anterior del motor de reglas se mantiene separado. La primera comparativa 3B/7B y la primera validación adicional están archivadas; el modelo definitivo y la nueva revisión de casos siguen pendientes.
 
 ## Evidencia generativa histórica
 
@@ -87,3 +98,7 @@ La revisión introduce esquemas de generación ajustados a los identificadores y
 ## Quinta inferencia: correspondencia entre riesgos y fuentes
 
 La ejecución [48100140548](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48100140548) se interrumpió después de tres etapas (314,411 s; 6.969 tokens registrados). Research omitió referencias obligatorias en ambos intentos: se conserva la evidencia original en `evidencias/historico/REVISION_48100140548.md`. El nuevo contexto vincula cada control literal con los IDs de riesgos reales, incluye diagnósticos conjuntos de todas las fuentes ausentes y pide separar riesgos de cuestiones distintas. Se conserva la validación independiente y no se insertan referencias para fingir aciertos. Se retiran afirmaciones de ausencia de preaviso cuando el riesgo solo afecta a cláusulas con preaviso expreso superior a la política ficticia. Tres regresiones reproducen los fallos de la quinta traza. La eficacia generativa requiere otra prueba real. Fuentes: [Código Civil, arts. 1102 y 1256](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763), [RGPD, art. 28](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679).
+
+## Validación uniforme de JSON
+
+Servidor HTTP, transporte Ollama y respuestas generativas comparten el mismo decodificador estricto. Se rechazan claves duplicadas, números no finitos, Unicode inválido, anidación excesiva y respuestas de transporte superiores a 2 MB. Los fragmentos rechazados con Unicode inválido se escapan para conservar una traza exportable. No se cambia el modelo, su contexto ni los criterios jurídicos. Tres nuevas regresiones verifican estas rutas; no equivalen a nueva inferencia real.

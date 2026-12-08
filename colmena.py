@@ -15,6 +15,26 @@ class Invalid(ValueError):
 class Unavailable(RuntimeError): pass
 
 def compact(x): return json.dumps(x,ensure_ascii=False,separators=(',',':'),allow_nan=False)
+def strict_json(data):
+    """Single decoder for HTTP, Ollama transport and generated JSON."""
+    def unique_pairs(pairs):
+        obj={}
+        for key,value in pairs:
+            if key in obj:
+                raise ValueError('Clave JSON duplicada')
+            obj[key]=value
+        return obj
+    def reject_constant(_):
+        raise ValueError('Número JSON no finito')
+    if isinstance(data,bytes):
+        data=data.decode('utf-8')
+    try:
+        value=json.loads(data,object_pairs_hook=unique_pairs,parse_constant=reject_constant)
+        compact(value).encode('utf-8')  # rejects overflow and escaped unpaired surrogates
+    except RecursionError as exc:
+        raise ValueError('JSON demasiado anidado') from exc
+    return value
+
 def norm(s): return ''.join(c for c in unicodedata.normalize('NFD',s.lower()) if unicodedata.category(c)!='Mn')
 def validate_case(c):
     if not isinstance(c,dict) or set(c)-{'id','cliente','proveedor','importe','plazo','objetivo','clausulas'}: raise Invalid('Campos de expediente no admitidos')
@@ -199,7 +219,13 @@ def request_json(path,body=None,timeout=8):
         class NoRedirect(urllib.request.HTTPRedirectHandler):
             def redirect_request(self,*a,**k): return None
         with urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect()).open(req,timeout=timeout) as r:
-            return json.loads(r.read(2_000_000))
+            data=r.read(2_000_001)
+            if len(data)>2_000_000:
+                raise ValueError('Respuesta de transporte excesiva')
+            value=strict_json(data)
+            if not isinstance(value,dict):
+                raise ValueError('Respuesta de transporte no es un objeto')
+            return value
     except (OSError,ValueError) as e: raise Unavailable('Ollama no disponible o respuesta de transporte inválida: '+str(e)) from e
 
 def model_info():
@@ -239,8 +265,8 @@ def run(c,emit=lambda e:None,backend=generate,info=model_info):
                 try:
                     raw,metrics=backend(i,c,prev,entry['intentos'][-1]['error'] if attempt else '')
                     if not isinstance(raw,str) or len(raw)>100000: raise Invalid('Salida excesiva o no textual')
-                    try: x=json.loads(raw)
-                    except ValueError as e: raise Invalid('JSON incorrecto') from e
+                    try: x=strict_json(raw)
+                    except ValueError as e: raise Invalid('JSON incorrecto: '+str(e)) from e
                     # Structural validation precedes any adjustment. Intake missing keys
                     # are computed from the original case; never spend a retry on that fact.
                     check_schema(x,SCHEMAS[i])
@@ -259,8 +285,12 @@ def run(c,emit=lambda e:None,backend=generate,info=model_info):
                     rejected=e.raw if e.raw is not None else raw
                     failure={'estado':'rechazado','error':str(e),'segundos':round(time.monotonic()-t,3),'metricas':e.metrics or metrics}
                     if isinstance(rejected,str):
-                        failure['fragmento_rechazado']=rejected[:12000]
+                        excerpt=rejected[:12000]
+                        safe_excerpt=excerpt.encode('utf-8',errors='backslashreplace').decode('utf-8')
+                        failure['fragmento_rechazado']=safe_excerpt
                         failure['fragmento_truncado']=len(rejected)>12000
+                        if safe_excerpt!=excerpt:
+                            failure['fragmento_unicode_escapado']=True
                     entry['intentos'].append(failure)
                     if attempt: raise
                 except Exception as e:
