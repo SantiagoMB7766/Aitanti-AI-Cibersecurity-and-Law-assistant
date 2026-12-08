@@ -157,6 +157,8 @@ def screen_stage(i, raw, case, previous, controls):
                 quarantine(item, field, 'no se acredita contradicción por diferencia entre precio y límite.', rid+'.'+field)
             elif bool(by_kind['dolo'].intersection(ids)) and 'dolo' not in norm(item[field]):
                 quarantine(item, field, 'falta examinar expresamente el dolo de la cláusula original y su alcance.', rid+'.'+field)
+            elif ids and set(ids)<=by_kind['renovacion'] and re.search(r'\bsin\s+(?:previo\s+)?(?:aviso|preaviso)\b',norm(item[field])):
+                quarantine(item, field, 'la cláusula de renovación tiene preaviso expreso; comprobar plazo y alcance.', rid+'.'+field)
             if i == 3 and bad_compare(item['incertidumbre'], ids):
                 quarantine(item, 'incertidumbre', 'la diferencia entre precio y límite no acredita nulidad.', rid+'.incertidumbre')
             if i == 3 and wrong_source_1255(item[field]):

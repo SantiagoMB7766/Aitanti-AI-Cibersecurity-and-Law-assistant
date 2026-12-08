@@ -173,6 +173,43 @@ class Tests(unittest.TestCase):
         self.assertEqual(y['contradicciones'],[])
         self.assertTrue(notes)
         self.assertFalse(comparison('El límite de responsabilidad es bajo en relación con el precio.'))
+    def test_research_linked_controls_from_real_failure(self):
+        path=Path(__file__).parent/'evidencias/historico/inferencia_48100140548.json'
+        trace=json.loads(path.read_text(encoding='utf-8'))
+        case=trace['expediente']; prev=trace['resultados'][:3]
+        context=m.context(3,case,prev)
+        mapped={v['clausula']:v['riesgos'] for v in context['controles']}
+        self.assertEqual(mapped,{'C1':['R1'],'C2':['R2'],'C3':['R3'],'C4':['R1']})
+        for attempt in trace['traza'][3]['intentos']:
+            raw=json.loads(attempt['fragmento_rechazado'])
+            with self.assertRaisesRegex(m.Invalid,'Fuente pertinente omitida'):
+                m.validate(3,raw,case,prev)
+    def test_research_aggregates_all_omissions(self):
+        path=Path(__file__).parent/'evidencias/historico/inferencia_48100140548.json'
+        trace=json.loads(path.read_text(encoding='utf-8'))
+        case=trace['expediente'];prev=trace['resultados'][:3]
+        x=sample(3,case,prev)
+        for v in x['analisis']:v['referencias']=[]
+        with self.assertRaises(m.Invalid) as err:m.validate(3,x,case,prev)
+        for expected in ('C1 CC1102 (R1)','C3 RGPD28 (R3)','C4 CC1256 (R1)'):
+            self.assertIn(expected,str(err.exception))
+        # Valid coverage may be presented in a different order.
+        correct=sample(3,case,prev);correct['analisis'].reverse()
+        self.assertEqual(m.validate(3,correct,case,prev),correct)
+    def test_renewal_misstatement_from_real_failure(self):
+        from controles_fondo import screen_stage
+        path=Path(__file__).parent/'evidencias/historico/inferencia_48100140548.json'
+        trace=json.loads(path.read_text(encoding='utf-8'))
+        case=trace['expediente'];prev=trace['resultados'][:2]
+        raw=trace['traza'][2].get('salida_generada',trace['resultados'][2])
+        screened,notes=screen_stage(2,raw,case,prev,m.legal_checks(case))
+        risk=next(r for r in screened['riesgos'] if r['clausulas']==['C2'])
+        self.assertIn('preaviso expreso',risk['motivo'])
+        self.assertTrue(any(n['campo']==risk['id']+'.motivo' for n in notes))
+        good=copy.deepcopy(raw)
+        next(r for r in good['riesgos'] if r['clausulas']==['C2'])['motivo']='Preaviso de 90 días, superior a la política ficticia.'
+        screened,notes=screen_stage(2,good,case,prev,m.legal_checks(case))
+        self.assertEqual(next(r for r in screened['riesgos'] if r['clausulas']==['C2'])['motivo'],'Preaviso de 90 días, superior a la política ficticia.')
     def test_size(self):
         c=copy.deepcopy(C);c['objetivo']='x'*7000;self.assertIn('6.500',self.run_case(c)['error'])
 class Recorder(unittest.TextTestResult):
