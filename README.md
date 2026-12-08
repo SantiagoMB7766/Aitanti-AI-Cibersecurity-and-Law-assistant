@@ -29,6 +29,14 @@ La aplicación incluye un modo presentación que oculta el formulario sin perder
 
 Para ensayar, seleccionar «Nuevo contrato · en blanco» o «AL-032 · Caso breve ficticio». Se puede editar o importar TXT/JSON; el programa avisa si los resultados visibles pertenecen al expediente anterior. No usar datos de clientes reales.
 
+## Probarlo en Mac (macOS)
+
+1. Extraer todo el ZIP. Instalar [Python 3.10+ para macOS](https://www.python.org/downloads/macos/) (universal2) y [Ollama para Mac](https://ollama.com/download/mac); mover Ollama a Aplicaciones y abrirlo. Ollama requiere macOS Sonoma 14 o posterior; chip M recomendado, Intel solo CPU ([requisitos oficiales](https://docs.ollama.com/macos)).
+2. Abrir `PREPARAR_APOLO_MAC.command` por primera vez; comprueba el servicio y descarga el modelo local si falta. En adelante, abrir `INICIAR_APOLO_MAC.command`. Si Finder no lo abre, escribir `/bin/bash ` en Terminal, arrastrar el archivo .command y pulsar Intro. No desactivar Gatekeeper.
+3. Abrir http://127.0.0.1:8765 si el navegador no se abre. Elegir AL-032 o importar [caso breve](CASO_CLASE_AL032.json), seleccionar Generativo local y ejecutar. La guía de campos está en la interfaz. Mantener Terminal y Ollama abiertos. La duración depende del equipo, no está garantizada.
+4. Proyectar el modo presentación y observar el avance de los seis agentes. Antes de clase ejecutar un caso propio y guardar la traza. En modo reglas no se usa el modelo; el visor histórico funciona sin instalar nada.
+5. El lanzador se puede verificar con `/bin/bash INICIAR_APOLO_MAC.command --check`. El paquete ligero se genera en CI. Las pruebas de arranque y HTTP no miden el rendimiento de Ollama en un portátil real.
+
 ## Probarlo en Windows
 
 1. En GitHub, Code → Download ZIP. Extraer todos los archivos. No hace falta Git ni cuenta para descargar el repositorio público.

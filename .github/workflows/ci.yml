@@ -56,6 +56,19 @@ jobs:
           fi
       - name: Pruebas de interfaz HTTP directa (sin modelo)
         run: python browser_test.py
+      - name: Capturar interfaz con traza generativa histórica
+        run: python capturar_video.py
+      - name: Empaquetar aplicación ligera para macOS
+        run: python empaquetar_mac.py
+      - name: Conservar aplicación y capturas
+        uses: actions/upload-artifact@v4
+        with:
+          name: apolo-mac-y-capturas
+          path: |
+            APOLO_Mac.zip
+            capturas_video/
+          if-no-files-found: error
+          retention-days: 14
       - name: Conservar evidencias de CI
         if: always()
         uses: actions/upload-artifact@v4
@@ -85,3 +98,36 @@ jobs:
             MANIFIESTO_SHA256.txt
           if-no-files-found: error
           retention-days: 7
+  macos:
+    name: Arranque macOS (sin Ollama)
+    runs-on: macos-14
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verificar lanzador y paquete
+        run: |
+          /bin/bash -n INICIAR_APOLO_MAC.command PREPARAR_APOLO_MAC.command
+          /bin/bash INICIAR_APOLO_MAC.command --check
+          python empaquetar_mac.py
+          unzip -q APOLO_Mac.zip -d /tmp/apolo-mac
+          cd /tmp/apolo-mac/APOLO_Mac
+          test -x INICIAR_APOLO_MAC.command
+          ./INICIAR_APOLO_MAC.command --check
+          ./INICIAR_APOLO_MAC.command --no-browser > /tmp/apolo-mac.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in {1..20}; do
+            if curl -fsS --noproxy '*' http://127.0.0.1:8765/ > /tmp/apolo-mac.html; then break; fi
+            sleep 1
+          done
+          grep -q 'APOLO LAW FIRM' /tmp/apolo-mac.html
+          curl -fsS --noproxy '*' http://127.0.0.1:8765/api/status
+      - name: Pruebas HTTP y coordinador
+        run: |
+          python test_servidor.py
+          python test_colmena.py
