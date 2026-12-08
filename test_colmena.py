@@ -233,6 +233,21 @@ class Tests(unittest.TestCase):
         self.assertEqual(x['estado'],'pendiente_revision')
         self.assertTrue(x['traza'][0]['intentos'][0]['fragmento_unicode_escapado'])
         m.compact(x).encode('utf-8')
+    def test_positive_facts_for_balanced_case(self):
+        path=Path(__file__).parent/'evidencias/historico/validacion_48100140345/AL-027.traza.json'
+        trace=json.loads(path.read_text(encoding='utf-8'))
+        case=trace['expediente']
+        facts=m.literal_observations(case)
+        self.assertEqual([v['clausula'] for v in facts],['A','B','C'])
+        self.assertIn('30 días',facts[1]['hecho'])
+        self.assertEqual(m.legal_checks(case),[])
+        for stage in range(1,6):
+            self.assertEqual(m.context(stage,case,trace['resultados'][:stage])['hechos_literales'],facts)
+    def test_positive_facts_do_not_invert_known_risks(self):
+        facts=m.literal_observations(C)
+        self.assertEqual([v['clausula'] for v in facts],['C2'])
+        self.assertIn('90 días',facts[0]['hecho'])
+        self.assertEqual(len(m.legal_checks(C)),4)
     def test_size(self):
         c=copy.deepcopy(C);c['objetivo']='x'*7000;self.assertIn('6.500',self.run_case(c)['error'])
 class Recorder(unittest.TextTestResult):
