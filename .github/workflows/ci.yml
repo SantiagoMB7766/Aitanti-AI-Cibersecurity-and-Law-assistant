@@ -13,7 +13,7 @@ concurrency:
 jobs:
   checks:
     name: Pruebas de software
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -25,12 +25,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verificar integridad y separar evidencias anteriores
+        run: |
+          sha256sum -c MANIFIESTO_SHA256.txt
+          rm -f pruebas_colmena.json pruebas_interfaz.json
+          rm -f evidencias/*.png evidencias/traza_reglas_real.json
       - name: Compilación y pruebas de regresión
+        shell: bash
         run: |
           python -m compileall -q .
           node test.js > pruebas_ci_reglas.json
           python test_colmena.py
-          python test_servidor.py
+          python test_servidor.py 2>&1 | tee pruebas_http_ci.log
       - name: Instalar Chromium de pruebas
         run: |
           python -m pip install playwright==1.51.0
@@ -45,7 +51,9 @@ jobs:
           path: |
             pruebas_ci_reglas.json
             pruebas_colmena.json
+            pruebas_http_ci.log
             pruebas_interfaz.json
             evidencias/*.png
             evidencias/traza_reglas_real.json
+          if-no-files-found: warn
           retention-days: 14
