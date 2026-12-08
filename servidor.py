@@ -1,6 +1,7 @@
 """Servidor de bucle local. Python 3.10+; Ollama opcional para reglas, obligatorio para generación."""
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlsplit, parse_qs
 import json, threading, webbrowser, uuid, copy, argparse
 import colmena
 ROOT=Path(__file__).parent; JOBS={}; LOCK=threading.Lock(); PORT=8765
@@ -24,8 +25,17 @@ class Handler(BaseHTTPRequestHandler):
         if self.path=='/api/status':
             try:return self.respond(200,{'disponible':True,**colmena.model_info()})
             except Exception as e:return self.respond(200,{'disponible':False,'modelo':colmena.MODEL,'error':str(e)})
-        if self.path.startswith('/api/run/'):
-            with LOCK: job=copy.deepcopy(JOBS.get(self.path.split('/')[-1]))
+        parsed=urlsplit(self.path)
+        if parsed.path.startswith('/api/run/'):
+            try:
+                params=parse_qs(parsed.query,strict_parsing=True) if parsed.query else {}
+                if set(params)-{'desde'} or len(params.get('desde',['0']))!=1: raise ValueError()
+                start=int(params.get('desde',['0'])[0]);
+                if not 0<=start<=12: raise ValueError()
+            except ValueError: return self.respond(400,{'error':'Cursor inválido'})
+            with LOCK:
+                current=JOBS.get(parsed.path.split('/')[-1])
+                job=None if current is None else {'activo':current['activo'],'eventos':copy.deepcopy(current['eventos'][start:]),'siguiente':len(current['eventos']),'resultado':current['resultado']}
             return self.respond(200 if job else 404,job or {'error':'Expediente no encontrado'})
         self.respond(404,{'error':'Ruta no encontrada'})
     def do_POST(self):

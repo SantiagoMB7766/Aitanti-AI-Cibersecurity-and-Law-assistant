@@ -48,6 +48,17 @@ class HTTPTests(unittest.TestCase):
             self.assertEqual(self.request('POST','/api/run',json.dumps(s.colmena.DATA['CASE']))[0],409)
         finally:
             with s.LOCK: s.JOBS.pop('test-active',None)
+    def test_poll_delta(self):
+        with s.LOCK: s.JOBS['test-delta']={'activo':True,'eventos':[{'etapa':0,'estado':'ejecutando'},{'etapa':0,'estado':'completado'}],'resultado':None}
+        try:
+            status,body,_=self.request('GET','/api/run/test-delta?desde=1')
+            self.assertEqual(status,200); job=json.loads(body); self.assertEqual(job['siguiente'],2);self.assertEqual(len(job['eventos']),1);self.assertEqual(job['eventos'][0]['estado'],'completado')
+            self.assertEqual(json.loads(self.request('GET','/api/run/test-delta?desde=2')[1])['eventos'],[])
+            self.assertEqual(len(json.loads(self.request('GET','/api/run/test-delta')[1])['eventos']),2)
+            for query in ('-1','13','x','1&desde=2'):
+                self.assertEqual(self.request('GET','/api/run/test-delta?desde='+query)[0],400)
+        finally:
+            with s.LOCK: s.JOBS.pop('test-delta',None)
     def test_model_unavailable(self):
         with patch.object(s.colmena,'model_info',side_effect=s.colmena.Unavailable('Prueba controlada')):
             status,body,_=self.request('GET','/api/status')
