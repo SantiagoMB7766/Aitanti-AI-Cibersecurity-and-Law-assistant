@@ -8,4 +8,4 @@ Este repositorio es el espacio de trabajo de una entrega académica independient
 - Ejecutar `node test.js`, `python test_colmena.py`, `python test_servidor.py`. Probar interfaz con Playwright. La inferencia manual de Actions usa exclusivamente el caso ficticio incluido.
 - Priorizar precisión jurídica, trazabilidad, minimización de datos y consumo de recursos. No introducir dependencias sin una ventaja comprobable.
 - No subir contratos reales, secretos, credenciales ni trazas de datos de terceros. La publicación del repositorio no implica autorización para publicar datos personales.
-- Antes de cerrar la entrega, contrastar el enunciado original del profesor (pendiente de recepción), la traza real y el informe con supervisión humana.
+- Antes de cerrar la entrega, consultar docs/COTEJO_NHAD.md (guía HTML del profesor cotejada el 8/12; enunciado Word de Canvas pendiente), contrastar la traza real y el informe con supervisión humana. No publicar el HTML docente ni datos personales de terceros.

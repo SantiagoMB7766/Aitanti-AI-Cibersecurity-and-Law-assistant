@@ -11,7 +11,7 @@ Universidad Francisco de Vitoria · NHAD · caso práctico académico. Despacho 
 - [Resolución jurídica de referencia](docs/RESOLUCION_REFERENCIA_AL026.md), elaborada con asistencia de IA y separada de resultados generativos; pendiente de revisión humana.
 - [Demostración histórica](docs/DEMOSTRACION.md): visor de las seis etapas y vídeo de un minuto, con limitaciones explícitas.
 - Memoria DOCX/PDF (12 páginas), presentación PPTX/PDF (13 diapositivas), guion y preguntas de defensa sincronizados con las evidencias anteriores; no representan una inferencia posterior a PR #15.
-- Cierre pendiente: contrastar las nuevas inferencias, revisar el fondo, cotejar el enunciado original del profesor y confirmar los datos académicos del grupo.
+- Cierre pendiente: contrastar las nuevas inferencias, revisar el fondo, confirmar los datos académicos del grupo y completar la entrega según el [cotejo NHAD](docs/COTEJO_NHAD.md).
 
 El resto de la página conserva la evolución de las pruebas, incluidas las versiones anteriores. No se debe presentar una prueba histórica como resultado de la versión actual.
 
@@ -34,7 +34,7 @@ Los contadores de este apartado corresponden a la primera versión, no al CI act
 - 16 pruebas Python sobre coordinación, contratos de datos y errores; respuestas controladas, no IA. `pruebas_colmena.json`.
 - 8 comprobaciones Chromium, usando un puente Playwright-Python hacia HTTP real debido a restricciones del navegador de creación. `pruebas_interfaz.json`, capturas y exportación real de reglas. Navegación directa en el equipo del grupo pendiente.
 - El runner GitHub Actions completó una inferencia real con Qwen2.5:3b en las seis etapas el 8/12/2026 ([ejecución 48067449045](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48067449045)). Tiempo entre Intake y QC: aproximadamente 510 s. La revisión de fondo detectó errores; el éxito estructural no certifica exactitud jurídica. El vídeo original muestra reglas y errores; existe además un vídeo de la reproducción histórica de una inferencia real (véase demostración).
-- El archivo NHAD_Caso_practico.html no estaba adjunto ni dentro del ZIP. Se han usado los requisitos expresos de la solicitud y el checklist anterior; falta cotejo literal con el enunciado.
+- En la revisión inicial no estaba disponible el HTML del profesor. El 8/12/2026 se recibió y cotejó su presentación del caso práctico; véase [Cotejo NHAD](docs/COTEJO_NHAD.md). El enunciado Word de Canvas no se ha recibido.
 
 ## Diseño técnico
 
@@ -111,7 +111,7 @@ Servidor HTTP, transporte Ollama y respuestas generativas comparten el mismo dec
 
 [Resultado real 48102518181](evidencias/historico/REVISION_48102518181.md): seis etapas, seis llamadas sin reintentos, 543,009 s, 11.752 tokens, 5/9 controles observables y 16 ajustes. Recupera la ejecución completa tras la quinta inferencia, pero persisten errores de aplicación y cuatro de cinco propuestas retiradas. Se añaden tres regresiones sobre la falsa comparación con una mensualidad de responsabilidad y la calificación positiva de propuestas retiradas. No se declaran resueltos los errores semánticos ni mejorado el rendimiento antes de evaluar otra inferencia.
 
-Criterios de cierre de la entrega académica: (1) CI de software en verde en la revisión final; (2) repetir el caso AL-026 y los cuatro casos no hostiles, conservar errores y justificar cualquier abstención; (3) contrastar las interpretaciones y propuestas con cláusulas y fuentes, sin convertir la rúbrica en un porcentaje de exactitud; (4) justificar la elección de modelo y distinguir tiempos/tokens medidos de RAM y energía no medidas; (5) sincronizar memoria, diapositivas, guion, vídeo histórico y checklist con evidencias verificadas; (6) cotejar enunciado original del profesor y confirmar integrantes. El objetivo es una entrega académica completa y honesta, no garantizar exactitud jurídica absoluta ni uso profesional sin supervisión.
+Criterios de cierre de la entrega académica: (1) CI de software en verde en la revisión final; (2) repetir el caso AL-026 y los cuatro casos no hostiles, conservar errores y justificar cualquier abstención; (3) contrastar las interpretaciones y propuestas con cláusulas y fuentes, sin convertir la rúbrica en un porcentaje de exactitud; (4) justificar la elección de modelo y distinguir tiempos/tokens medidos de RAM y energía no medidas; (5) sincronizar memoria, diapositivas, guion, vídeo histórico y checklist con evidencias verificadas; (6) cotejar la guía del profesor (realizado el 8/12) y confirmar integrantes y enunciado Word de Canvas. El objetivo es una entrega académica completa y honesta, no garantizar exactitud jurídica absoluta ni uso profesional sin supervisión.
 
 ## Segunda validación de contratos independientes
 
@@ -128,3 +128,7 @@ Las [octava](evidencias/historico/REVISION_48107198250.md) y [novena](evidencias
 ## Sincronización de materiales académicos y tercera evaluación independiente
 
 Se recuperaron los cuatro documentos exactos de GitHub (SHA-256 cotejado con el manifiesto), se actualizó su contenido con PR #15 y tercera validación, se regeneraron los PDF y se revisaron las 12 páginas y 13 diapositivas. Guion, preguntas y checklist se sincronizaron. La tercera evaluación [48105206161](evidencias/historico/validacion_48105206161/REVISION.md) pertenece a la revisión cb473ae0: 24 etapas de cuatro expedientes, 25 llamadas y un reintento; AL-030 bloqueado. Ocho de doce propuestas retiradas, cuatro no retiradas y ninguna aprobada. Las trazas originales se mantienen. El cierre académico requiere cotejo del enunciado y revisión del grupo; la versión generativa posterior a PR #15 aún debe medirse.
+
+## Entrega NHAD confirmada en la guía del profesor (8/12/2026)
+
+Entrega por correo de grupo el miércoles 9/12 a las 23:59; defensa el viernes 11/12 a las 8:00, quince minutos por grupo incluido el cambio. [Cotejo de requisitos, enlaces y pendientes](docs/COTEJO_NHAD.md). La guía no se redistribuye en este repositorio público. La versión de Canvas en Word sigue pendiente de cotejo; los materiales académicos requieren comprobar reparto real y formato de cita UFV.

@@ -13,6 +13,10 @@ Estado de evidencias: tercera validación independiente y PR #15, 8/12/2026. Con
 [X] AL-026: 8/9 ejecuciones 3B completas; novena con 8/9 observaciones y tres propuestas retiradas. [ ] Confirmar inferencias de la revisión final y revisar fondo; elección provisional 3B.
 [X] Tiempos y tokens medidos en runners. [ ] RAM de proceso, GPU y energía no medidos.
 [X] Resolución jurídica de referencia AL-026 separada de las inferencias, pendiente de revisión humana. [X] Memoria, PowerPoint, PDF y defensa sincronizados hasta PR #15 y tercera validación, con declaración IA. [ ] Si se añaden evidencias definitivas, actualizar cifras de nuevo.
-[ ] Cotejar con NHAD_Caso_practico.html (no disponible), especialmente fecha, formato y enlaces.
+[X] Cotejada la guía HTML NHAD el 8/12/2026: entrega 9/12 a las 23:59 por correo, presentación 11/12 a las 8:00. Véase docs/COTEJO_NHAD.md.
+[ ] Contrastar también el enunciado Word de Canvas si difiere de la guía.
+[ ] Incluir enlaces accesibles a los seis agentes (implementación e instrucciones) y sus trazas reales; son locales, no enlaces a chats alojados. Verificar acceso del profesor.
+[ ] Confirmar una diapositiva de lo que no funcionó, y la declaración IA final con formato Biblioteca UFV.
 [ ] Confirmar integrantes restantes y número de grupo; revisar declaración IA y formato UFV.
-[ ] Ensayar y enviar por el canal oficial del profesor.
+[ ] Ensayar con 10 minutos de exposición, 2 de preguntas y 3 de cambio; conocer todos los agentes. Llevar copia USB.
+[ ] Enviar un único correo por grupo a lmprieto@ejaso.com, copia luis.latasa@ufv.es, antes de 9/12 a las 23:59. Adjuntar presentación, documentación, enlaces y vídeo corto o enlace de descarga.
