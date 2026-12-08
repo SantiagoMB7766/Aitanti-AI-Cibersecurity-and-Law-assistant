@@ -2,6 +2,8 @@
 import http.client
 import json
 import threading
+import time
+import socket
 import unittest
 from unittest.mock import patch
 import servidor as s
@@ -40,6 +42,47 @@ class HTTPTests(unittest.TestCase):
     def test_invalid_body(self):
         for body in ('not json','{}','x'*40001):
             self.assertEqual(self.request('POST','/api/run',body)[0],400)
+    def test_ambiguous_json(self):
+        case = json.dumps(s.colmena.DATA['CASE'], ensure_ascii=True)
+        for body in ('{"x":NaN}', '{"x":Infinity}', '{"x":1e309}',
+                     '{"x":1,"x":2}', '{"x":{"y":1,"y":2}}',
+                     '{"x":"\\ud800"}', b'\xff',
+                     case[:-1]+',"id":"DUPLICADO"}'):
+            with self.subTest(body=body):
+                with self.assertRaises((ValueError, UnicodeError)):
+                    s.decode_request(body if isinstance(body,bytes) else body.encode('utf-8'))
+                self.assertEqual(self.request('POST','/api/run',body)[0],400)
+    def test_ambiguous_framing(self):
+        self.assertEqual(self.request('POST','/api/run','{}',{'Transfer-Encoding':'chunked'})[0],400)
+        self.assertEqual(self.request('POST','/api/run','{}',{'Content-Length':'+2'})[0],400)
+        for headers in ('Content-Length: 2\r\nContent-Length: 2\r\n', 'Content-Length: 20\r\n'):
+            with socket.create_connection(('127.0.0.1',self.port),timeout=3) as c:
+                c.sendall((f'POST /api/run HTTP/1.1\r\nHost: 127.0.0.1:{self.port}\r\nOrigin: http://127.0.0.1:{self.port}\r\nContent-Type: application/json\r\n'+headers+'Connection: close\r\n\r\n{}').encode())
+                c.shutdown(socket.SHUT_WR)
+                self.assertIn(b' 400 ', c.recv(4096).split(b'\r\n')[0])
+    def test_worker_failure_releases_slot(self):
+        def fail(case, emit):
+            emit({'etapa':0,'estado':'completado','salida':{'ficha':'prueba'},'traza':{'agente':'Intake'}})
+            raise RuntimeError('fallo controlado')
+        with patch.object(s.colmena,'run',side_effect=fail):
+            for _ in range(2):
+                status,body,_=self.request('POST','/api/run',json.dumps(s.colmena.DATA['CASE']))
+                self.assertEqual(status,202)
+                key=json.loads(body)['id']
+                try:
+                    deadline=time.monotonic()+3
+                    while True:
+                        status,body,_=self.request('GET','/api/run/'+key)
+                        self.assertEqual(status,200); job=json.loads(body)
+                        if not job['activo']: break
+                        self.assertLess(time.monotonic(),deadline); time.sleep(.01)
+                    result=job['resultado']
+                    self.assertEqual(result['estado'],'interrumpido')
+                    self.assertEqual(len(result['resultados']),1)
+                    self.assertFalse(result['firma']); self.assertFalse(result['envio'])
+                    self.assertNotIn('fallo controlado',result['error'])
+                finally:
+                    with s.LOCK: s.JOBS.pop(key,None)
     def test_missing_job(self):
         self.assertEqual(self.request('GET','/api/run/not-a-job')[0],404)
     def test_active_job_conflict(self):

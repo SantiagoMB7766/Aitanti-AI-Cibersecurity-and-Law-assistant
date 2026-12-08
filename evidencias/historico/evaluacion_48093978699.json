@@ -1,0 +1,82 @@
+{
+  "estado": "pendiente_revision",
+  "modelo": {
+    "modelo": "qwen2.5:7b",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "ollama": "0.40.21"
+  },
+  "segundos": 739.722,
+  "etapas_validadas": 6,
+  "intentos": 6,
+  "reintentos": 0,
+  "tokens_entrada_registrados": 7104,
+  "tokens_salida_registrados": 2674,
+  "intentos_con_contadores": 6,
+  "etapas": [
+    {
+      "agente": "Intake",
+      "segundos": 56.67
+    },
+    {
+      "agente": "Contract Analyst",
+      "segundos": 114.274
+    },
+    {
+      "agente": "Risk Analyst",
+      "segundos": 110.924
+    },
+    {
+      "agente": "Legal Research",
+      "segundos": 178.365
+    },
+    {
+      "agente": "Contract Drafting",
+      "segundos": 135.25
+    },
+    {
+      "agente": "Quality Control",
+      "segundos": 144.205
+    }
+  ],
+  "ajustes_deterministas": 8,
+  "comprobaciones": [
+    {
+      "control": "Intake: ausencia de menciones notariales en campos faltantes",
+      "observado": true
+    },
+    {
+      "control": "C1: etiqueta contiene responsabilidad",
+      "observado": true
+    },
+    {
+      "control": "C1/C5: sin contradicción de precio/límite en ese par (caso AL-026)",
+      "observado": false
+    },
+    {
+      "control": "C1: algún motivo menciona dolo",
+      "observado": false
+    },
+    {
+      "control": "C2: algún motivo recoge el número 90",
+      "observado": true
+    },
+    {
+      "control": "C1: referencia CC1102 asociada al riesgo",
+      "observado": true
+    },
+    {
+      "control": "C3: referencia RGPD28 asociada al riesgo",
+      "observado": true
+    },
+    {
+      "control": "C4: referencia CC1256 asociada al riesgo",
+      "observado": true
+    },
+    {
+      "control": "Control final: estado pendiente de revisión, sin firma ni envío",
+      "observado": true
+    }
+  ],
+  "nota": "Comprobaciones sobre la salida generada original, no sobre correcciones deterministas. La presencia de términos o referencias no demuestra su aplicación correcta. Revisar todas las propuestas y el informe.",
+  "sha256_traza": "b237e181b0a09943540cd21104a91dbdcf9ef3c235253c152048c5ccc95a1063"
+}
