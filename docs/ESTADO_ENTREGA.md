@@ -30,9 +30,9 @@ Fuentes oficiales: [Código Civil](https://www.boe.es/buscar/act.php?id=BOE-A-18
 
 - Aplicación y código: servidor local, seis llamadas generativas y modo reglas separado.
 - Demostración: `Demostracion_AL026.html` y `Demo_Generativa_AL026.mp4` muestran una reproducción histórica, no una inferencia en vivo.
-- Memoria y PowerPoint: versiones editables y PDF sincronizadas con las evidencias de PR #15 y tercera validación. 12 páginas y 13 diapositivas, renderizadas y revisadas. No se atribuyen resultados a revisiones posteriores.
+- Memoria y PowerPoint: ediciones finales con los cinco integrantes, 9 páginas y 13 diapositivas. Incluyen la décima inferencia real, con los resultados y límites históricos.
 - Modelo: 3B como opción ligera provisional; 7B disponible. No se declara superioridad jurídica general de ninguno.
-- Queda pendiente el cotejo del enunciado Word de Canvas (guía HTML ya cotejada) y confirmar los datos académicos del grupo, así como una revisión jurídica humana de las propuestas y la versión final.
+- Queda pendiente el cotejo del enunciado Word de Canvas (guía HTML ya cotejada) y la revisión jurídica humana de las propuestas; los cinco integrantes están confirmados.
 - Declaración de IA: conservar la identificación de ChatGPT en el desarrollo y documentación y Ollama/Qwen en las pruebas; sin marcas de agua ni logotipos ajenos.
 
 Evidencias: [comparativa](../evidencias/historico/COMPARATIVA_3B_7B.md), [validación inicial](../evidencias/historico/validacion_48093978482/REVISION.md), [segunda validación](../evidencias/historico/validacion_48100140345/REVISION.md), [sexta ejecución](../evidencias/historico/REVISION_48102518181.md), [séptima ejecución](../evidencias/historico/REVISION_48105206119.md).
@@ -44,3 +44,7 @@ Evidencias: [comparativa](../evidencias/historico/COMPARATIVA_3B_7B.md), [valida
 ## Tercera validación y materiales sincronizados
 
 [Validación 48105206161](../evidencias/historico/validacion_48105206161/REVISION.md): 4/4 no hostiles completos (24 etapas, 25 llamadas, un reintento), AL-030 bloqueado. Ocho de doce propuestas retiradas; las cuatro restantes no están aprobadas. CI #15: 109 comprobaciones de software. Memoria, presentación, guiones y checklist actualizados hasta estas evidencias. La nueva inferencia de PR #15 sigue pendiente de revisión; la guía HTML del profesor se ha cotejado en [COTEJO_NHAD.md](COTEJO_NHAD.md). Falta el Word de Canvas.
+
+## Cierre académico
+
+Los cinco archivos de [la entrega final](../README.md#entrega-académica-final--8122026) sustituyen a los materiales previos. La décima inferencia, [48112277383](../evidencias/historico/REVISION_48112277383.md), completó las seis etapas en 680,041 s, 14.540 tokens, dos reintentos y 6/9 observaciones. Las tres propuestas fueron retiradas; persistió una falsa contradicción de importes. Se añade una regresión determinista específica sobre la evidencia original sin modificarla. No se afirma que exista una nueva inferencia de la revisión de cierre.
