@@ -52,6 +52,32 @@ class Tests(unittest.TestCase):
             if i==4:v['propuestas']=[]
             return json.dumps(v),{}
         self.assertIn('cubierto',self.run_case(b=b)['error'])
+    def test_drafting_mismatch_retry_diagnostic(self):
+        feedback=[]
+        def b(i,c,p,r):
+            v=sample(i,c,p)
+            if i==4:
+                feedback.append(r)
+                if not r:
+                    v['propuestas'][0]['clausulas']=['C5']
+            return json.dumps(v),{}
+        x=self.run_case(b=b)
+        self.assertEqual(len(x['resultados']),6)
+        self.assertEqual(len(feedback),2)
+        self.assertIn('Propuesta no vinculada al riesgo R1',feedback[1])
+        self.assertIn('esperadas ["C1"]',feedback[1])
+        self.assertIn('recibidas ["C5"]',feedback[1])
+        self.assertEqual(x['traza'][4]['intentos'][0]['estado'],'rechazado')
+    def test_persistent_drafting_mismatch_still_rejected(self):
+        def b(i,c,p,r):
+            v=sample(i,c,p)
+            if i==4:v['propuestas'][0]['clausulas']=['C5']
+            return json.dumps(v),{}
+        x=self.run_case(b=b)
+        self.assertEqual(len(x['resultados']),4)
+        self.assertEqual(x['estado'],'interrumpido')
+        self.assertIn('Propuesta no vinculada al riesgo R1',x['error'])
+        self.assertFalse(x['firma'])
     def test_bad_clause_link(self):
         def b(i,c,p,r):
             v=sample(i,c,p)
