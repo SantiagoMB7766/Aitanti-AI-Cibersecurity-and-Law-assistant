@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 import unittest
-from controles_fondo import missing_fields, screen_stage, exclude_dolo
+from controles_fondo import missing_fields, screen_stage, exclude_dolo, bilateral_price, renewal_policy, processing_policy, wrong_source_1255
 
 ROOT = Path(__file__).parent
 TRACE = ROOT/'evidencias/historico/inferencia_48072740662.json'
@@ -59,6 +59,68 @@ class Tests(unittest.TestCase):
         self.assertTrue(exclude_dolo('La responsabilidad se limita a doce mensualidades, salvo en caso de dolo.'))
         self.assertFalse(exclude_dolo('El límite se aplica incluso en caso de dolo.'))
         self.assertFalse(exclude_dolo('El proveedor no responde del dolo.'))
+
+    def test_dolo_inverted_exception(self):
+        for draft in (
+            'El proveedor responderá por daños salvo en caso de dolo.',
+            'El proveedor no responde del dolo, salvo dolo del cliente.',
+            'El límite se aplica a todos los daños, excepto los que no sean dolo.',
+            'El límite no se aplica a la responsabilidad ordinaria, salvo dolo.',
+            'Se renuncia a exigir responsabilidad por dolo.',
+        ):
+            with self.subTest(draft=draft):
+                self.assertFalse(exclude_dolo(draft))
+
+    def test_price_bilateral_policy(self):
+        self.assertTrue(bilateral_price('Las tarifas se modificarán por acuerdo escrito de ambas partes.'))
+        self.assertTrue(bilateral_price('No podrá modificar unilateralmente las tarifas. Se exige acuerdo escrito de ambas partes.'))
+        self.assertFalse(bilateral_price('El proveedor podrá modificar unilateralmente las tarifas.'))
+        self.assertFalse(bilateral_price('Las tarifas se modificarán por acuerdo escrito del proveedor.'))
+        self.assertFalse(bilateral_price('El proveedor podrá modificar unilateralmente las tarifas con acuerdo escrito de ambas partes.'))
+        self.assertFalse(bilateral_price('No se requiere acuerdo escrito de ambas partes.'))
+        self.assertFalse(bilateral_price('Se modificarán las tarifas sin acuerdo escrito de ambas partes.'))
+
+    def test_price_quarantine_without_agreement(self):
+        from copy import deepcopy
+        stage=deepcopy(self.stages[4])
+        stage['propuestas'][3]['redaccion']='El proveedor podrá modificar unilateralmente las tarifas.'
+        out,notes=screen_stage(4,stage,self.case,self.stages[:4],self.controls)
+        self.assertTrue(out['propuestas'][3]['redaccion'].startswith('Revisión manual'))
+        self.assertTrue(notes)
+        stage['propuestas'][3]['redaccion']='Las tarifas se modificarán por acuerdo escrito de ambas partes.'
+        out,_=screen_stage(4,stage,self.case,self.stages[:4],self.controls)
+        self.assertEqual(out['propuestas'][3]['redaccion'],stage['propuestas'][3]['redaccion'])
+
+    def test_renewal_policy(self):
+        self.assertTrue(renewal_policy('Renovación por doce meses salvo aviso con 30 días de antelación.'))
+        self.assertFalse(renewal_policy('Renovación automática con aviso de 90 días.'))
+        self.assertFalse(renewal_policy('Renovación con aviso de 30 días, salvo aviso de 90 días.'))
+        self.assertFalse(renewal_policy('Se renovará sin aviso durante 30 días.'))
+        self.assertFalse(renewal_policy('No se especifica plazo.'))
+
+    def test_processing_policy(self):
+        self.assertTrue(processing_policy('El acuerdo de tratamiento se formalizará antes de la firma.'))
+        self.assertFalse(processing_policy('El anexo de tratamiento se acordará tras la firma.'))
+        self.assertFalse(processing_policy('El proveedor tratará los datos.'))
+
+    def test_third_real_drafting_regression(self):
+        trace=json.loads((ROOT/'evidencias/historico/inferencia_48088222904.json').read_text(encoding='utf-8'))
+        raw=trace['traza'][4]['salida_generada']
+        out,notes=screen_stage(4,raw,trace['expediente'],trace['resultados'][:4],trace['controles_literales'])
+        self.assertEqual(len(notes),8)
+        self.assertTrue(all(v['redaccion'].startswith('Revisión manual') for v in out['propuestas']))
+        self.assertIn('90 días',raw['propuestas'][1]['redaccion'])
+        self.assertIn('tras la firma',raw['propuestas'][2]['redaccion'])
+
+    def test_wrong_1255_attribution(self):
+        self.assertTrue(wrong_source_1255('Según el CC art. 1255, la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes.'))
+        self.assertFalse(wrong_source_1255('Art. 1255: libertad de pactos. Art. 1256: arbitrio de una parte.'))
+        trace=json.loads((ROOT/'evidencias/historico/inferencia_48088222904.json').read_text(encoding='utf-8'))
+        raw=trace['resultados'][3]
+        out,notes=screen_stage(3,raw,trace['expediente'],trace['resultados'][:3],trace['controles_literales'])
+        self.assertTrue(out['analisis'][1]['aplicacion'].startswith('Revisión manual'))
+        self.assertTrue(any(n['campo']=='R2.aplicacion' for n in notes))
+        self.assertTrue(out['analisis'][2]['incertidumbre'].startswith('Revisión manual'))
 
     def test_non_target_untouched(self):
         case={'clausulas':[{'id':'A','texto':'Precio 100 euros.'},{'id':'B','texto':'Precio 200 euros.'}]}
