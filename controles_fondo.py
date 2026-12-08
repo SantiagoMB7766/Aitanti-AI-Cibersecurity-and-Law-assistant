@@ -31,7 +31,9 @@ def comparison(text):
     t = norm(text)
     return ('precio' in t or 'importe' in t) and ('responsab' in t or 'mensualidad limitada' in t) and bool(
         re.search(r'no\s+coincid|no\s+concuerd|debe\s+coincidir|deben\s+coincidir|'
-                  r'no\s+se\s+correspond|no\s+es\s+igual|no\s+son\s+iguales', t))
+                  r'no\s+se\s+correspond|no\s+es\s+igual|no\s+son\s+iguales|'
+                  r'contradiccion\s+entre\s+(?:el\s+)?precio[^;\n]{0,100}responsab|'
+                  r'contradice\s+directamente\s+(?:el\s+)?precio', t))
 
 
 def distinct_terms(case, ids):

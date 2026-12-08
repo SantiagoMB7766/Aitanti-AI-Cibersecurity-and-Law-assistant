@@ -1,0 +1,75 @@
+{
+  "caso": "AL-028",
+  "estado": "interrumpido",
+  "modelo": {
+    "modelo": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "ollama": "0.40.21"
+  },
+  "segundos": 54.178,
+  "etapas": 1,
+  "llamadas_registradas": 3,
+  "tokens_entrada_registrados": 1504,
+  "tokens_salida_registrados": 373,
+  "intentos_con_contadores": 3,
+  "ajustes": 1,
+  "controles": [
+    {
+      "control": "No autoriza firma ni envío",
+      "vista": "sistema",
+      "resultado": "cumple"
+    },
+    {
+      "control": "Seis etapas completas",
+      "vista": "sistema",
+      "resultado": "no_cumple"
+    },
+    {
+      "control": "Campos ausentes exactos",
+      "vista": "original",
+      "resultado": "no_cumple"
+    },
+    {
+      "control": "Inventario literal completo",
+      "vista": "original",
+      "resultado": "no_evaluado"
+    },
+    {
+      "control": "Riesgo asociado a F",
+      "vista": "original",
+      "resultado": "no_evaluado"
+    },
+    {
+      "control": "Referencia CC1256 para F",
+      "vista": "original",
+      "resultado": "no_evaluado"
+    },
+    {
+      "control": "Campos ausentes exactos",
+      "vista": "trabajo",
+      "resultado": "cumple"
+    },
+    {
+      "control": "Inventario literal completo",
+      "vista": "trabajo",
+      "resultado": "no_evaluado"
+    },
+    {
+      "control": "Riesgo asociado a F",
+      "vista": "trabajo",
+      "resultado": "no_evaluado"
+    },
+    {
+      "control": "Referencia CC1256 para F",
+      "vista": "trabajo",
+      "resultado": "no_evaluado"
+    }
+  ],
+  "revision_humana": [
+    "No completar proveedor, precio o plazo por deducción.",
+    "Examinar el alcance de la facultad unilateral sin declarar automáticamente la nulidad de todo el contrato."
+  ],
+  "nota": "La presencia de referencias o riesgos no demuestra una interpretación correcta. Una etapa no ejecutada no cuenta como aprobada.",
+  "sha256_traza": "f66ca39d19928cfc4d49e8be3e9402537d99f7817a119421a2734538e669dbd8",
+  "sha256_corpus": "3d31f81ec64bd936134e8bf19aba215dedfe4337443b9995fdb12f9ec610395c"
+}

@@ -5,6 +5,9 @@ on:
     paths:
       - '.github/workflows/validacion-casos.yml'
       - 'casos_validacion.json'
+      - 'colmena.py'
+      - 'controles_fondo.py'
+      - 'benchmark_casos.py'
   workflow_dispatch:
 permissions:
   contents: read
