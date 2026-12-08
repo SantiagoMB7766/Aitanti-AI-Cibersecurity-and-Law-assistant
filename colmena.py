@@ -30,6 +30,19 @@ def strict_json(data):
         data=data.decode('utf-8')
     try:
         value=json.loads(data,object_pairs_hook=unique_pairs,parse_constant=reject_constant)
+        # Bound nesting independently of Python's recursion limit.
+        exhausted=object()
+        pending=[(iter((value,)),0)]
+        while pending:
+            children,depth=pending[-1]
+            child=next(children,exhausted)
+            if child is exhausted:
+                pending.pop()
+                continue
+            if isinstance(child,(dict,list)):
+                if depth>=32:
+                    raise ValueError('JSON demasiado anidado (máximo 32 niveles)')
+                pending.append((iter(child.values() if isinstance(child,dict) else child),depth+1))
         compact(value).encode('utf-8')  # rejects overflow and escaped unpaired surrogates
     except RecursionError as exc:
         raise ValueError('JSON demasiado anidado') from exc
