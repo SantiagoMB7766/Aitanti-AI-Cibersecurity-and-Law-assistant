@@ -115,6 +115,35 @@ def processing_policy(text):
     return bool(re.search(r'\b(?:anexo|acuerdo|contrato)\b[^.;]{0,120}\b(?:antes de|previo a|previamente a)\s+la\s+firma\b', t))
 
 
+def literal_observations(case):
+    """Positive textual evidence, not a finding of legal validity.
+
+    Keep original wording in the case; the model receives only short signals.
+    No absence of a signal is evidence of a breach.
+    """
+    out=[]
+    for clause in case['clausulas']:
+        text=clause['texto']
+        t=norm(text)
+        cid=clause['id']
+        if exclude_dolo(text):
+            out.append({'clausula':cid,'hecho':'Excepción expresa del dolo respecto del límite; no afirmar que falta.'})
+        if 'renovacion automatica' in t:
+            match=re.search(r'\b(\d+)\s+dias?\s+de\s+antelacion\b',t)
+            if match:
+                out.append({'clausula':cid,'hecho':'Preaviso expreso: '+match[1]+' días. No equivale a ausencia de aviso.'})
+        if re.search(r'\b(?:tarifa|tarifas|precio|precios)\b',t) and bilateral_price(text):
+            out.append({'clausula':cid,'hecho':'Acuerdo escrito bilateral expreso; no afirmar que falta.'})
+    return out
+
+
+def unchanged_draft(text, originals):
+    """A verbatim copy is not a new contractual alternative."""
+    def clean(s):
+        return ' '.join(s.split())
+    return bool(originals) and clean(text)==clean(' '.join(originals))
+
+
 def wrong_source_1255(text):
     t = norm(text)
     return bool(re.search(r'\b1255\b[^.;]{0,160}\barbitrio\b', t))
@@ -148,6 +177,8 @@ def screen_stage(i, raw, case, previous, controls):
         if x['faltantes'] != missing:
             x['faltantes'] = missing
             note('faltantes', 'Las claves ausentes se obtienen directamente del expediente, no por inferencia.', 'sustituido por dato determinista')
+            if re.search(r'\b(?:faltantes|datos ausentes|campos ausentes)\s*:',norm(x['ficha'])):
+                quarantine(x,'ficha','la ficha incluye una lista de faltantes que no concuerda con los campos confirmados. Consultar el expediente original y los faltantes estructurados.', 'ficha')
         if bad_compare(x['ficha']):
             quarantine(x, 'ficha', 'el precio y el límite de responsabilidad son conceptos distintos.', 'ficha')
     elif i == 1:
@@ -189,6 +220,8 @@ def screen_stage(i, raw, case, previous, controls):
         for item in x['propuestas']:
             ids, draft = item['clausulas'], item['redaccion']
             reasons = []
+            if unchanged_draft(draft,[clauses[cid] for cid in ids]):
+                reasons.append('la propuesta reproduce literalmente el contrato; justificar si procede mantenerlo o redactar una alternativa')
             if bool(by_kind['dolo'].intersection(ids)) and not exclude_dolo(draft):
                 reasons.append('no consta una exclusión explícita del dolo del límite de responsabilidad')
             if bool(by_kind['renovacion'].intersection(ids)) and not renewal_policy(draft):

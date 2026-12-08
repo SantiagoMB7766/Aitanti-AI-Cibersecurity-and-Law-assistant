@@ -155,6 +155,25 @@ class Tests(unittest.TestCase):
         out,notes=screen_stage(1,trace['resultados'][1],trace['expediente'],trace['resultados'][:1],trace['controles_literales'])
         self.assertEqual(out['contradicciones'],trace['resultados'][1]['contradicciones'])
         self.assertTrue(out['contradicciones'])
+    def test_seventh_intake_inconsistent_missing_fields(self):
+        trace=json.loads((ROOT/'evidencias/historico/inferencia_48105206119.json').read_text(encoding='utf-8'))
+        raw=trace['traza'][0]['salida_generada']
+        out,notes=screen_stage(0,raw,trace['expediente'],[],trace['controles_literales'])
+        self.assertEqual(out['faltantes'],[])
+        self.assertTrue(out['ficha'].startswith('Revisión manual'))
+        self.assertIn('Faltantes:',raw['ficha'])
+        self.assertTrue(any(n['campo']=='ficha' for n in notes))
+    def test_seventh_unchanged_drafting(self):
+        trace=json.loads((ROOT/'evidencias/historico/inferencia_48105206119.json').read_text(encoding='utf-8'))
+        raw=trace['traza'][4]['salida_generada']
+        out,notes=screen_stage(4,raw,trace['expediente'],trace['resultados'][:4],trace['controles_literales'])
+        self.assertTrue(all(v['redaccion'].startswith('Revisión manual') for v in out['propuestas']))
+        self.assertTrue(any(n['campo']=='R5.redaccion' and 'reproduce literalmente' in n['motivo'] for n in notes))
+    def test_unchanged_draft_keeps_distinct_text(self):
+        from controles_fondo import unchanged_draft
+        self.assertTrue(unchanged_draft('Cláusula A.  Cláusula B.',['Cláusula A.','Cláusula B.']))
+        self.assertFalse(unchanged_draft('Cláusula A modificada.',['Cláusula A.']))
+        self.assertFalse(unchanged_draft('Mantener: no se acredita un riesgo.',['Cláusula A.']))
     def test_non_target_untouched(self):
         case={'clausulas':[{'id':'A','texto':'Precio 100 euros.'},{'id':'B','texto':'Precio 200 euros.'}]}
         sample={'inventario':[],'contradicciones':[{'clausulas':['A','B'],'motivo':'Precios diferentes'}],'alertas':[]}

@@ -1,0 +1,38 @@
+# Estado de entrega y defensa — APOLO LAW FIRM
+
+Actualización de evidencias del 8 de diciembre de 2026. Proyecto académico ficticio. No es un servicio jurídico ni autoriza firma o envío.
+
+## Qué puede demostrarse
+
+| Evidencia | Resultado verificable |
+|---|---|
+| AL-026, primera ejecución | 6/6 etapas, 510,132 s |
+| AL-026, tercera ejecución (visor y vídeo) | 6/6, 450,562 s, 10.403 tokens, 9 ajustes |
+| Comparación 3B/7B (misma revisión) | 470,840 / 739,722 s; 0/4 y 2/4 propuestas no retiradas |
+| Primera validación adicional | 1/4 casos no hostiles completos, bloqueo de AL-030 |
+| Segunda validación adicional | 4/4 casos no hostiles completos, 24 llamadas sin reintentos, bloqueo de AL-030 |
+| Quinta ejecución AL-026 | 3/6 etapas; Research rechazado por referencias omitidas |
+| Sexta y séptima AL-026 | 6/6 cada una, sin reintentos, 543,009 y 532,654 s; mismas salidas, 11.752 tokens y 16 ajustes en cada prueba |
+
+Son observaciones de ejecuciones históricas en runners, no estimaciones de exactitud. No comparar tiempos de una ejecución interrumpida con una completa. Los modelos no han sido evaluados en una muestra ciega. RAM de proceso, GPU y energía no se han medido.
+
+## Criterios jurídicos que el grupo debe poder explicar
+
+- C1: el art. 1102 CC impide la renuncia a exigir responsabilidad por dolo. El precio anual y el tope de responsabilidad no tienen que coincidir. Las doce mensualidades de límite ordinario son una política ficticia.
+- C2: distinguir renovación y preaviso. Los 30 días son política de negociación, no un mandato universal.
+- C3: art. 28.3 RGPD, instrumento vinculante y contenido mínimo que rigen el tratamiento. No confundir la firma comercial con el inicio del tratamiento.
+- C4: art. 1256 CC, examen del arbitrio de una parte; no establece por sí solo una exigencia de forma escrita. El acuerdo escrito bilateral es política ficticia.
+- AL-027 demuestra que una cláusula aparentemente equilibrada puede generar falsos positivos; AL-029 permite mostrar una contradicción real de preavisos.
+
+Fuentes oficiales: [Código Civil](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763) y [RGPD](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679).
+
+## Materiales y cierre
+
+- Aplicación y código: servidor local, seis llamadas generativas y modo reglas separado.
+- Demostración: `Demostracion_AL026.html` y `Demo_Generativa_AL026.mp4` muestran una reproducción histórica, no una inferencia en vivo.
+- Memoria y PowerPoint: las versiones actuales necesitan sincronizarse con esta actualización. No sustituir por copias antiguas ni afirmar que se verificó un documento no inspeccionado.
+- Modelo: 3B como opción ligera provisional; 7B disponible. No se declara superioridad jurídica general de ninguno.
+- Queda pendiente el cotejo del enunciado original del profesor y confirmar los datos académicos del grupo, así como una revisión jurídica humana de las propuestas y la versión final.
+- Declaración de IA: conservar la identificación de ChatGPT en el desarrollo y documentación y Ollama/Qwen en las pruebas; sin marcas de agua ni logotipos ajenos.
+
+Evidencias: [comparativa](../evidencias/historico/COMPARATIVA_3B_7B.md), [validación inicial](../evidencias/historico/validacion_48093978482/REVISION.md), [segunda validación](../evidencias/historico/validacion_48100140345/REVISION.md), [sexta ejecución](../evidencias/historico/REVISION_48102518181.md), [séptima ejecución](../evidencias/historico/REVISION_48105206119.md).
