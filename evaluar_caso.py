@@ -21,8 +21,10 @@ def assess(trace):
         raise ValueError('Esta rúbrica solo es aplicable al expediente AL-026 sin cambios')
     if trace.get('modo') != 'generativo_local':
         raise ValueError('Se requiere una traza generativa, no reglas ni fixtures')
-    stages = trace.get('resultados', [])
+    working = trace.get('resultados', [])
     entries = trace.get('traza', [])
+    # Audit model outputs, not the deterministically corrected working report.
+    stages = [entries[i].get('salida_generada', v) if i < len(entries) else v for i,v in enumerate(working)]
     attempts = [a for e in entries for a in e.get('intentos', [])]
     metrics = [a.get('metricas', {}) for a in attempts]
     result = {'estado': trace.get('estado'), 'modelo': trace.get('modelo'),
@@ -32,7 +34,8 @@ def assess(trace):
               'tokens_salida_registrados': sum(m.get('eval_count',0) for m in metrics),
               'intentos_con_contadores': sum('prompt_eval_count' in m and 'eval_count' in m for m in metrics),
               'etapas': [{'agente':e['agente'], 'segundos':round(sum(a.get('segundos',0) for a in e.get('intentos',[])),3)} for e in entries],
-              'comprobaciones': [], 'nota':'La presencia de términos o referencias no demuestra su aplicación correcta. Revisar todas las propuestas y el informe.'}
+              'ajustes_deterministas': sum(len(e.get('ajustes_deterministas',[])) for e in entries),
+              'comprobaciones': [], 'nota':'Comprobaciones sobre la salida generada original, no sobre correcciones deterministas. La presencia de términos o referencias no demuestra su aplicación correcta. Revisar todas las propuestas y el informe.'}
     def add(name, value):
         result['comprobaciones'].append({'control':name,'observado':value})
     if len(stages)>0:

@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'colmena.py'
+      - 'controles_fondo.py'
+      - 'evaluar_caso.py'
       - 'datos_proyecto.json'
       - 'Caso_AL-026.json'
       - 'EJECUTAR_PRUEBA_REAL.py'
@@ -72,6 +74,12 @@ jobs:
           assert not x['firma'] and not x['envio']
           print('Inferencia completada; revisión jurídica humana pendiente.')
           PY
+      - name: Evaluar resultados observables (no precisión jurídica)
+        if: always()
+        run: |
+          if [ -f evidencias/traza_generativa_real.json ]; then
+            python evaluar_caso.py evidencias/traza_generativa_real.json > evaluacion_ci.json
+          fi
       - name: Conservar traza real, incluso si falla
         if: always()
         uses: actions/upload-artifact@v4
@@ -80,5 +88,6 @@ jobs:
           path: |
             evidencias/traza_generativa_real.json
             entorno_ci.txt
+            evaluacion_ci.json
           if-no-files-found: warn
           retention-days: 14
