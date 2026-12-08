@@ -1,6 +1,6 @@
 # Mesa de revisión · demostración en clase
 
-1. En Mac, abrir PREPARAR_APOLO_MAC.command la primera vez y después INICIAR_APOLO_MAC.command; en Windows, INICIAR_APOLO.cmd tras preparar Ollama. Ver README y LEEME_MAC.txt.
+1. En Mac, abrir PREPARAR_APOLO_MAC.command la primera vez y después INICIAR_APOLO_MAC.command; en Windows, APOLO_Windows.exe (opción 1 primera vez, 2 después); Ubuntu/WSL, bash INICIAR_APOLO.sh. Ver README y LEEME_MAC.txt.
 2. Elegir AL-032 (caso breve ficticio) o Nuevo contrato, rellenar los campos y las cláusulas. Es un caso distinto de AL-026; sus resultados generativos no se presuponen.
 3. Elegir el motor explícitamente. Reglas: instantáneo en casos pequeños, sin IA. Generativo: seis llamadas nominales, tiempo dependiente del equipo; puede interrumpirse.
 4. Pulsar Ejecutar revisión. El contador y la barra representan etapas validadas, no porcentaje de exactitud. Pulsar Modo presentación para proyectar la colmena a pantalla más amplia. Se puede seleccionar un agente previo; Seguir agente activo recupera el seguimiento.

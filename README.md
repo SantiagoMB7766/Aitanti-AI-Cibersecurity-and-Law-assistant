@@ -1,66 +1,56 @@
 # APOLO LAW FIRM
 
-**Revisión contractual empresarial mediante seis agentes locales.** Universidad Francisco de Vitoria · NHAD · caso práctico académico. Despacho ficticio e independiente, datos ficticios. El prototipo no presta servicios jurídicos ni aprueba, firma o envía contratos.
+Revisión de contratos empresariales con seis agentes de IA locales. Proyecto académico de NHAD · Universidad Francisco de Vitoria. Despacho y contratos ficticios.
 
-## Entrega y preparación de clase
+## Descargas e instalación
 
-| Material | Acceso |
+| Archivo | Uso |
 |---|---|
-| Presentación · 13 diapositivas | [PDF](Presentacion_Apolo_Law_Firm.pdf) · [PPTX](Presentacion_Apolo_Law_Firm.pptx) |
-| Memoria · 9 páginas | [PDF](Memoria_Apolo_Law_Firm.pdf) · [DOCX](Memoria_Apolo_Law_Firm.docx) |
-| Vídeo · 78 s | [MP4](Demo_APOLO.mp4) |
-| Demostración interactiva · sin conexión | [Descargar HTML](Demostracion_interactiva.html) y abrir en el navegador |
-| Preparación interna del grupo | [Guía de seis páginas](docs/Guia_del_equipo.pdf) |
+| [Windows 64 bits — ZIP con ejecutable](descargables/APOLO_Windows.zip?raw=true) | Extraer y abrir `APOLO_Windows.exe` |
+| [Mac — ZIP con lanzadores](descargables/APOLO_Mac.zip?raw=true) | Extraer y abrir `PREPARAR_APOLO_MAC.command` |
+| [Guía del equipo (PDF)](docs/Guia_del_equipo.pdf?raw=true) | Instalación, campos, casos, seis agentes y defensa |
+| [PowerPoint](Presentacion_Apolo_Law_Firm.pptx?raw=true) · [PDF](Presentacion_Apolo_Law_Firm.pdf?raw=true) | Presentación académica de 14 diapositivas |
+| [Memoria PDF](Memoria_Apolo_Law_Firm.pdf?raw=true) · [Word](Memoria_Apolo_Law_Firm.docx?raw=true) | Documentación académica, 9 páginas |
+| [Vídeo (70 s)](Demo_APOLO.mp4?raw=true) | Reproducción de una inferencia registrada |
+| [Visor interactivo](Demostracion_interactiva.html?raw=true) | Descargar HTML y abrir en el navegador; sin IA nueva ni instalación |
 
-Para la entrega: presentación, memoria, vídeo y enlaces a instrucciones/evidencias. El visor HTML es un apoyo opcional. La guía interna no forma parte de la memoria. Los cinco integrantes eligen su propio reparto. El [cotejo de la guía docente](docs/COTEJO_NHAD.md) documenta fechas y requisitos; el Word de Canvas no se ha cotejado.
+**Primera vez:** instalar [Python 3.10+](https://www.python.org/downloads/) y [Ollama](https://ollama.com/download) para ejecutar IA generativa. Python basta para el motor de reglas. El modelo Qwen2.5:3b se descarga una vez; no hace falta una cuenta ni pagar por consulta.
 
-## Cómo funciona
+- **Windows:** abrir el EXE, elegir 1 para preparar el modelo o 2 para iniciar. El lanzador x64 no tiene firma digital; si Windows lo bloquea, utilizar los archivos `.cmd` del código fuente incluido, sin desactivar las protecciones.
+- **Mac:** macOS 14+ para Ollama; instalar Python y Ollama, abrir Ollama, ejecutar PREPARAR_APOLO_MAC.command. En adelante, INICIAR_APOLO_MAC.command. Si Finder no lo abre, escribir `/bin/bash ` en Terminal, arrastrar el lanzador y pulsar Intro.
+- **Ubuntu / WSL:** descargar el código o clonarlo y ejecutar:
 
-Contrato → Intake → Contract Analyst → Risk Analyst → Legal Research → Contract Drafting → Quality Control → revisión humana.
+```bash
+git clone https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant.git
+cd Aitanti-AI-Cibersecurity-and-Law-assistant
+bash INICIAR_APOLO.sh --check
+bash INICIAR_APOLO.sh
+```
 
-Un único modelo Qwen2.5:3b ejecuta seis llamadas con tareas y esquemas JSON distintos, coordinadas en Python. Cada salida se valida antes de pasar a la siguiente etapa; los originales y ajustes se conservan. Se distingue el modo generativo de las reglas JS. Los riesgos y referencias se vinculan por identificador. No hay chats alojados ni cuentas individuales.
+Para IA desde Ubuntu, instalar Ollama para Linux, abrir su servicio local (si no está iniciado, `ollama serve` en otra terminal) y ejecutar `bash INICIAR_APOLO.sh --prepare`. En WSL abrir el navegador de Windows en localhost si está disponible el reenvío de puertos; alternativamente usar el ejecutable Windows. No exponer el servidor a internet.
 
-- [Instrucciones por agente](Instrucciones_agentes.txt) · [Esquemas de intercambio](esquemas_agentes.json) · [Implementación](colmena.py).
-- [Fuentes y caso ficticio](datos_proyecto.json) · [Resolución de referencia](docs/RESOLUCION_REFERENCIA_AL026.md), elaborada con asistencia de IA y pendiente de revisión humana.
+Abrir [http://127.0.0.1:8765](http://127.0.0.1:8765) si el navegador no se abre. Mantener la consola abierta.
 
-## Mesa de revisión y presentación
+## Realizar una prueba
 
-La aplicación incluye un modo presentación que oculta el formulario sin perder los resultados, un seguimiento del agente activo con tiempo observado y avance de etapas, y tarjetas de entradas/salidas. Es posible inspeccionar un agente anterior mientras sigue la ejecución y volver al seguimiento automático. La **Mesa de negociación** reúne los textos originales, riesgos registrados, referencias y propuestas enlazadas; permite filtrar por severidad y distingue propuestas retiradas y no disponibles de las pendientes de revisión. Es una vista determinista de la evidencia, no un agente nuevo ni un dictamen. No añade llamadas de IA. Los documentos y vídeo académicos anteriores representan su propia revisión histórica.
+Seleccionar AL-032 (caso breve), AL-026 (caso del vídeo) o Nuevo contrato. Referencia interna, cliente y proveedor ficticios, importe numérico en euros, duración, objetivo y cláusulas. Una cláusula por línea (`C1 | texto`), identificadores únicos; hasta 15 cláusulas y 6.500 caracteres JSON. Si falta un dato, dejarlo vacío.
 
-Para ensayar, seleccionar «Nuevo contrato · en blanco» o «AL-032 · Caso breve ficticio». Se puede editar o importar TXT/JSON; el programa avisa si los resultados visibles pertenecen al expediente anterior. No usar datos de clientes reales.
+Elegir Generativo local · seis agentes y pulsar Ejecutar revisión. El modo presentación permite seguir las etapas y mostrar la mesa de negociación. Exportar el JSON y revisar las fuentes y propuestas. **Reglas no es IA generativa.** La inferencia puede tardar varios minutos o interrumpirse; ensayar antes de clase.
 
-## Probarlo en Mac (macOS)
+## Enjambre
 
-1. Extraer todo el ZIP. Instalar [Python 3.10+ para macOS](https://www.python.org/downloads/macos/) (universal2) y [Ollama para Mac](https://ollama.com/download/mac); mover Ollama a Aplicaciones y abrirlo. Ollama requiere macOS Sonoma 14 o posterior; chip M recomendado, Intel solo CPU ([requisitos oficiales](https://docs.ollama.com/macos)).
-2. Abrir `PREPARAR_APOLO_MAC.command` por primera vez; comprueba el servicio y descarga el modelo local si falta. En adelante, abrir `INICIAR_APOLO_MAC.command`. Si Finder no lo abre, escribir `/bin/bash ` en Terminal, arrastrar el archivo .command y pulsar Intro. No desactivar Gatekeeper.
-3. Abrir http://127.0.0.1:8765 si el navegador no se abre. Elegir AL-032 o importar [caso breve](CASO_CLASE_AL032.json), seleccionar Generativo local y ejecutar. La guía de campos está en la interfaz. Mantener Terminal y Ollama abiertos. La duración depende del equipo, no está garantizada.
-4. Proyectar el modo presentación y observar el avance de los seis agentes. Antes de clase ejecutar un caso propio y guardar la traza. En modo reglas no se usa el modelo; el visor histórico funciona sin instalar nada.
-5. El lanzador se puede verificar con `/bin/bash INICIAR_APOLO_MAC.command --check`. El paquete ligero se genera en CI. Las pruebas de arranque y HTTP no miden el rendimiento de Ollama en un portátil real.
+Intake → Contract Analyst → Risk Analyst → Legal Research → Contract Drafting → Quality Control → revisión humana.
 
-## Probarlo en Windows
+Cada agente tiene instrucciones y un esquema propios; el coordinador valida los relevos. [Instrucciones](Instrucciones_agentes.txt) · [Implementación](colmena.py) · [Esquemas](esquemas_agentes.json) · [Fuentes y casos](datos_proyecto.json).
 
-1. En GitHub, Code → Download ZIP. Extraer todos los archivos. No hace falta Git ni cuenta para descargar el repositorio público.
-2. Instalar [Python 3.10+](https://www.python.org/downloads/) (marcar Add Python to PATH). Ejecutar `INICIAR_APOLO.cmd` y elegir «Reglas · demostración sin modelo» para comprobar la interfaz sin IA.
-3. Para una prueba generativa, instalar y abrir [Ollama](https://ollama.com/download/windows). Ejecutar `PREPARAR_MODELO.cmd`: descarga `qwen2.5:3b` y arranca la aplicación. Abrir http://127.0.0.1:8765 si no se abre automáticamente.
-4. Seleccionar AL-026, «Generativo local · seis agentes», y pulsar Ejecutar revisión. No cerrar la consola durante la ejecución. Exportar el JSON y guardar captura al terminar o si falla.
-5. Para clase, llevar el visor y el vídeo en USB; una inferencia puede tardar varios minutos. El visor no llama al modelo y funciona sin red. No usar expedientes reales.
+La aplicación no firma, envía ni aprueba contratos. No introducir datos reales. Las propuestas generadas requieren revisión jurídica. Un resultado completo no demuestra exactitud.
 
-Linux/macOS: `ollama pull qwen2.5:3b`, `python3 servidor.py`. Alternativa de prueba sin interfaz en Windows: `PRUEBA_REAL.cmd`. Si el modelo no está disponible, no se genera informe ni se cambia automáticamente a reglas. El modelo requiere descarga, RAM, espacio de disco y recursos locales; no hay API comercial de pago.
+## Evidencias y desarrollo
 
-## Resultados de referencia
+[Requisitos del profesor](docs/COTEJO_NHAD.md) · [Estado y límites](docs/ESTADO_ENTREGA.md) · [Demostración](docs/DEMOSTRACION.md) · [Validación](docs/VALIDACION.md) · [Historial](docs/HISTORIAL.md).
 
-- [CI de main 48122244453](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48122244453) superado antes de esta revisión de clase; la edición académica cita 109 comprobaciones de la revisión de referencia.
-- [AL-026, décima inferencia](evidencias/historico/REVISION_48112277383.md): 9/10 ejecuciones 3B completas; sexta etapa completada, 680,041 s, 14.540 tokens, dos reintentos, 6/9 observaciones y tres propuestas retiradas. [Traza original](evidencias/historico/inferencia_48112277383.json). El nuevo visor y vídeo reproducen esa misma ejecución, no una inferencia en directo.
-- [Cuarta validación de casos](evidencias/historico/REVISION_48112277332.md): 3/4 casos no hostiles completos, AL-031 interrumpido en redacción por vinculación incorrecta; AL-030 bloqueado antes de Ollama. Las dos evaluaciones anteriores completaron 4/4. No ocultar la regresión.
-- [Comparativa 3B/7B](evidencias/historico/COMPARATIVA_3B_7B.md): 470,840 frente a 739,722 s; 0/4 frente a 2/4 propuestas no retiradas. No se acredita superioridad jurídica general.
-- Nueva mejora de diagnóstico: ante una propuesta mal vinculada, el reintento recibe identificador y cláusulas esperadas/recibidas; se mantiene el rechazo si persiste. Las regresiones controladas no equivalen a nueva inferencia.
+El vídeo y la presentación conservan sus evidencias históricas. Las nuevas inferencias y validación de la revisión 3f4eb7a terminaron correctamente ([inferencia](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48125022376), [validación](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48125022271)). El arranque Linux y pruebas de software son verificables; no se ha completado la prueba nativa de macOS ni Windows. Los dos intentos del runner Mac se cancelaron antes de ejecutar código. Las comprobaciones nativas quedan en el workflow manual separado; no son pruebas de inferencia.
 
-La revisión jurídica humana sigue siendo imprescindible. Los controles de formato no miden precisión jurídica. No hay medición de RAM, GPU ni energía, ni autenticación corporativa.
+Los descargables son archivos permanentes del repositorio. El código de los lanzadores, pruebas y evidencias se conserva para reproducibilidad; no hay que instalar dependencias de desarrollo para usar APOLO.
 
-## Documentación técnica
-
-[Demostraciones y procedencia](docs/DEMOSTRACION.md) · [Protocolo de validación](docs/VALIDACION.md) · [Estado técnico](docs/ESTADO_ENTREGA.md) · [Historial de desarrollo](docs/HISTORIAL.md) · [Configuración de GitHub](GITHUB_CONFIGURACION.md).
-
-El código, pruebas, manifiesto SHA-256 y evidencia histórica se mantienen por reproducibilidad. No es necesario entregar estos archivos como anexos separados. Las versiones anteriores del visor y vídeos se mantienen porque forman parte de las pruebas reproducibles.
-
-**Herramientas:** ChatGPT (GPT-6.2) para asistencia en diseño, código, documentación y revisión; Qwen2.5 3B/7B ejecutado con Ollama para inferencias. Fuentes jurídicas oficiales en la memoria. No se atribuyen al grupo pruebas que no haya ejecutado personalmente.
+**IA utilizada:** ChatGPT (GPT-6.2) para asistencia en desarrollo y documentación; Qwen2.5:3b/7b mediante Ollama para inferencias. Consultar memoria y referencias. El grupo debe ensayar, repartir los agentes, cotejar el enunciado Word de Canvas y revisar sus propias pruebas antes de la entrega.

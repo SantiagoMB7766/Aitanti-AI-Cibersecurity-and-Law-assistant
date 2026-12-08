@@ -30,7 +30,7 @@ Fuentes oficiales: [Código Civil](https://www.boe.es/buscar/act.php?id=BOE-A-18
 
 - Aplicación y código: servidor local, seis llamadas generativas y modo reglas separado.
 - Demostración: `Demostracion_AL026.html` y `Demo_Generativa_AL026.mp4` muestran una reproducción histórica, no una inferencia en vivo.
-- Memoria y PowerPoint: ediciones finales con los cinco integrantes, 9 páginas y 13 diapositivas. Incluyen la décima inferencia real, con los resultados y límites históricos.
+- Memoria y PowerPoint: ediciones finales con los cinco integrantes, 9 páginas y 14 diapositivas. Incluyen la décima inferencia real, con los resultados y límites históricos.
 - Modelo: 3B como opción ligera provisional; 7B disponible. No se declara superioridad jurídica general de ninguno.
 - Queda pendiente el cotejo del enunciado Word de Canvas (guía HTML ya cotejada) y la revisión jurídica humana de las propuestas; los cinco integrantes están confirmados.
 - Declaración de IA: conservar la identificación de ChatGPT en el desarrollo y documentación y Ollama/Qwen en las pruebas; sin marcas de agua ni logotipos ajenos.
@@ -47,8 +47,12 @@ Evidencias: [comparativa](../evidencias/historico/COMPARATIVA_3B_7B.md), [valida
 
 ## Cierre académico
 
-Los cinco archivos de [la entrega final](../README.md#entrega-académica-final--8122026) sustituyen a los materiales previos. La décima inferencia, [48112277383](../evidencias/historico/REVISION_48112277383.md), completó las seis etapas en 680,041 s, 14.540 tokens, dos reintentos y 6/9 observaciones. Las tres propuestas fueron retiradas; persistió una falsa contradicción de importes. Se añade una regresión determinista específica sobre la evidencia original sin modificarla. No se afirma que exista una nueva inferencia de la revisión de cierre.
+Los cinco archivos de [la entrega final](../README.md#descargas-e-instalación) sustituyen a los materiales previos. La décima inferencia, [48112277383](../evidencias/historico/REVISION_48112277383.md), completó las seis etapas en 680,041 s, 14.540 tokens, dos reintentos y 6/9 observaciones. Las tres propuestas fueron retiradas; persistió una falsa contradicción de importes. Se añade una regresión determinista específica sobre la evidencia original sin modificarla. No se afirma que exista una nueva inferencia de la revisión de cierre.
 
 ## Preparación de clase
 
 La cuarta validación [48112277332](../evidencias/historico/REVISION_48112277332.md) completó tres de cuatro expedientes no hostiles. AL-031 se interrumpió en redacción por propuesta no vinculada al riesgo; AL-030 se bloqueó. El reintento ahora recibe el identificador de riesgo y las cláusulas esperadas y recibidas, sin relajar la validación. No se acredita una nueva mejora generativa hasta repetir la prueba. El visor, vídeo, guía y materiales académicos actualizados explican estas evidencias.
+
+## Cierre de distribución
+
+Presentación de 14 diapositivas, vídeo de 70 s, guía interna de 9 páginas y paquetes de Windows x64 y Mac con los mismos archivos del coordinador y la interfaz. El lanzador Linux admite --check, --prepare y --no-browser. La compilación Windows y las pruebas Linux no sustituyen una ejecución nativa; macOS se canceló dos veces antes de iniciar. El workflow manual de plataformas conserva esa comprobación pendiente. La inferencia 48125022376 y validación 48125022271 terminaron con éxito; no se modifica retroactivamente la evidencia histórica de los documentos. Sigue pendiente el ensayo del grupo y el Word de Canvas.
