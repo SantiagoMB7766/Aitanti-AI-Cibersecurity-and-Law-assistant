@@ -9,4 +9,4 @@ Integrantes: Aitana López González (resto por confirmar).
 Un saludo,
 Aitana López González
 
-Nota de preparación (no enviar): confirmar destinatarios y plazo con el enunciado original; la guía histórica indicaba lmprieto@ejaso.com con copia a luis.latasa@ufv.es y 9/12/2026 a las 23:59. Confirmar la prueba generativa y adjuntar la traza real antes de enviar si se consigue; no afirmar que se ha ejecutado si no es cierto.
+Nota de preparación (no enviar): confirmar destinatarios y plazo con el enunciado original; la guía histórica indicaba lmprieto@ejaso.com con copia a luis.latasa@ufv.es y 9/12/2026 a las 23:59. La primera traza generativa está archivada en GitHub; adjuntar la evidencia y explicar sus limitaciones. Revisar la nueva inferencia antes de enviar.

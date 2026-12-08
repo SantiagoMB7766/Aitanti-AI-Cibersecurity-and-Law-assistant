@@ -10,7 +10,7 @@ No. Son seis llamadas independientes al mismo modelo, con mensajes de sistema y 
 Un error de formato o contrato de datos permite un reintento. Si persiste, o se pierde la conexión, se interrumpe el flujo y se conservan resultados parciales. El motor de reglas es otro modo explícito, no una sustitución silenciosa.
 
 4. ¿Qué hace que esto sea una colmena real?
-El coordinador invoca /api/chat seis veces, usa JSON y entrega dependencias validadas a las siguientes etapas. El código está implementado. Solo podemos decir que la ejecución generativa funciona en la práctica tras obtener y revisar una traza real completa; aquí no se ha conseguido por falta de Ollama.
+El coordinador invoca /api/chat seis veces, usa JSON y entrega dependencias validadas a las siguientes etapas. El código está implementado. El 8/12/2026 se ejecutaron las seis llamadas en GitHub Actions con Qwen2.5:3b. La traza está archivada; la revisión de fondo reveló errores.
 
 5. ¿Cómo evitáis alucinaciones jurídicas?
 El corpus incluye identificadores y enlaces oficiales. Las referencias estructuradas ajenas se rechazan. No impedimos toda falsedad en texto libre ni certificamos que una norma real esté bien aplicada. La revisión de fuentes por una persona es obligatoria.
@@ -31,7 +31,7 @@ No podemos afirmarlo de manera general. El art. 1256 impide dejar validez y cump
 Usamos datos ficticios, servidor local, corpus local, sin envío automático. Para uso profesional faltarían controles de acceso, seguridad del dispositivo, retención, análisis de encargados y base jurídica, y evaluación del riesgo. El art. 21 del Estatuto General de la Abogacía y los arts. 5, 28 y 32 del RGPD orientan ese análisis.
 
 11. ¿Cuánto cuesta? ¿Cuánto consume?
-No hay suscripción de API prevista. La descarga inicial, equipo y electricidad tienen coste. Un solo modelo residente y límites de contexto y salida reducen recursos por diseño, pero no hemos medido vatios, memoria ni latencia de inferencia aquí.
+No hay suscripción de API prevista. La descarga inicial, equipo y electricidad tienen coste. Un solo modelo residente y límites de contexto y salida reducen recursos por diseño, La primera inferencia tardó 510,132 s en cuatro vCPU; no se han medido vatios ni memoria del proceso.
 
 12. ¿Cómo gestionáis una inyección de instrucciones?
 Las instrucciones del sistema separan datos de órdenes. Hay un filtro heurístico que bloquea patrones conocidos, y el modelo no tiene herramientas de envío ni firma. Un ataque novedoso puede pasar el filtro; no garantizamos invulnerabilidad.
@@ -40,7 +40,7 @@ Las instrucciones del sistema separan datos de órdenes. Hay un filtro heurísti
 El coordinador crea una llamada nueva por etapa, con instrucciones propias. Se conserva el modelo, entradas, resultados, duración y controles. Compartir el mismo modelo y resultados previos genera correlación de errores; independencia funcional no es independencia estadística.
 
 14. ¿Habéis probado la IA de verdad?
-En el entorno de creación se ejecutaron reglas, fixtures y comprobaciones de interfaz. Ollama no estaba instalado. La generación real debe demostrarse con el JSON de seis llamadas y el resultado revisado que produzca el equipo. Si se completa antes de la defensa, indicar modelo, digest, tiempo y errores observados, sin inventar cifras.
+Sí: GitHub Actions 48067449045, Ollama 0.40.21, Qwen2.5:3b, seis etapas y 510,132 s. La traza y su hash están archivados. Hubo errores en dolo, renovación, referencias y faltantes notariales; el informe no se puede presentar como jurídicamente correcto.
 
 15. ¿Qué ocurre con contratos largos o PDF escaneados?
 El prototipo admite TXT y JSON, con límites para el motor local. No incluye OCR ni extracción automática de PDF/DOCX. Un contrato largo necesita segmentación y revisión de coherencia entre segmentos, que no está implementada.
