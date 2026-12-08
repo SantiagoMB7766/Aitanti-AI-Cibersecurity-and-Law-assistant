@@ -2,19 +2,56 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
-import json, threading, webbrowser, uuid, copy, argparse
+import json, threading, webbrowser, uuid, copy, argparse, time, socket, logging
 import colmena
 ROOT=Path(__file__).parent; JOBS={}; LOCK=threading.Lock(); PORT=8765
 
-def worker(key,c):
+def _unique_pairs(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError('Clave JSON duplicada')
+        obj[key] = value
+    return obj
+
+def _reject_constant(_):
+    raise ValueError('Número JSON no finito')
+
+def decode_request(data):
+    """Reject ambiguous JSON, non-finite numbers and invalid Unicode."""
+    value = json.loads(data.decode('utf-8'), object_pairs_hook=_unique_pairs,
+                       parse_constant=_reject_constant)
+    # Also rejects overflow (1e309) and escaped unpaired surrogates.
+    json.dumps(value, ensure_ascii=False, allow_nan=False).encode('utf-8')
+    return colmena.validate_case(value)
+
+def worker(key, c):
+    started = time.monotonic()
     def emit(event):
-        with LOCK: JOBS[key]['eventos'].append(copy.deepcopy(event))
-    result=colmena.run(c,emit)
-    with LOCK: JOBS[key]['resultado']=result; JOBS[key]['activo']=False
+        json.dumps(event, ensure_ascii=False, allow_nan=False).encode('utf-8')
+        with LOCK:
+            JOBS[key]['eventos'].append(copy.deepcopy(event))
+    try:
+        result = colmena.run(c, emit)
+        # Never publish a result that cannot be sent by the HTTP endpoint.
+        json.dumps(result, ensure_ascii=False, allow_nan=False).encode('utf-8')
+    except Exception:
+        logging.exception('Fallo interno de revisión')
+        with LOCK:
+            completed = [e for e in JOBS[key]['eventos'] if e.get('estado') == 'completado']
+        result = {'modo':'generativo_local', 'estado':'interrumpido',
+                  'expediente':c, 'modelo':{}, 'resultados':[e['salida'] for e in completed],
+                  'traza':[e['traza'] for e in completed], 'fuentes':colmena.SOURCES,
+                  'error':'Fallo interno de revisión. Puede iniciar una nueva ejecución.',
+                  'firma':False, 'envio':False, 'supervision':'obligatoria',
+                  'segundos':round(time.monotonic()-started, 3)}
+    with LOCK:
+        JOBS[key]['resultado'] = result
+        JOBS[key]['activo'] = False
 
 class Handler(BaseHTTPRequestHandler):
     def respond(self,status,payload,kind='application/json'):
-        if not isinstance(payload,bytes): payload=json.dumps(payload,ensure_ascii=False).encode()
+        if not isinstance(payload,bytes): payload=json.dumps(payload,ensure_ascii=False,allow_nan=False).encode('utf-8')
         self.send_response(status);self.send_header('Content-Type',kind+'; charset=utf-8');self.send_header('Content-Length',str(len(payload)));self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'");self.end_headers();self.wfile.write(payload)
     def valid_host(self): return self.headers.get('Host') in (f'127.0.0.1:{PORT}',f'localhost:{PORT}')
     def do_GET(self):
@@ -42,15 +79,39 @@ class Handler(BaseHTTPRequestHandler):
         if not self.valid_host() or self.headers.get('Origin') not in (f'http://127.0.0.1:{PORT}',f'http://localhost:{PORT}'):return self.respond(403,{'error':'Origen no admitido'})
         if self.path!='/api/run':return self.respond(404,{'error':'Ruta no encontrada'})
         try:
-            n=int(self.headers.get('Content-Length','0'))
-            if not 0<n<=40000 or self.headers.get_content_type()!='application/json':raise ValueError('Solicitud inválida')
-            c=colmena.validate_case(json.loads(self.rfile.read(n)))
-        except Exception as e:return self.respond(400,{'error':str(e)})
+            lengths = self.headers.get_all('Content-Length') or []
+            if len(lengths) != 1 or self.headers.get('Transfer-Encoding') is not None:
+                raise ValueError('Longitud de solicitud inválida')
+            length = lengths[0].strip()
+            if not length.isascii() or not length.isdecimal() or len(length) > 5:
+                raise ValueError('Longitud de solicitud inválida')
+            n = int(length)
+            if not 0 < n <= 40000 or self.headers.get_content_type() != 'application/json':
+                raise ValueError('Solicitud inválida')
+            self.connection.settimeout(10)
+            data = self.rfile.read(n)
+            if len(data) != n:
+                raise ValueError('Solicitud incompleta')
+            c = decode_request(data)
+        except (socket.timeout, TimeoutError):
+            return self.respond(408, {'error':'Tiempo de recepción agotado'})
+        except Exception as e:
+            return self.respond(400, {'error':str(e)})
         with LOCK:
-            if any(j['activo'] for j in JOBS.values()):return self.respond(409,{'error':'Ya hay una revisión generativa en curso'})
-            while len(JOBS)>=10: JOBS.pop(next(iter(JOBS)))
-            key=uuid.uuid4().hex; JOBS[key]={'activo':True,'eventos':[],'resultado':None}
-        threading.Thread(target=worker,args=(key,c),daemon=True).start();self.respond(202,{'id':key})
+            conflict = any(j['activo'] for j in JOBS.values())
+            if not conflict:
+                while len(JOBS)>=10: JOBS.pop(next(iter(JOBS)))
+                key=uuid.uuid4().hex; JOBS[key]={'activo':True,'eventos':[],'resultado':None}
+        if conflict:
+            return self.respond(409, {'error':'Ya hay una revisión generativa en curso'})
+        try:
+            threading.Thread(target=worker,args=(key,c),daemon=True).start()
+        except Exception:
+            with LOCK:
+                JOBS.pop(key, None)
+            logging.exception('No se pudo iniciar la revisión')
+            return self.respond(503, {'error':'No se pudo iniciar la revisión. Inténtelo de nuevo.'})
+        self.respond(202,{'id':key})
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--no-browser',action='store_true');args=p.parse_args();server=ThreadingHTTPServer(('127.0.0.1',PORT),Handler)
     print(f'APOLO LAW FIRM | http://127.0.0.1:{PORT}',flush=True)
