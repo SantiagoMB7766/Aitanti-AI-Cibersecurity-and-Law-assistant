@@ -1,15 +1,82 @@
+# Python: bytecode, environments, caches and distribution output
 __pycache__/
 *.py[cod]
+*$py.class
 .venv/
 venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+*.egg-info/
+pip-wheel-metadata/
+
+# Node and browser tooling
 node_modules/
+.npm/
+.nyc_output/
+playwright-report/
+test-results/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local credentials and machine-specific settings
 .env
 .env.*
+!.env.example
+!.env.sample
+!.env.template
 *.pem
 *.key
 *.pfx
-*.log
+*.p12
+*.jks
+*.keystore
+.netrc
+.npmrc
+.pypirc
+/.ollama/
+*.gguf
+*.safetensors
+
+# IDE, OS and temporary files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
 .DS_Store
 Thumbs.db
-# Evidence generated from local runs must be inspected before public upload.
-evidencias/traza_generativa_real.json
+Desktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.bak
+*.log
+~$*
+
+# Unreviewed runtime outputs and local/private data
+/evidencias/traza_generativa_real.json
+/evidencias/validacion-local/
+/evidencias/validacion-ci/
+/evidencias/validacion/
+/evaluacion_ci.json
+/entorno_ci.txt
+/entorno_navegador_ci.txt
+/pruebas_ci_reglas.json
+/privado/
+/datos_privados/
+/exportaciones/
+/descargas/
+/NHAD_Caso_practico*.html
+
+# Keep reviewed historical evidence, fixtures, document sources, PDFs,
+# videos, dependency lockfiles and the SHA-256 manifest versioned.
