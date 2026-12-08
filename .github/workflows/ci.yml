@@ -39,6 +39,7 @@ jobs:
           python test_evaluar_caso.py
           python test_controles_fondo.py
           python test_benchmark_casos.py
+          python test_demostracion.py
           python benchmark_casos.py --caso AL-030 --ejecutar --salida evidencias/validacion-ci
           python test_servidor.py 2>&1 | tee pruebas_http_ci.log
       - name: Preparar navegador de pruebas
