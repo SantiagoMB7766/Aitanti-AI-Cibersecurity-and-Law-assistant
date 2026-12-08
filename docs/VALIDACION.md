@@ -41,3 +41,7 @@ Estado de la primera validación: [resultados y trazas originales](../evidencias
 ## Segunda evaluación real
 
 La ejecución [48100140345](../evidencias/historico/validacion_48100140345/REVISION.md) recupera los cuatro contratos no hostiles y bloquea AL-030. Todos los casos siguen siendo ficticios y conocidos. No contabilizar finalización como precisión ni considerar propuestas retiradas como utilizables. Las observaciones de fondo y limitaciones están separadas de las métricas de software. La evaluación corresponde a la revisión 1f813a7, anterior a PR #10–12.
+
+## Tercera evaluación real
+
+La ejecución [48105206161](../evidencias/historico/validacion_48105206161/REVISION.md), revisión cb473ae0, vuelve a completar los cuatro contratos no hostiles (24 etapas, 25 llamadas, un reintento) y bloquea AL-030. Ocho de doce propuestas se retiran. Los borradores restantes tampoco son jurídicamente aprobados; persisten errores de aplicación de normas, plazos y redundancia de riesgos. No atribuir estos resultados a PR #12–15.

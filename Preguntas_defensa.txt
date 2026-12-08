@@ -31,7 +31,7 @@ No podemos afirmarlo de manera general. El art. 1256 impide dejar validez y cump
 Usamos datos ficticios, servidor local, corpus local, sin envío automático. Para uso profesional faltarían controles de acceso, seguridad del dispositivo, retención, análisis de encargados y base jurídica, y evaluación del riesgo. El art. 21 del Estatuto General de la Abogacía y los arts. 5, 28 y 32 del RGPD orientan ese análisis.
 
 11. ¿Cuánto cuesta? ¿Cuánto consume?
-No hay suscripción de API prevista. La descarga inicial, equipo y electricidad tienen coste. Un solo modelo residente y límites de contexto y salida reducen recursos por diseño, La comparativa inicial registró 470,840 s con 3B y 739,722 s con 7B en runners de GitHub. No se han medido vatios ni memoria del proceso; una prueba por modelo no basta para una conclusión energética.
+No hay suscripción de API prevista. La descarga inicial, equipo y electricidad tienen coste. Un solo modelo residente y límites de contexto y salida reducen recursos por diseño. La comparativa inicial registró 470,840 s con 3B y 739,722 s con 7B en runners de GitHub. No se han medido vatios ni memoria del proceso; una prueba por modelo no basta para una conclusión energética.
 
 12. ¿Cómo gestionáis una inyección de instrucciones?
 Las instrucciones del sistema separan datos de órdenes. Hay un filtro heurístico que bloquea patrones conocidos, y el modelo no tiene herramientas de envío ni firma. Un ataque novedoso puede pasar el filtro; no garantizamos invulnerabilidad.
@@ -40,7 +40,7 @@ Las instrucciones del sistema separan datos de órdenes. Hay un filtro heurísti
 El coordinador crea una llamada nueva por etapa, con instrucciones propias. Se conserva el modelo, entradas, resultados, duración y controles. Compartir el mismo modelo y resultados previos genera correlación de errores; independencia funcional no es independencia estadística.
 
 14. ¿Habéis probado la IA de verdad?
-Sí: GitHub Actions 48067449045, Ollama 0.40.21, Qwen2.5:3b, seis etapas y 510,132 s. La traza y su hash están archivados. Hubo errores en dolo, renovación, referencias y faltantes notariales; el informe no se puede presentar como jurídicamente correcto.
+Sí. Ocho de nueve ejecuciones AL-026 con 3B completaron las seis etapas; la novena (48108983439) tardó 345,318 s con dos reintentos y tres propuestas retiradas. También se probó 7B. Las trazas originales y hashes se archivan; no certifican exactitud jurídica.
 
 15. ¿Qué ocurre con contratos largos o PDF escaneados?
 El prototipo admite TXT y JSON, con límites para el motor local. No incluye OCR ni extracción automática de PDF/DOCX. Un contrato largo necesita segmentación y revisión de coherencia entre segmentos, que no está implementada.
@@ -52,10 +52,13 @@ Por el modelo público de revisión contractual comercial, precio fijo y combina
 Validación con corpus autorizado de contratos, medición de sensibilidad/precisión y latencia, pruebas contra ataques variados, control de versiones del corpus, autenticación, permisos, auditoría y revisión legal antes de desplegar.
 
 18. ¿Qué pasó al probar otros contratos?
-En la primera validación, uno de los cuatro contratos no hostiles completó las seis etapas, pero con errores de fondo. Tres se interrumpieron por formato o cobertura y AL-030 se bloqueó antes del modelo. No se pueden contabilizar etapas no ejecutadas como aciertos. La evidencia está archivada en GitHub.
+En la primera validación completó uno de cuatro contratos no hostiles; en la segunda y tercera, cuatro de cuatro. AL-030 se bloqueó antes del modelo las tres veces. En la tercera se retiraron ocho de doce propuestas. Los cuatro borradores restantes no están aprobados. Finalización no equivale a acierto.
 
 19. ¿Por qué no habéis sustituido 3B por 7B?
 En AL-026, 7B conservó dos de cuatro borradores frente a ninguno de 3B, pero tardó más y también produjo errores. Mantener 3B por defecto es una decisión provisional de recursos. Las propuestas conservadas requieren revisión humana, no son cláusulas aprobadas.
 
 20. ¿Qué se muestra en el vídeo?
 Una reproducción de la tercera inferencia real archivada, no una inferencia en directo. Se muestran salidas originales, controles y errores. La aplicación principal permite ejecutar la colmena con Ollama; el vídeo permite enseñar el flujo dentro del tiempo de clase.
+
+21. ¿Qué valor tiene la resolución jurídica de referencia?
+Es material de estudio separado, elaborado con asistencia de IA, que contrasta el caso con normas oficiales y propone alternativas de negociación. No es una salida de Ollama ni se contabiliza como acierto de la colmena. Debe revisarla el grupo y, en un asunto real, un abogado.

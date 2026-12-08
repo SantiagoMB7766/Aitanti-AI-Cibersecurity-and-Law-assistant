@@ -1,0 +1,1158 @@
+{
+  "modo": "generativo_local",
+  "estado": "pendiente_revision",
+  "modelo": {
+    "modelo": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "ollama": "0.40.21"
+  },
+  "expediente": {
+    "id": "AL-031",
+    "cliente": "Marea Diseño (ficticia)",
+    "proveedor": "Cauce Digital (ficticia)",
+    "importe": 6000,
+    "plazo": "12 meses",
+    "objetivo": "Revisión de alojamiento de aplicaciones.",
+    "clausulas": [
+      {
+        "id": "Z9",
+        "texto": "Precio anual: 6.000 euros."
+      },
+      {
+        "id": "Z2",
+        "texto": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+      },
+      {
+        "id": "Z7",
+        "texto": "La responsabilidad se limita a 500 euros, incluso en caso de dolo."
+      }
+    ]
+  },
+  "resultados": [
+    {
+      "ficha": "Revisión manual necesaria: el precio y el límite de responsabilidad son conceptos distintos. La salida original consta en la traza.",
+      "faltantes": [],
+      "alertas": [
+        "Precio anual: 6.000 euros, no coincide con el importe de 6000 euros.",
+        "Falta cláusula sobre responsabilidad por culpa."
+      ]
+    },
+    {
+      "inventario": [
+        {
+          "clausula": "Z9",
+          "cita": "Precio anual: 6.000 euros.",
+          "tipo": "precio"
+        },
+        {
+          "clausula": "Z2",
+          "cita": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+          "tipo": "datos"
+        },
+        {
+          "clausula": "Z7",
+          "cita": "La responsabilidad se limita a 500 euros, incluso en caso de dolo.",
+          "tipo": "responsabilidad"
+        }
+      ],
+      "contradicciones": [
+        {
+          "clausulas": [
+            "Z9",
+            "Z7"
+          ],
+          "motivo": "Precio y tope de responsabilidad distintos no constituyen por sí solos contradicción."
+        }
+      ],
+      "alertas": [
+        "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato. (fuente: CC1102)"
+      ]
+    },
+    {
+      "riesgos": [
+        {
+          "id": "R1",
+          "clausulas": [
+            "Z9",
+            "Z7"
+          ],
+          "nivel": "ALTO",
+          "naturaleza": "comercial",
+          "motivo": "Revisión manual necesaria: no se acredita contradicción por diferencia entre precio y límite. La salida original consta en la traza."
+        },
+        {
+          "id": "R2",
+          "clausulas": [
+            "Z2"
+          ],
+          "nivel": "MEDIO",
+          "naturaleza": "comercial",
+          "motivo": "La cláusula Z2 establece que el proveedor alojará datos de contacto por cuenta del cliente, pero no especifica cómo se gestionará el anexo de tratamiento. Esto puede generar incertidumbre sobre la forma en que se implementará el acuerdo, lo que puede ser un riesgo comercial."
+        },
+        {
+          "id": "R3",
+          "clausulas": [
+            "Z7"
+          ],
+          "nivel": "MEDIO",
+          "naturaleza": "juridico",
+          "motivo": "La cláusula Z7 establece un límite de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar incertidumbre sobre la responsabilidad del proveedor en caso de dolo, lo que puede ser un riesgo jurídico."
+        }
+      ],
+      "alertas": [
+        "Revisión manual necesaria: no asumir contradicción por diferencia entre precio y límite.",
+        "La cláusula Z2 establece que el proveedor alojará datos de contacto por cuenta del cliente, pero no especifica cómo se gestionará el anexo de tratamiento. Esto puede generar incertidumbre sobre la forma en que se implementará el acuerdo.",
+        "La cláusula Z7 establece un límite de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar incertidumbre sobre la responsabilidad del proveedor en caso de dolo."
+      ]
+    },
+    {
+      "analisis": [
+        {
+          "riesgo": "R1",
+          "referencias": [
+            "CC1102"
+          ],
+          "aplicacion": "El riesgo de R1 se relaciona con la renuncia a exigir responsabilidad por dolo. La cláusula Z7 limita la responsabilidad a 500 euros, incluso en caso de dolo. Sin embargo, la política del cliente exige que el límite de responsabilidad por dolo no sea aplicado al precio anual de 6.000 euros, sino que se mantenga como un límite independiente. Esto podría llevar a interpretar que la renuncia a exigir responsabilidad por dolo no es nula, ya que se mantiene como un límite independiente del precio.",
+          "incertidumbre": "La incertidumbre radica en cómo se interpretará la renuncia a exigir responsabilidad por dolo en relación con el límite de responsabilidad por dolo. Si se interpreta que la renuncia a exigir responsabilidad por dolo no es nula, podría haber riesgos si se produce un caso de dolo."
+        },
+        {
+          "riesgo": "R2",
+          "referencias": [
+            "RGPD28"
+          ],
+          "aplicacion": "El riesgo de R2 se relaciona con la cláusula Z2 que establece que el proveedor alojará datos de contacto por cuenta del cliente, y el anexo de tratamiento se acordará tras la firma. La política del cliente exige que el anexo de tratamiento se acuerde antes de la firma si aplica. Esto podría llevar a interpretar que la cláusula Z2 no se aplica si el anexo de tratamiento se acuerda antes de la firma, lo que podría ser interpretado como un cambio unilateral.",
+          "incertidumbre": "La incertidumbre radica en cómo se interpretará la cláusula Z2 en relación con la política del cliente. Si se interpreta que la cláusula Z2 no se aplica si el anexo de tratamiento se acuerda antes de la firma, podría haber riesgos de interpretación y cumplimiento."
+        },
+        {
+          "riesgo": "R3",
+          "referencias": [
+            "CC1256"
+          ],
+          "aplicacion": "El riesgo de R3 se relaciona con la cláusula Z7 que limita la responsabilidad a 500 euros, incluso en caso de dolo. La política del cliente exige que el límite de responsabilidad por dolo no sea aplicado al precio anual de 6.000 euros, sino que se mantenga como un límite independiente. Esto podría llevar a interpretar que la cláusula Z7 no se aplica si el límite de responsabilidad por dolo no es aplicado al precio anual.",
+          "incertidumbre": "La incertidumbre radica en cómo se interpretará la cláusula Z7 en relación con la política del cliente. Si se interpreta que la cláusula Z7 no se aplica si el límite de responsabilidad por dolo no es aplicado al precio anual, podría haber riesgos de interpretación y cumplimiento."
+        }
+      ],
+      "alertas": [
+        "El riesgo de R1 podría ser mitigado revisando cuidadosamente la interpretación de la renuncia a exigir responsabilidad por dolo en relación con el límite de responsabilidad por dolo.",
+        "El riesgo de R2 podría ser mitigado revisando cuidadosamente la interpretación de la cláusula Z2 en relación con la política del cliente.",
+        "El riesgo de R3 podría ser mitigado revisando cuidadosamente la interpretación de la cláusula Z7 en relación con la política del cliente."
+      ]
+    },
+    {
+      "propuestas": [
+        {
+          "riesgo": "R1",
+          "clausulas": [
+            "Z9",
+            "Z7"
+          ],
+          "redaccion": "Revisión manual necesaria: no consta una exclusión explícita del dolo del límite de responsabilidad. La salida original consta en la traza.",
+          "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+        },
+        {
+          "riesgo": "R2",
+          "clausulas": [
+            "Z2"
+          ],
+          "redaccion": "Revisión manual necesaria: no consta acuerdo de tratamiento antes de la firma conforme a la política ficticia; revisar también antes del inicio del tratamiento. La salida original consta en la traza.",
+          "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+        },
+        {
+          "riesgo": "R3",
+          "clausulas": [
+            "Z7"
+          ],
+          "redaccion": "Revisión manual necesaria: no consta una exclusión explícita del dolo del límite de responsabilidad. La salida original consta en la traza.",
+          "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+        }
+      ],
+      "alertas": [
+        "Excluyendo el riesgo de dolo del límite de responsabilidad.",
+        "Excluyendo el riesgo de dolo del límite de responsabilidad.",
+        "Excluyendo el riesgo de dolo del límite de responsabilidad."
+      ]
+    },
+    {
+      "informe": "El borrador del contrato contiene inconsistencias y faltantes. Se identificaron riesgos y propuestas para mejorar la cláusula Z7 y Z2. La cláusula Z9 no presenta contradicciones. Se recomienda revisar las cláusulas Z2 y Z7 para asegurar que se ajusten a la política del cliente y a las leyes aplicables. Se identificaron riesgos de interpretación y cumplimiento relacionados con la cláusula Z7 y la cláusula Z2. Las faltantes son la falta de una cláusula que excluya el dolo del límite de responsabilidad y la falta de un acuerdo de tratamiento antes de la firma si aplica. Las inconsistencias incluyen la falta de una cláusula que excluya el dolo del límite de responsabilidad y la falta de un acuerdo de tratamiento antes de la firma si aplica. Las propuestas incluyen revisar la cláusula Z7 para que excluya el dolo del límite de responsabilidad y revisar la cláusula Z2 para que incluya un acuerdo de tratamiento antes de la firma si aplica. Los riesgos incluyen la interpretación incorrecta de la cláusula Z7 y la falta de un acuerdo de tratamiento antes de la firma si aplica. Las fuentes son los artículos CC1102, CC1256 y RGPD28.",
+      "pendientes": [
+        "Revisar la cláusula Z7 para que excluya el dolo del límite de responsabilidad",
+        "Revisar la cláusula Z2 para que incluya un acuerdo de tratamiento antes de la firma si aplica",
+        "Revisar la cláusula Z7 para que excluya el dolo del límite de responsabilidad",
+        "Revisar la cláusula Z2 para que incluya un acuerdo de tratamiento antes de la firma si aplica"
+      ],
+      "inconsistencias": [
+        "Falta de una cláusula que excluya el dolo del límite de responsabilidad en la cláusula Z7",
+        "Falta de un acuerdo de tratamiento antes de la firma si aplica en la cláusula Z2"
+      ],
+      "estado": "pendiente_revision"
+    }
+  ],
+  "traza": [
+    {
+      "agente": "Intake",
+      "entrada": {
+        "expediente": {
+          "id": "AL-031",
+          "cliente": "Marea Diseño (ficticia)",
+          "proveedor": "Cauce Digital (ficticia)",
+          "importe": 6000,
+          "plazo": "12 meses",
+          "objetivo": "Revisión de alojamiento de aplicaciones.",
+          "clausulas": [
+            {
+              "id": "Z9",
+              "texto": "Precio anual: 6.000 euros."
+            },
+            {
+              "id": "Z2",
+              "texto": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "Z7",
+              "texto": "La responsabilidad se limita a 500 euros, incluso en caso de dolo."
+            }
+          ]
+        }
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 26.22,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 26205582713,
+            "load_duration": 1534275590,
+            "prompt_eval_count": 433,
+            "eval_count": 191,
+            "eval_duration": 20089849000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida_generada": {
+        "ficha": "Expediente AL-031: Revisión de alojamiento de aplicaciones. Cliente: Marea Diseño (ficticia), Proveedor: Cauce Digital (ficticia). Importe: 6000 euros. Plazo: 12 meses. Objetivo: Revisión de alojamiento de aplicaciones. Datos faltantes: []. Alertas: [Precio anual no coincide con importe, falta cláusula sobre responsabilidad por culpa]",
+        "faltantes": [
+          "Precio anual",
+          "Responsabilidad por culpa",
+          "Anexo de tratamiento"
+        ],
+        "alertas": [
+          "Precio anual: 6.000 euros, no coincide con el importe de 6000 euros.",
+          "Falta cláusula sobre responsabilidad por culpa."
+        ]
+      },
+      "ajustes_deterministas": [
+        {
+          "campo": "faltantes",
+          "motivo": "Las claves ausentes se obtienen directamente del expediente, no por inferencia.",
+          "accion": "sustituido por dato determinista"
+        },
+        {
+          "campo": "ficha",
+          "motivo": "el precio y el límite de responsabilidad son conceptos distintos.",
+          "accion": "retirado del informe de trabajo"
+        }
+      ],
+      "salida": {
+        "ficha": "Revisión manual necesaria: el precio y el límite de responsabilidad son conceptos distintos. La salida original consta en la traza.",
+        "faltantes": [],
+        "alertas": [
+          "Precio anual: 6.000 euros, no coincide con el importe de 6000 euros.",
+          "Falta cláusula sobre responsabilidad por culpa."
+        ]
+      }
+    },
+    {
+      "agente": "Contract Analyst",
+      "entrada": {
+        "expediente": {
+          "id": "AL-031",
+          "cliente": "Marea Diseño (ficticia)",
+          "proveedor": "Cauce Digital (ficticia)",
+          "importe": 6000,
+          "plazo": "12 meses",
+          "objetivo": "Revisión de alojamiento de aplicaciones.",
+          "clausulas": [
+            {
+              "id": "Z9",
+              "texto": "Precio anual: 6.000 euros."
+            },
+            {
+              "id": "Z2",
+              "texto": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "Z7",
+              "texto": "La responsabilidad se limita a 500 euros, incluso en caso de dolo."
+            }
+          ]
+        },
+        "faltantes_confirmados": [],
+        "controles": [
+          {
+            "clausula": "Z2",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "Z7",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 35.754,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 35735874684,
+            "load_duration": 693574,
+            "prompt_eval_count": 724,
+            "eval_count": 259,
+            "eval_duration": 27792485000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida_generada": {
+        "inventario": [
+          {
+            "clausula": "Z9",
+            "cita": "Precio anual: 6.000 euros.",
+            "tipo": "precio"
+          },
+          {
+            "clausula": "Z2",
+            "cita": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+            "tipo": "responsabilidad"
+          },
+          {
+            "clausula": "Z7",
+            "cita": "La responsabilidad se limita a 500 euros, incluso en caso de dolo.",
+            "tipo": "renovación"
+          }
+        ],
+        "contradicciones": [
+          {
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "motivo": "Precio y tope de responsabilidad distintos no constituyen por sí solos contradicción."
+          }
+        ],
+        "alertas": [
+          "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato. (fuente: CC1102)"
+        ]
+      },
+      "ajustes_deterministas": [
+        {
+          "campo": "inventario.Z2.tipo",
+          "motivo": "Tema literal detectado por el control, no por inferencia.",
+          "accion": "etiqueta determinista"
+        },
+        {
+          "campo": "inventario.Z7.tipo",
+          "motivo": "Tema literal detectado por el control, no por inferencia.",
+          "accion": "etiqueta determinista"
+        }
+      ],
+      "salida": {
+        "inventario": [
+          {
+            "clausula": "Z9",
+            "cita": "Precio anual: 6.000 euros.",
+            "tipo": "precio"
+          },
+          {
+            "clausula": "Z2",
+            "cita": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+            "tipo": "datos"
+          },
+          {
+            "clausula": "Z7",
+            "cita": "La responsabilidad se limita a 500 euros, incluso en caso de dolo.",
+            "tipo": "responsabilidad"
+          }
+        ],
+        "contradicciones": [
+          {
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "motivo": "Precio y tope de responsabilidad distintos no constituyen por sí solos contradicción."
+          }
+        ],
+        "alertas": [
+          "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato. (fuente: CC1102)"
+        ]
+      }
+    },
+    {
+      "agente": "Risk Analyst",
+      "entrada": {
+        "faltantes_confirmados": [],
+        "inventario": [
+          {
+            "clausula": "Z9",
+            "cita": "Precio anual: 6.000 euros.",
+            "tipo": "precio"
+          },
+          {
+            "clausula": "Z2",
+            "cita": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+            "tipo": "datos"
+          },
+          {
+            "clausula": "Z7",
+            "cita": "La responsabilidad se limita a 500 euros, incluso en caso de dolo.",
+            "tipo": "responsabilidad"
+          }
+        ],
+        "contradicciones_por_revisar": [
+          {
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "motivo": "Precio y tope de responsabilidad distintos no constituyen por sí solos contradicción."
+          }
+        ],
+        "hechos_originales": {
+          "id": "AL-031",
+          "cliente": "Marea Diseño (ficticia)",
+          "proveedor": "Cauce Digital (ficticia)",
+          "importe": 6000,
+          "plazo": "12 meses",
+          "objetivo": "Revisión de alojamiento de aplicaciones."
+        },
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "Z2",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "Z7",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "rechazado",
+          "error": "Respuesta truncada o incompleta",
+          "segundos": 143.854,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 143835971292,
+            "load_duration": 664748,
+            "prompt_eval_count": 893,
+            "eval_count": 1200,
+            "eval_duration": 134096242000,
+            "done_reason": "length"
+          },
+          "fragmento_rechazado": "{\n  \"riesgos\": [\n    {\n      \"id\": \"R1\",\n      \"clausulas\": [\"Z9\", \"Z7\"],\n      \"nivel\": \"ALTO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z9 establece un precio anual de 6.000 euros, mientras que la cláusula Z7 limita la responsabilidad a 500 euros, incluso en caso de dolo. Esto puede generar confusiones sobre la responsabilidad del proveedor en caso de errores o negligencias. Además, la política exige un tope de responsabilidad de 12 mensualidades, lo que contradice la cláusula Z7.\"\n    },\n    {\n      \"id\": \"R2\",\n      \"clausulas\": [\"Z2\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z2 establece que el proveedor alojará datos de contacto por cuenta del cliente, pero no especifica cómo se gestionarán estos datos. Esto puede generar incertidumbre sobre la seguridad y privacidad de los datos del cliente.\"\n    },\n    {\n      \"id\": \"R3\",\n      \"clausulas\": [\"Z2\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z2 no especifica si el anexo de tratamiento se acordará tras la firma o antes de la firma. Esto puede generar confusiones sobre el proceso de firma y el inicio del tratamiento.\"\n    },\n    {\n      \"id\": \"R4\",\n      \"clausulas\": [\"Z7\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z7 establece un tope de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar confusiones sobre la responsabilidad del proveedor en caso de errores o negligencias.\"\n    },\n    {\n      \"id\": \"R5\",\n      \"clausulas\": [\"Z7\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z7 establece un tope de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar confusiones sobre la responsabilidad del proveedor en caso de errores o negligencias.\"\n    },\n    {\n      \"id\": \"R6\",\n      \"clausulas\": [\"Z7\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z7 establece un tope de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar confusiones sobre la responsabilidad del proveedor en caso de errores o negligencias.\"\n    },\n    {\n      \"id\": \"R7\",\n      \"clausulas\": [\"Z2\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z2 no especifica cómo se gestionarán los datos de contacto del cliente. Esto puede generar incertidumbre sobre la seguridad y privacidad de los datos del cliente.\"\n    },\n    {\n      \"id\": \"R8\",\n      \"clausulas\": [\"Z2\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z2 no especifica si el anexo de tratamiento se acordará tras la firma o antes de la firma. Esto puede generar confusiones sobre el proceso de firma y el inicio del tratamiento.\"\n    },\n    {\n      \"id\": \"R9\",\n      \"clausulas\": [\"Z7\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z7 establece un tope de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar confusiones sobre la responsabilidad del proveedor en caso de errores o negligencias.\"\n    },\n    {\n      \"id\": \"R10\",\n      \"clausulas\": [\"Z7\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z7 establece un tope de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar confusiones sobre la responsabilidad del proveedor en caso de errores o negligencias.\"\n    },\n    {\n      \"id\": \"R11\",\n      \"clausulas\": [\"Z7\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z7 establece un tope de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar confusiones sobre la responsabilidad del proveedor en caso de errores o negligencias.\"\n    },\n    {\n      \"id\": \"R12\",\n      \"clausulas\": [\"Z7\"],\n      \"nivel\": \"MEDIO\",\n      \"naturaleza\": \"comercial\",\n      \"motivo\": \"La cláusula Z7 establece un tope de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar confusiones sobre la responsabilidad del proveedor en caso de errores o negligencias.\"\n    },\n   ",
+          "fragmento_truncado": false
+        },
+        {
+          "estado": "validado",
+          "segundos": 68.658,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 68642723851,
+            "load_duration": 675032,
+            "prompt_eval_count": 927,
+            "eval_count": 581,
+            "eval_duration": 63494398000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida_generada": {
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "nivel": "ALTO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula Z9 establece un precio anual de 6.000 euros, mientras que la cláusula Z7 limita la responsabilidad a 500 euros, incluso en caso de dolo. Esta contradicción entre el precio y el tope de responsabilidad puede generar incertidumbre sobre la responsabilidad del proveedor en caso de dolo, lo que puede ser un riesgo comercial significativo."
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "Z2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula Z2 establece que el proveedor alojará datos de contacto por cuenta del cliente, pero no especifica cómo se gestionará el anexo de tratamiento. Esto puede generar incertidumbre sobre la forma en que se implementará el acuerdo, lo que puede ser un riesgo comercial."
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "Z7"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "juridico",
+            "motivo": "La cláusula Z7 establece un límite de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar incertidumbre sobre la responsabilidad del proveedor en caso de dolo, lo que puede ser un riesgo jurídico."
+          }
+        ],
+        "alertas": [
+          "La cláusula Z9 establece un precio anual de 6.000 euros, mientras que la cláusula Z7 limita la responsabilidad a 500 euros, incluso en caso de dolo. Esta contradicción entre el precio y el tope de responsabilidad puede generar incertidumbre sobre la responsabilidad del proveedor en caso de dolo.",
+          "La cláusula Z2 establece que el proveedor alojará datos de contacto por cuenta del cliente, pero no especifica cómo se gestionará el anexo de tratamiento. Esto puede generar incertidumbre sobre la forma en que se implementará el acuerdo.",
+          "La cláusula Z7 establece un límite de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar incertidumbre sobre la responsabilidad del proveedor en caso de dolo."
+        ]
+      },
+      "ajustes_deterministas": [
+        {
+          "campo": "R1.motivo",
+          "motivo": "no se acredita contradicción por diferencia entre precio y límite.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "alertas.0",
+          "motivo": "Comparación no sustentada.",
+          "accion": "retirado del informe de trabajo"
+        }
+      ],
+      "salida": {
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "nivel": "ALTO",
+            "naturaleza": "comercial",
+            "motivo": "Revisión manual necesaria: no se acredita contradicción por diferencia entre precio y límite. La salida original consta en la traza."
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "Z2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula Z2 establece que el proveedor alojará datos de contacto por cuenta del cliente, pero no especifica cómo se gestionará el anexo de tratamiento. Esto puede generar incertidumbre sobre la forma en que se implementará el acuerdo, lo que puede ser un riesgo comercial."
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "Z7"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "juridico",
+            "motivo": "La cláusula Z7 establece un límite de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar incertidumbre sobre la responsabilidad del proveedor en caso de dolo, lo que puede ser un riesgo jurídico."
+          }
+        ],
+        "alertas": [
+          "Revisión manual necesaria: no asumir contradicción por diferencia entre precio y límite.",
+          "La cláusula Z2 establece que el proveedor alojará datos de contacto por cuenta del cliente, pero no especifica cómo se gestionará el anexo de tratamiento. Esto puede generar incertidumbre sobre la forma en que se implementará el acuerdo.",
+          "La cláusula Z7 establece un límite de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar incertidumbre sobre la responsabilidad del proveedor en caso de dolo."
+        ]
+      }
+    },
+    {
+      "agente": "Legal Research",
+      "entrada": {
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "nivel": "ALTO",
+            "naturaleza": "comercial"
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "Z2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial"
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "Z7"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "juridico"
+          }
+        ],
+        "clausulas_originales": [
+          {
+            "id": "Z9",
+            "texto": "Precio anual: 6.000 euros."
+          },
+          {
+            "id": "Z2",
+            "texto": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+          },
+          {
+            "id": "Z7",
+            "texto": "La responsabilidad se limita a 500 euros, incluso en caso de dolo."
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "CC1091",
+            "text": "CC art. 1091: fuerza obligatoria de los contratos."
+          },
+          {
+            "id": "CC1102",
+            "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo."
+          },
+          {
+            "id": "CC1255",
+            "text": "CC art. 1255: libertad de pactos dentro de los límites legales."
+          },
+          {
+            "id": "CC1256",
+            "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes."
+          },
+          {
+            "id": "RGPD28",
+            "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo."
+          }
+        ],
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "Z2",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28",
+            "riesgos": [
+              "R2"
+            ]
+          },
+          {
+            "clausula": "Z7",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102",
+            "riesgos": [
+              "R1",
+              "R3"
+            ]
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 106.858,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 106843329879,
+            "load_duration": 778155,
+            "prompt_eval_count": 1091,
+            "eval_count": 843,
+            "eval_duration": 94447905000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "analisis": [
+          {
+            "riesgo": "R1",
+            "referencias": [
+              "CC1102"
+            ],
+            "aplicacion": "El riesgo de R1 se relaciona con la renuncia a exigir responsabilidad por dolo. La cláusula Z7 limita la responsabilidad a 500 euros, incluso en caso de dolo. Sin embargo, la política del cliente exige que el límite de responsabilidad por dolo no sea aplicado al precio anual de 6.000 euros, sino que se mantenga como un límite independiente. Esto podría llevar a interpretar que la renuncia a exigir responsabilidad por dolo no es nula, ya que se mantiene como un límite independiente del precio.",
+            "incertidumbre": "La incertidumbre radica en cómo se interpretará la renuncia a exigir responsabilidad por dolo en relación con el límite de responsabilidad por dolo. Si se interpreta que la renuncia a exigir responsabilidad por dolo no es nula, podría haber riesgos si se produce un caso de dolo."
+          },
+          {
+            "riesgo": "R2",
+            "referencias": [
+              "RGPD28"
+            ],
+            "aplicacion": "El riesgo de R2 se relaciona con la cláusula Z2 que establece que el proveedor alojará datos de contacto por cuenta del cliente, y el anexo de tratamiento se acordará tras la firma. La política del cliente exige que el anexo de tratamiento se acuerde antes de la firma si aplica. Esto podría llevar a interpretar que la cláusula Z2 no se aplica si el anexo de tratamiento se acuerda antes de la firma, lo que podría ser interpretado como un cambio unilateral.",
+            "incertidumbre": "La incertidumbre radica en cómo se interpretará la cláusula Z2 en relación con la política del cliente. Si se interpreta que la cláusula Z2 no se aplica si el anexo de tratamiento se acuerda antes de la firma, podría haber riesgos de interpretación y cumplimiento."
+          },
+          {
+            "riesgo": "R3",
+            "referencias": [
+              "CC1256"
+            ],
+            "aplicacion": "El riesgo de R3 se relaciona con la cláusula Z7 que limita la responsabilidad a 500 euros, incluso en caso de dolo. La política del cliente exige que el límite de responsabilidad por dolo no sea aplicado al precio anual de 6.000 euros, sino que se mantenga como un límite independiente. Esto podría llevar a interpretar que la cláusula Z7 no se aplica si el límite de responsabilidad por dolo no es aplicado al precio anual.",
+            "incertidumbre": "La incertidumbre radica en cómo se interpretará la cláusula Z7 en relación con la política del cliente. Si se interpreta que la cláusula Z7 no se aplica si el límite de responsabilidad por dolo no es aplicado al precio anual, podría haber riesgos de interpretación y cumplimiento."
+          }
+        ],
+        "alertas": [
+          "El riesgo de R1 podría ser mitigado revisando cuidadosamente la interpretación de la renuncia a exigir responsabilidad por dolo en relación con el límite de responsabilidad por dolo.",
+          "El riesgo de R2 podría ser mitigado revisando cuidadosamente la interpretación de la cláusula Z2 en relación con la política del cliente.",
+          "El riesgo de R3 podría ser mitigado revisando cuidadosamente la interpretación de la cláusula Z7 en relación con la política del cliente."
+        ]
+      }
+    },
+    {
+      "agente": "Contract Drafting",
+      "entrada": {
+        "hechos_originales": {
+          "id": "AL-031",
+          "cliente": "Marea Diseño (ficticia)",
+          "proveedor": "Cauce Digital (ficticia)",
+          "importe": 6000,
+          "plazo": "12 meses",
+          "objetivo": "Revisión de alojamiento de aplicaciones."
+        },
+        "clausulas_originales": [
+          {
+            "id": "Z9",
+            "texto": "Precio anual: 6.000 euros."
+          },
+          {
+            "id": "Z2",
+            "texto": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+          },
+          {
+            "id": "Z7",
+            "texto": "La responsabilidad se limita a 500 euros, incluso en caso de dolo."
+          }
+        ],
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "nivel": "ALTO",
+            "naturaleza": "comercial"
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "Z2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial"
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "Z7"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "juridico"
+          }
+        ],
+        "investigacion": [
+          {
+            "riesgo": "R1",
+            "referencias": [
+              "CC1102"
+            ]
+          },
+          {
+            "riesgo": "R2",
+            "referencias": [
+              "RGPD28"
+            ]
+          },
+          {
+            "riesgo": "R3",
+            "referencias": [
+              "CC1256"
+            ]
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "CC1102",
+            "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo."
+          },
+          {
+            "id": "CC1256",
+            "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes."
+          },
+          {
+            "id": "RGPD28",
+            "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo."
+          }
+        ],
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "Z2",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "Z7",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 54.698,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 54682976255,
+            "load_duration": 743336,
+            "prompt_eval_count": 1025,
+            "eval_count": 401,
+            "eval_duration": 43371186000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida_generada": {
+        "propuestas": [
+          {
+            "riesgo": "R1",
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "redaccion": "Precio anual: 6.000 euros. El riesgo de responsabilidad se limita a 500 euros, incluso en caso de dolo.",
+            "condiciones": "El precio anual se establece en 6.000 euros. La responsabilidad se limita a 500 euros, excluyendo el riesgo de dolo."
+          },
+          {
+            "riesgo": "R2",
+            "clausulas": [
+              "Z2"
+            ],
+            "redaccion": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+            "condiciones": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma, conforme a la política del cliente."
+          },
+          {
+            "riesgo": "R3",
+            "clausulas": [
+              "Z7"
+            ],
+            "redaccion": "La responsabilidad se limita a 500 euros, incluso en caso de dolo. El riesgo de dolo no se incluirá en el límite de responsabilidad.",
+            "condiciones": "La responsabilidad se limita a 500 euros, excluyendo el riesgo de dolo. El riesgo de dolo no se incluirá en el límite de responsabilidad."
+          }
+        ],
+        "alertas": [
+          "Excluyendo el riesgo de dolo del límite de responsabilidad.",
+          "Excluyendo el riesgo de dolo del límite de responsabilidad.",
+          "Excluyendo el riesgo de dolo del límite de responsabilidad."
+        ]
+      },
+      "ajustes_deterministas": [
+        {
+          "campo": "R1.redaccion",
+          "motivo": "no consta una exclusión explícita del dolo del límite de responsabilidad.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "R1.condiciones",
+          "motivo": "La propuesta ha sido retirada.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "R2.redaccion",
+          "motivo": "no consta acuerdo de tratamiento antes de la firma conforme a la política ficticia; revisar también antes del inicio del tratamiento.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "R2.condiciones",
+          "motivo": "La propuesta ha sido retirada.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "R3.redaccion",
+          "motivo": "no consta una exclusión explícita del dolo del límite de responsabilidad.",
+          "accion": "retirado del informe de trabajo"
+        },
+        {
+          "campo": "R3.condiciones",
+          "motivo": "La propuesta ha sido retirada.",
+          "accion": "retirado del informe de trabajo"
+        }
+      ],
+      "salida": {
+        "propuestas": [
+          {
+            "riesgo": "R1",
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "redaccion": "Revisión manual necesaria: no consta una exclusión explícita del dolo del límite de responsabilidad. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          },
+          {
+            "riesgo": "R2",
+            "clausulas": [
+              "Z2"
+            ],
+            "redaccion": "Revisión manual necesaria: no consta acuerdo de tratamiento antes de la firma conforme a la política ficticia; revisar también antes del inicio del tratamiento. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          },
+          {
+            "riesgo": "R3",
+            "clausulas": [
+              "Z7"
+            ],
+            "redaccion": "Revisión manual necesaria: no consta una exclusión explícita del dolo del límite de responsabilidad. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          }
+        ],
+        "alertas": [
+          "Excluyendo el riesgo de dolo del límite de responsabilidad.",
+          "Excluyendo el riesgo de dolo del límite de responsabilidad.",
+          "Excluyendo el riesgo de dolo del límite de responsabilidad."
+        ]
+      }
+    },
+    {
+      "agente": "Quality Control",
+      "entrada": {
+        "expediente": {
+          "id": "AL-031",
+          "cliente": "Marea Diseño (ficticia)",
+          "proveedor": "Cauce Digital (ficticia)",
+          "importe": 6000,
+          "plazo": "12 meses",
+          "objetivo": "Revisión de alojamiento de aplicaciones.",
+          "clausulas": [
+            {
+              "id": "Z9",
+              "texto": "Precio anual: 6.000 euros."
+            },
+            {
+              "id": "Z2",
+              "texto": "El proveedor alojará datos de contacto por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "Z7",
+              "texto": "La responsabilidad se limita a 500 euros, incluso en caso de dolo."
+            }
+          ]
+        },
+        "faltantes": [],
+        "contradicciones": [
+          {
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "motivo": "Precio y tope de responsabilidad distintos no constituyen por sí solos contradicción."
+          }
+        ],
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "nivel": "ALTO",
+            "naturaleza": "comercial",
+            "motivo": "Revisión manual necesaria: no se acredita contradicción por diferencia entre precio y límite. La salida original consta en la traza."
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "Z2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula Z2 establece que el proveedor alojará datos de contacto por cuenta del cliente, pero no especifica cómo se gestionará el anexo de tratamiento. Esto puede generar incertidumbre sobre la forma en que se implementará el acuerdo, lo que puede ser un riesgo comercial."
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "Z7"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "juridico",
+            "motivo": "La cláusula Z7 establece un límite de responsabilidad de 500 euros, incluso en caso de dolo. Esto puede generar incertidumbre sobre la responsabilidad del proveedor en caso de dolo, lo que puede ser un riesgo jurídico."
+          }
+        ],
+        "investigacion": [
+          {
+            "riesgo": "R1",
+            "referencias": [
+              "CC1102"
+            ],
+            "aplicacion": "El riesgo de R1 se relaciona con la renuncia a exigir responsabilidad por dolo. La cláusula Z7 limita la responsabilidad a 500 euros, incluso en caso de dolo. Sin embargo, la política del cliente exige que el límite de responsabilidad por dolo no sea aplicado al precio anual de 6.000 euros, sino que se mantenga como un límite independiente. Esto podría llevar a interpretar que la renuncia a exigir responsabilidad por dolo no es nula, ya que se mantiene como un límite independiente del precio.",
+            "incertidumbre": "La incertidumbre radica en cómo se interpretará la renuncia a exigir responsabilidad por dolo en relación con el límite de responsabilidad por dolo. Si se interpreta que la renuncia a exigir responsabilidad por dolo no es nula, podría haber riesgos si se produce un caso de dolo."
+          },
+          {
+            "riesgo": "R2",
+            "referencias": [
+              "RGPD28"
+            ],
+            "aplicacion": "El riesgo de R2 se relaciona con la cláusula Z2 que establece que el proveedor alojará datos de contacto por cuenta del cliente, y el anexo de tratamiento se acordará tras la firma. La política del cliente exige que el anexo de tratamiento se acuerde antes de la firma si aplica. Esto podría llevar a interpretar que la cláusula Z2 no se aplica si el anexo de tratamiento se acuerda antes de la firma, lo que podría ser interpretado como un cambio unilateral.",
+            "incertidumbre": "La incertidumbre radica en cómo se interpretará la cláusula Z2 en relación con la política del cliente. Si se interpreta que la cláusula Z2 no se aplica si el anexo de tratamiento se acuerda antes de la firma, podría haber riesgos de interpretación y cumplimiento."
+          },
+          {
+            "riesgo": "R3",
+            "referencias": [
+              "CC1256"
+            ],
+            "aplicacion": "El riesgo de R3 se relaciona con la cláusula Z7 que limita la responsabilidad a 500 euros, incluso en caso de dolo. La política del cliente exige que el límite de responsabilidad por dolo no sea aplicado al precio anual de 6.000 euros, sino que se mantenga como un límite independiente. Esto podría llevar a interpretar que la cláusula Z7 no se aplica si el límite de responsabilidad por dolo no es aplicado al precio anual.",
+            "incertidumbre": "La incertidumbre radica en cómo se interpretará la cláusula Z7 en relación con la política del cliente. Si se interpreta que la cláusula Z7 no se aplica si el límite de responsabilidad por dolo no es aplicado al precio anual, podría haber riesgos de interpretación y cumplimiento."
+          }
+        ],
+        "propuestas": [
+          {
+            "riesgo": "R1",
+            "clausulas": [
+              "Z9",
+              "Z7"
+            ],
+            "redaccion": "Revisión manual necesaria: no consta una exclusión explícita del dolo del límite de responsabilidad. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          },
+          {
+            "riesgo": "R2",
+            "clausulas": [
+              "Z2"
+            ],
+            "redaccion": "Revisión manual necesaria: no consta acuerdo de tratamiento antes de la firma conforme a la política ficticia; revisar también antes del inicio del tratamiento. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          },
+          {
+            "riesgo": "R3",
+            "clausulas": [
+              "Z7"
+            ],
+            "redaccion": "Revisión manual necesaria: no consta una exclusión explícita del dolo del límite de responsabilidad. La salida original consta en la traza.",
+            "condiciones": "No utilizar como cláusula contractual; pendiente de revisión humana."
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "CC1091",
+            "text": "CC art. 1091: fuerza obligatoria de los contratos."
+          },
+          {
+            "id": "CC1102",
+            "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo."
+          },
+          {
+            "id": "CC1255",
+            "text": "CC art. 1255: libertad de pactos dentro de los límites legales."
+          },
+          {
+            "id": "CC1256",
+            "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes."
+          },
+          {
+            "id": "RGPD28",
+            "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo."
+          }
+        ],
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "Z2",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "Z7",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 84.925,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 84906106153,
+            "load_duration": 773452,
+            "prompt_eval_count": 2042,
+            "eval_count": 507,
+            "eval_duration": 60024452000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "informe": "El borrador del contrato contiene inconsistencias y faltantes. Se identificaron riesgos y propuestas para mejorar la cláusula Z7 y Z2. La cláusula Z9 no presenta contradicciones. Se recomienda revisar las cláusulas Z2 y Z7 para asegurar que se ajusten a la política del cliente y a las leyes aplicables. Se identificaron riesgos de interpretación y cumplimiento relacionados con la cláusula Z7 y la cláusula Z2. Las faltantes son la falta de una cláusula que excluya el dolo del límite de responsabilidad y la falta de un acuerdo de tratamiento antes de la firma si aplica. Las inconsistencias incluyen la falta de una cláusula que excluya el dolo del límite de responsabilidad y la falta de un acuerdo de tratamiento antes de la firma si aplica. Las propuestas incluyen revisar la cláusula Z7 para que excluya el dolo del límite de responsabilidad y revisar la cláusula Z2 para que incluya un acuerdo de tratamiento antes de la firma si aplica. Los riesgos incluyen la interpretación incorrecta de la cláusula Z7 y la falta de un acuerdo de tratamiento antes de la firma si aplica. Las fuentes son los artículos CC1102, CC1256 y RGPD28.",
+        "pendientes": [
+          "Revisar la cláusula Z7 para que excluya el dolo del límite de responsabilidad",
+          "Revisar la cláusula Z2 para que incluya un acuerdo de tratamiento antes de la firma si aplica",
+          "Revisar la cláusula Z7 para que excluya el dolo del límite de responsabilidad",
+          "Revisar la cláusula Z2 para que incluya un acuerdo de tratamiento antes de la firma si aplica"
+        ],
+        "inconsistencias": [
+          "Falta de una cláusula que excluya el dolo del límite de responsabilidad en la cláusula Z7",
+          "Falta de un acuerdo de tratamiento antes de la firma si aplica en la cláusula Z2"
+        ],
+        "estado": "pendiente_revision"
+      }
+    }
+  ],
+  "error": null,
+  "segundos": 520.997,
+  "fuentes": [
+    {
+      "id": "CC1091",
+      "text": "CC art. 1091: fuerza obligatoria de los contratos.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1091"
+    },
+    {
+      "id": "CC1102",
+      "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1102"
+    },
+    {
+      "id": "CC1255",
+      "text": "CC art. 1255: libertad de pactos dentro de los límites legales.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1255"
+    },
+    {
+      "id": "CC1256",
+      "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1256"
+    },
+    {
+      "id": "RGPD28",
+      "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo.",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679"
+    }
+  ],
+  "controles_literales": [
+    {
+      "clausula": "Z2",
+      "tipo": "encargo",
+      "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+      "fuente": "RGPD28"
+    },
+    {
+      "clausula": "Z7",
+      "tipo": "dolo",
+      "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+      "fuente": "CC1102"
+    }
+  ],
+  "firma": false,
+  "envio": false,
+  "supervision": "obligatoria; no certifica el fondo",
+  "hash_entrada": "06f29a97fc2f6579f9a8f5590ed5dfd8cab63379a2ff4374c21c9ab84ad1202d"
+}
