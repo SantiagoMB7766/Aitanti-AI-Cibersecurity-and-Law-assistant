@@ -36,7 +36,7 @@ En la defensa se pueden mostrar la traza de AL-026 y estas pruebas para distingu
 
 Fuentes oficiales: [Código Civil, texto consolidado](https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763), [RGPD, EUR-Lex](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679). Consultadas el 8 de diciembre de 2026.
 
-Estado de la primera validación: [resultados y trazas originales](../evidencias/historico/validacion_48093978482/REVISION.md). Solo AL-027 completó las seis etapas de los cuatro contratos no hostiles y presentó errores de fondo. AL-030 se bloqueó antes de consultar Ollama. Las revisiones siguientes se evalúan sin modificar las trazas históricas. El workflow también se activa ante cambios del coordinador, controles o evaluador. Sigue pendiente el cotejo del enunciado original del profesor.
+Estado de la primera validación: [resultados y trazas originales](../evidencias/historico/validacion_48093978482/REVISION.md). Solo AL-027 completó las seis etapas de los cuatro contratos no hostiles y presentó errores de fondo. AL-030 se bloqueó antes de consultar Ollama. Las revisiones siguientes se evalúan sin modificar las trazas históricas. El workflow también se activa ante cambios del coordinador, controles o evaluador. En esa primera evaluación todavía no estaba disponible la guía docente. El cotejo posterior se recoge en [COTEJO_NHAD.md](COTEJO_NHAD.md).
 
 ## Segunda evaluación real
 
