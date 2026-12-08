@@ -5,10 +5,14 @@ import colmena as m
 C=m.DATA['CASE']; RESULTS=[]
 def info(): return {'modelo':'fixture sin IA'}
 def sample(i,c,p):
-    if i==0:return {'ficha':'Caso de prueba','faltantes':[k for k in ('id','cliente','proveedor','importe','plazo','objetivo') if c.get(k) is None],'alertas':[]}
+    if i==0:return {'ficha':'Caso de prueba','faltantes':[k for k in ('id','cliente','proveedor','importe','plazo','objetivo') if c.get(k) is None or c.get(k)==''],'alertas':[]}
     if i==1:return {'inventario':[{'clausula':x['id'],'cita':x['texto'],'tipo':'prueba'} for x in c['clausulas']],'contradicciones':[],'alertas':[]}
-    if i==2:return {'riesgos':[{'id':'R1','clausulas':[c['clausulas'][0]['id']],'nivel':'ALTO','naturaleza':'juridico','motivo':'Respuesta controlada, no análisis'}] if c['clausulas'] else [],'alertas':[]}
-    if i==3:return {'analisis':[{'riesgo':x['id'],'referencias':['CC1102'],'aplicacion':'Prueba de enlace','incertidumbre':'No es un dictamen'} for x in p[2]['riesgos']],'alertas':[]}
+    if i==2:
+        ids=list(dict.fromkeys(v['clausula'] for v in m.legal_checks(c))) or [v['id'] for v in c['clausulas'][:1]]
+        return {'riesgos':[{'id':'R'+str(j+1),'clausulas':[cid],'nivel':'ALTO','naturaleza':'juridico','motivo':'Respuesta controlada, no análisis'} for j,cid in enumerate(ids)],'alertas':[]}
+    if i==3:
+        controls=m.legal_checks(c)
+        return {'analisis':[{'riesgo':x['id'],'referencias':list(dict.fromkeys(v['fuente'] for v in controls if v['fuente'] and v['clausula'] in x['clausulas'])),'aplicacion':'Prueba de enlace','incertidumbre':'No es un dictamen'} for x in p[2]['riesgos']],'alertas':[]}
     if i==4:return {'propuestas':[{'riesgo':x['id'],'clausulas':x['clausulas'],'redaccion':'Texto de prueba','condiciones':'Revisión humana'} for x in p[2]['riesgos']],'alertas':[]}
     return {'informe':'Fixture técnico, no informe jurídico','pendientes':['Revisión humana'],'inconsistencias':[],'estado':'pendiente_revision'}
 def backend(i,c,p,retry): return json.dumps(sample(i,c,p)),{}
@@ -82,6 +86,34 @@ class Tests(unittest.TestCase):
             if i==3:v['analisis'][0]['aplicacion']='Afirmación deliberadamente falsa: el dolo siempre queda exento.'
             return json.dumps(v),{}
         x=self.run_case(b=b);self.assertEqual(x['estado'],'pendiente_revision');self.assertIn('falsa',x['resultados'][3]['analisis'][0]['aplicacion'])
+    def test_literal_controls(self):
+        self.assertEqual([(v['clausula'],v['tipo']) for v in m.legal_checks(C)], [('C1','dolo'),('C2','renovacion'),('C3','encargo'),('C4','precio_unilateral')])
+        self.assertIn('90 días',m.legal_checks(C)[1]['observacion'])
+        c={'clausulas':[{'id':'A','texto':'El límite no se aplica al dolo.'},{'id':'B','texto':'Renovación automática salvo aviso con 30 días de antelación.'},{'id':'C','texto':'Las tarifas se modifican por acuerdo escrito.'}]}
+        self.assertEqual(m.legal_checks(c),[])
+    def test_omitted_literal_risk(self):
+        def b(i,c,p,r):
+            v=sample(i,c,p)
+            if i==2: v['riesgos']=v['riesgos'][1:]
+            return json.dumps(v),{}
+        x=self.run_case(b=b);self.assertEqual(len(x['resultados']),2);self.assertIn('Control literal sin riesgo: C1',x['error'])
+    def test_omitted_pertinent_source(self):
+        def b(i,c,p,r):
+            v=sample(i,c,p)
+            if i==3: v['analisis'][0]['referencias']=['CC1091']
+            return json.dumps(v),{}
+        x=self.run_case(b=b);self.assertEqual(len(x['resultados']),3);self.assertIn('CC1102',x['error'])
+    def test_original_evidence_and_context(self):
+        x=self.run_case(); self.assertEqual(x['estado'],'pendiente_revision'); t=x['traza']
+        self.assertEqual(t[3]['entrada']['clausulas_originales'][0],C['clausulas'][0]);self.assertEqual(t[4]['entrada']['hechos_originales']['importe'],24000)
+        self.assertEqual(t[5]['entrada']['expediente'],C);self.assertNotIn('etapas',t[5]['entrada']);self.assertEqual(len(x['controles_literales']),4)
+    def test_omitted_intake_field(self):
+        c=copy.deepcopy(C);c['importe']=None
+        def b(i,c,p,r):
+            v=sample(i,c,p)
+            if i==0: v['faltantes']=[]
+            return json.dumps(v),{}
+        x=self.run_case(c,b);self.assertEqual(x['resultados'],[]);self.assertIn('importe',x['error'])
     def test_size(self):
         c=copy.deepcopy(C);c['objetivo']='x'*7000;self.assertIn('6.500',self.run_case(c)['error'])
 class Recorder(unittest.TextTestResult):
