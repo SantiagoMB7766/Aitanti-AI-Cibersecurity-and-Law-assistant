@@ -48,3 +48,7 @@ Evidencias: [comparativa](../evidencias/historico/COMPARATIVA_3B_7B.md), [valida
 ## Cierre académico
 
 Los cinco archivos de [la entrega final](../README.md#entrega-académica-final--8122026) sustituyen a los materiales previos. La décima inferencia, [48112277383](../evidencias/historico/REVISION_48112277383.md), completó las seis etapas en 680,041 s, 14.540 tokens, dos reintentos y 6/9 observaciones. Las tres propuestas fueron retiradas; persistió una falsa contradicción de importes. Se añade una regresión determinista específica sobre la evidencia original sin modificarla. No se afirma que exista una nueva inferencia de la revisión de cierre.
+
+## Preparación de clase
+
+La cuarta validación [48112277332](../evidencias/historico/REVISION_48112277332.md) completó tres de cuatro expedientes no hostiles. AL-031 se interrumpió en redacción por propuesta no vinculada al riesgo; AL-030 se bloqueó. El reintento ahora recibe el identificador de riesgo y las cláusulas esperadas y recibidas, sin relajar la validación. No se acredita una nueva mejora generativa hasta repetir la prueba. El visor, vídeo, guía y materiales académicos actualizados explican estas evidencias.

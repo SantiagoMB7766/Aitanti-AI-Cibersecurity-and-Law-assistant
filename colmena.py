@@ -211,7 +211,9 @@ def validate(i,x,c,prev):
         if i==4:
             for v in items:
                 ids_ok(v['clausulas'])
-                if set(v['clausulas'])!=set(risks[v['riesgo']]['clausulas']): raise Invalid('Propuesta no vinculada al riesgo')
+                expected=risks[v['riesgo']]['clausulas']
+                if set(v['clausulas'])!=set(expected):
+                    raise Invalid('Propuesta no vinculada al riesgo '+v['riesgo']+': esperadas '+compact(expected)+'; recibidas '+compact(v['clausulas']))
     return x
 
 def context(i,c,p):
@@ -265,6 +267,8 @@ def generate(i,c,prev,retry=''):
     if i==2: sys+=' Usa R1, R2 y siguientes, sin repetir identificadores; no añadas riesgos de relleno.'
     if i in (3,4): sys+=' Identificadores de riesgo obligatorios, una vez cada uno: '+compact([v['id'] for v in prev[2]['riesgos']])+'. Limita cada explicación a dos frases.'
     if retry: sys+=' Corrige este error de validación: '+retry[:600]+' Prioriza cobertura exacta, evita repetir explicaciones y alertas.'
+    if i==4 and retry.startswith('Propuesta no vinculada al riesgo'):
+        sys+=' Copia los identificadores de cláusulas exactamente del riesgo correspondiente; no cambies el vínculo para adaptar la redacción.'
     payload={'model':MODEL,'messages':[{'role':'system','content':sys},{'role':'user','content':compact(data)}],'format':schema,'stream':False,'keep_alive':'5m' if i<5 else 0,'options':{'temperature':0,'num_ctx':8192,'num_predict':2400 if retry and i in (1,4,5) else 1800 if i in (1,4,5) else 1200}}
     if len(compact(payload['messages']))>24000: raise Invalid('Contexto excesivo para el presupuesto local; reduce el expediente')
     r=request_json('/api/chat',payload,timeout=240)

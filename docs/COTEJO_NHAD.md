@@ -45,4 +45,6 @@ Los cinco integrantes ya figuran en los materiales. El grupo debe acordar el rep
 
 ## Materiales finales
 
+[Guía de preparación interna](Guia_del_equipo.pdf) (reparto elegido por el grupo). [Visor de la décima ejecución](../Demostracion_interactiva.html), autónomo y sin conexión. El vídeo de entrega dura 78 segundos y reproduce las pantallas del visor. La cuarta evaluación y su fallo están descritos en memoria y presentación.
+
 [Presentación](../Presentacion_Apolo_Law_Firm.pdf) · [Memoria](../Memoria_Apolo_Law_Firm.pdf) · [Vídeo](../Demo_APOLO.mp4) · [Traza de la décima ejecución](../evidencias/historico/inferencia_48112277383.json).

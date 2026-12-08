@@ -2,7 +2,11 @@
 
 ## Material audiovisual actualizado
 
-- `Demo_APOLO.mp4`: vídeo de entrega, 60 segundos, 1280 × 720, H.264, sin audio. Resume de forma visual las seis etapas de la [décima inferencia real](../evidencias/historico/REVISION_48112277383.md) y distingue los fallos observados. No es una grabación en directo. Se comprobaron los fotogramas y la decodificación completa.
+- [Demostracion_interactiva.html](../Demostracion_interactiva.html): ocho pantallas con el caso, los seis agentes y el resultado. Contiene la traza íntegra de la décima ejecución en JSON, con explicaciones separadas y originales desplegables. Navegación sin red ni dependencias. Se comprobó en Chromium con contenido cargado en modo offline; no se pudo abrir file:// en el entorno de creación por restricciones del navegador. La prueba de doble clic queda para el portátil del grupo.
+- [Demo_APOLO.mp4](../Demo_APOLO.mp4): 78 segundos, 1280 × 800, H.264, sin audio. Capturas del nuevo visor, no grabación en directo. Se comprobó la decodificación completa.
+- [Guía del equipo](Guia_del_equipo.pdf): instalación, ensayo, ocho requisitos docentes, evidencias y preguntas. No asigna agentes a personas.
+
+## Material anterior (tercera ejecución)
 
 - `Demostracion_AL026.html`: visor navegable y autónomo de la tercera ejecución generativa real de AL-026. Puede abrirse sin Ollama ni conexión. Permite mostrar el expediente, los seis agentes, sus tiempos, salidas de trabajo, entradas, respuestas originales y ajustes registrados. Los enlaces a fuentes oficiales requieren internet si se pulsan. El visor no llama al modelo, no aprueba contratos y no modifica la evidencia.
 - `Demo_Generativa_AL026.mp4`: montaje de siete capturas reales de ese visor, 60 segundos, 1440 × 1000, sin audio. El rótulo permanente identifica que se trata de una reproducción histórica, no de una inferencia en directo. La versión anterior `Demo_Apolo_Law_Firm.mp4` conserva la demostración del motor de reglas y no se debe confundir con esta.
