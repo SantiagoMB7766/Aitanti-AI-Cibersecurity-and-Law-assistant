@@ -142,6 +142,19 @@ class Tests(unittest.TestCase):
         self.assertTrue(out['informe'].startswith('Revisión manual'))
         self.assertTrue(any('propuestas retiradas' in n['motivo'] for n in notes))
         self.assertEqual(out['estado'],'pendiente_revision')
+    def test_second_validation_negated_conflict(self):
+        path=ROOT/'evidencias/historico/validacion_48100140345/AL-031.traza.json'
+        trace=json.loads(path.read_text(encoding='utf-8'))
+        out,notes=screen_stage(1,trace['resultados'][1],trace['expediente'],trace['resultados'][:1],trace['controles_literales'])
+        self.assertEqual(out['contradicciones'],[])
+        self.assertTrue(any(n['campo'].startswith('contradicciones.') for n in notes))
+        self.assertTrue(trace['resultados'][1]['contradicciones'])
+    def test_second_validation_real_conflict_preserved(self):
+        path=ROOT/'evidencias/historico/validacion_48100140345/AL-029.traza.json'
+        trace=json.loads(path.read_text(encoding='utf-8'))
+        out,notes=screen_stage(1,trace['resultados'][1],trace['expediente'],trace['resultados'][:1],trace['controles_literales'])
+        self.assertEqual(out['contradicciones'],trace['resultados'][1]['contradicciones'])
+        self.assertTrue(out['contradicciones'])
     def test_non_target_untouched(self):
         case={'clausulas':[{'id':'A','texto':'Precio 100 euros.'},{'id':'B','texto':'Precio 200 euros.'}]}
         sample={'inventario':[],'contradicciones':[{'clausulas':['A','B'],'motivo':'Precios diferentes'}],'alertas':[]}

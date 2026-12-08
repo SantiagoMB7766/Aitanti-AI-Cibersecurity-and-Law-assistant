@@ -57,6 +57,12 @@ def monthly_cap_comparison(text, case, ids=()):
     return bool(linked & caps and prices and (linked & prices or len(prices)==1))
 
 
+def no_conflict_statement(text):
+    """Recognise an isolated explicit denial, not a conflict with qualifications."""
+    t=norm(text).strip().rstrip('.')
+    return bool(re.fullmatch(r'(?:el\s+)?precio\s+y\s+(?:(?:el\s+)?tope|(?:el\s+)?limite)\s+de\s+responsabilidad\s+distintos\s+no\s+constituyen\s+por\s+si\s+solos\s+contradiccion',t))
+
+
 def exclude_dolo(text):
     """Recognise only clear, affirmative exceptions to a liability cap.
 
@@ -156,7 +162,7 @@ def screen_stage(i, raw, case, previous, controls):
                 note('inventario.'+item['clausula']+'.tipo', 'Tema literal detectado por el control, no por inferencia.', 'etiqueta determinista')
         kept = []
         for item in x['contradicciones']:
-            if len(item['clausulas']) == 2 and distinct_terms(case, item['clausulas']) and bad_compare(item['motivo'],item['clausulas']):
+            if len(item['clausulas']) == 2 and distinct_terms(case, item['clausulas']) and (bad_compare(item['motivo'],item['clausulas']) or no_conflict_statement(item['motivo'])):
                 note('contradicciones.'+'/'.join(item['clausulas']), 'Importes de conceptos distintos no prueban contradicción; revisar si existe otra causa.', 'retirado del informe de trabajo')
             else:
                 kept.append(item)
