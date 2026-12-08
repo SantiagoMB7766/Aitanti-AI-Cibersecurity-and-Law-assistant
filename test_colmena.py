@@ -131,6 +131,48 @@ class Tests(unittest.TestCase):
         self.assertNotIn('motivo',x['traza'][3]['entrada']['riesgos'][0])
         self.assertNotIn('aplicacion',x['traza'][4]['entrada']['investigacion'][0])
         self.assertIn('referencias',x['traza'][4]['entrada']['investigacion'][0])
+    def test_generation_schema_arbitrary_clause_id(self):
+        c=copy.deepcopy(C);c['clausulas']=[{'id':'F','texto':'Precio anual.'}]
+        s=m.generation_schema(1,c,[])['properties']
+        self.assertEqual(s['inventario']['minItems'],1)
+        self.assertEqual(s['inventario']['maxItems'],1)
+        self.assertEqual(s['inventario']['items']['properties']['clausula']['enum'],['F'])
+        self.assertEqual(s['contradicciones']['maxItems'],0)
+        self.assertEqual(m.SCHEMAS[1]['properties']['inventario']['maxItems'],15)
+    def test_generation_schema_risk_links(self):
+        c=copy.deepcopy(C);p=[{}, {}, {'riesgos':[{'id':'R2'},{'id':'R4'}]}]
+        for stage,key in [(3,'analisis'),(4,'propuestas')]:
+            s=m.generation_schema(stage,c,p)['properties'][key]
+            self.assertEqual(s['minItems'],2)
+            self.assertEqual(s['maxItems'],2)
+            self.assertEqual(s['items']['properties']['riesgo']['enum'],['R2','R4'])
+        s=m.generation_schema(2,c,[])['properties']['riesgos']['items']['properties']
+        self.assertIn('R15',s['id']['enum'])
+        self.assertNotIn('C1',s['id']['enum'])
+    def test_generation_schema_empty(self):
+        c=copy.deepcopy(C);c['clausulas']=[]
+        self.assertEqual(m.generation_schema(1,c,[])['properties']['inventario']['maxItems'],0)
+        self.assertEqual(m.generation_schema(2,c,[])['properties']['riesgos']['maxItems'],0)
+        self.assertEqual(m.generation_schema(4,c,[{}, {}, {'riesgos':[]}])['properties']['propuestas']['maxItems'],0)
+    def test_rejected_response_metrics_and_excerpt(self):
+        def b(i,c,p,r):
+            if i==0 and not r:
+                raise m.Invalid('Respuesta truncada o incompleta','x'*13000,{'eval_count':1800})
+            return backend(i,c,p,r)
+        x=self.run_case(b=b)
+        attempt=x['traza'][0]['intentos'][0]
+        self.assertEqual(x['estado'],'pendiente_revision')
+        self.assertEqual(attempt['metricas']['eval_count'],1800)
+        self.assertEqual(len(attempt['fragmento_rechazado']),12000)
+        self.assertTrue(attempt['fragmento_truncado'])
+    def test_false_contradiction_reordered(self):
+        from controles_fondo import comparison,screen_stage
+        c={'clausulas':[{'id':'Z9','texto':'Precio anual: 6.000 euros.'},{'id':'Z7','texto':'La responsabilidad se limita a 500 euros, incluso en caso de dolo.'}]}
+        x={'inventario':[],'contradicciones':[{'clausulas':['Z9','Z7'],'motivo':'Contradicción entre el precio anual de 6.000 euros y la responsabilidad limitada a 500 euros.'}],'alertas':[]}
+        y,notes=screen_stage(1,x,c,[],m.legal_checks(c))
+        self.assertEqual(y['contradicciones'],[])
+        self.assertTrue(notes)
+        self.assertFalse(comparison('El límite de responsabilidad es bajo en relación con el precio.'))
     def test_size(self):
         c=copy.deepcopy(C);c['objetivo']='x'*7000;self.assertIn('6.500',self.run_case(c)['error'])
 class Recorder(unittest.TextTestResult):
