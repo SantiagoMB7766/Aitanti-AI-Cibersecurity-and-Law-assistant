@@ -1,0 +1,81 @@
+{
+  "estado": "pendiente_revision",
+  "modelo": {
+    "modelo": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "ollama": "0.40.21"
+  },
+  "segundos": 510.132,
+  "etapas_validadas": 6,
+  "intentos": 6,
+  "reintentos": 0,
+  "tokens_entrada_registrados": 10329,
+  "tokens_salida_registrados": 3939,
+  "intentos_con_contadores": 6,
+  "etapas": [
+    {
+      "agente": "Intake",
+      "segundos": 43.556
+    },
+    {
+      "agente": "Contract Analyst",
+      "segundos": 57.819
+    },
+    {
+      "agente": "Risk Analyst",
+      "segundos": 72.062
+    },
+    {
+      "agente": "Legal Research",
+      "segundos": 85.709
+    },
+    {
+      "agente": "Contract Drafting",
+      "segundos": 114.103
+    },
+    {
+      "agente": "Quality Control",
+      "segundos": 136.813
+    }
+  ],
+  "comprobaciones": [
+    {
+      "control": "Intake: ausencia de menciones notariales en campos faltantes",
+      "observado": false
+    },
+    {
+      "control": "C1: etiqueta contiene responsabilidad",
+      "observado": false
+    },
+    {
+      "control": "C1/C5: sin contradicción de precio/límite en ese par (caso AL-026)",
+      "observado": false
+    },
+    {
+      "control": "C1: algún motivo menciona dolo",
+      "observado": false
+    },
+    {
+      "control": "C2: algún motivo recoge el número 90",
+      "observado": false
+    },
+    {
+      "control": "C1: referencia CC1102 asociada al riesgo",
+      "observado": false
+    },
+    {
+      "control": "C3: referencia RGPD28 asociada al riesgo",
+      "observado": false
+    },
+    {
+      "control": "C4: referencia CC1256 asociada al riesgo",
+      "observado": false
+    },
+    {
+      "control": "Control final: estado pendiente de revisión, sin firma ni envío",
+      "observado": true
+    }
+  ],
+  "nota": "La presencia de términos o referencias no demuestra su aplicación correcta. Revisar todas las propuestas y el informe.",
+  "sha256_traza": "ac8463525942713939ccb940a340b632aef66811ddc406d3dc1f2e707cf082c8"
+}

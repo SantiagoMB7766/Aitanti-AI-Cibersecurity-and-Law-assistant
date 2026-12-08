@@ -36,6 +36,7 @@ jobs:
           python -m compileall -q .
           node test.js > pruebas_ci_reglas.json
           python test_colmena.py
+          python test_evaluar_caso.py
           python test_servidor.py 2>&1 | tee pruebas_http_ci.log
       - name: Instalar Chromium de pruebas
         run: |

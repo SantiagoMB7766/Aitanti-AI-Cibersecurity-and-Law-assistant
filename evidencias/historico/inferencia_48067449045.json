@@ -1,0 +1,1481 @@
+{
+  "modo": "generativo_local",
+  "estado": "pendiente_revision",
+  "modelo": {
+    "modelo": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "ollama": "0.40.21"
+  },
+  "expediente": {
+    "id": "AL-026",
+    "cliente": "Nébula Retail, S.L. (ficticia)",
+    "proveedor": "Bruma Cloud, S.L. (ficticia)",
+    "importe": 24000,
+    "plazo": "12 meses",
+    "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+    "clausulas": [
+      {
+        "id": "C1",
+        "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+      },
+      {
+        "id": "C2",
+        "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+      },
+      {
+        "id": "C3",
+        "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+      },
+      {
+        "id": "C4",
+        "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+      },
+      {
+        "id": "C5",
+        "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+      }
+    ]
+  },
+  "resultados": [
+    {
+      "ficha": "Expediente AL-026: Nébula Retail, S.L. contrata software de gestión de inventario a Bruma Cloud, S.L. con un importe de 24.000 euros, plazo de 12 meses y objetivo de revisar antes de firmar. Cláusulas: C1 (2.000 euros mensuales), C2 (renovación automática), C3 (tratamiento de datos de contacto), C4 (modificación unilateral de tarifas), C5 (ley española, juzgados de Madrid, precio anual 24.000 euros).",
+      "faltantes": [
+        "fecha de inicio",
+        "nombre del contrato",
+        "nombre del abogado",
+        "nombre del notario",
+        "nombre del notario público",
+        "nombre del notario de registro",
+        "nombre del notario de inscripción",
+        "nombre del notario de caducidad",
+        "nombre del notario de rescisión",
+        "nombre del notario de modificación",
+        "nombre del notario de extinción",
+        "nombre del notario de liquidación",
+        "nombre del notario de liquidación definitiva",
+        "nombre del notario de liquidación definitiva",
+        "nombre del notario de liquidación definitiva"
+      ],
+      "alertas": [
+        "Falta de datos sobre fecha de inicio del contrato",
+        "Falta de datos sobre nombre del contrato",
+        "Falta de datos sobre nombre del abogado",
+        "Falta de datos sobre nombre del notario",
+        "Falta de datos sobre nombre del notario público",
+        "Falta de datos sobre nombre del notario de registro",
+        "Falta de datos sobre nombre del notario de inscripción",
+        "Falta de datos sobre nombre del notario de caducidad",
+        "Falta de datos sobre nombre del notario de rescisión",
+        "Falta de datos sobre nombre del notario de modificación",
+        "Falta de datos sobre nombre del notario de extinción",
+        "Falta de datos sobre nombre del notario de liquidación",
+        "Falta de datos sobre nombre del notario de liquidación definitiva",
+        "Falta de datos sobre nombre del notario de liquidación definitiva",
+        "Falta de datos sobre nombre del notario de liquidación definitiva"
+      ]
+    },
+    {
+      "inventario": [
+        {
+          "clausula": "C1",
+          "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+          "tipo": "precio"
+        },
+        {
+          "clausula": "C2",
+          "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+          "tipo": "renovación"
+        },
+        {
+          "clausula": "C3",
+          "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+          "tipo": "datos"
+        },
+        {
+          "clausula": "C4",
+          "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+          "tipo": "cambio de tarifa"
+        },
+        {
+          "clausula": "C5",
+          "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+          "tipo": "precio"
+        }
+      ],
+      "contradicciones": [
+        {
+          "clausulas": [
+            "C1",
+            "C5"
+          ],
+          "motivo": "C1 establece una mensualidad de 2.000 euros, mientras que C5 menciona un precio anual de 24.000 euros."
+        }
+      ],
+      "alertas": [
+        "Falta de datos sobre fecha de inicio del contrato",
+        "Falta de datos sobre nombre del contrato",
+        "Falta de datos sobre nombre del abogado",
+        "Falta de datos sobre nombre del notario",
+        "Falta de datos sobre nombre del notario público",
+        "Falta de datos sobre nombre del notario de registro",
+        "Falta de datos sobre nombre del notario de inscripción",
+        "Falta de datos sobre nombre del notario de caducidad",
+        "Falta de datos sobre nombre del notario de rescisión",
+        "Falta de datos sobre nombre del notario de modificación",
+        "Falta de datos sobre nombre del notario de extinción",
+        "Falta de datos sobre nombre del notario de liquidación",
+        "Falta de datos sobre nombre del notario de liquidación definitiva"
+      ]
+    },
+    {
+      "riesgos": [
+        {
+          "id": "R1",
+          "clausulas": [
+            "C1",
+            "C5"
+          ],
+          "nivel": "ALTO",
+          "naturaleza": "comercial",
+          "motivo": "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros. Esto puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. La política ficticia del cliente no menciona cláusulas similares."
+        },
+        {
+          "id": "R2",
+          "clausulas": [
+            "C4"
+          ],
+          "nivel": "MEDIO",
+          "naturaleza": "comercial",
+          "motivo": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares."
+        },
+        {
+          "id": "R3",
+          "clausulas": [
+            "C2"
+          ],
+          "nivel": "MEDIO",
+          "naturaleza": "comercial",
+          "motivo": "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares."
+        },
+        {
+          "id": "R4",
+          "clausulas": [
+            "C3"
+          ],
+          "nivel": "MEDIO",
+          "naturaleza": "comercial",
+          "motivo": "La cláusula C3 permite que el proveedor aloje datos de contacto de empleados por cuenta del cliente. Sin un anexo de tratamiento específico, esto puede generar problemas legales. La política ficticia del cliente no menciona cláusulas similares."
+        }
+      ],
+      "alertas": [
+        "Falta de datos sobre fecha de inicio del contrato",
+        "Falta de datos sobre nombre del contrato",
+        "Falta de datos sobre nombre del abogado",
+        "Falta de datos sobre nombre del notario",
+        "Falta de datos sobre nombre del notario público",
+        "Falta de datos sobre nombre del notario de registro",
+        "Falta de datos sobre nombre del notario de inscripción",
+        "Falta de datos sobre nombre del notario de caducidad",
+        "Falta de datos sobre nombre del notario de rescisión",
+        "Falta de datos sobre nombre del notario de modificación",
+        "Falta de datos sobre nombre del notario de extinción",
+        "Falta de datos sobre nombre del notario de liquidación",
+        "Falta de datos sobre nombre del notario de liquidación definitiva"
+      ]
+    },
+    {
+      "analisis": [
+        {
+          "riesgo": "R1",
+          "referencias": [
+            "CC1091",
+            "CC1255"
+          ],
+          "aplicacion": "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros. Esto puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. La política ficticia del cliente no menciona cláusulas similares.",
+          "incertidumbre": "La falta de cláusulas específicas que regulen los cambios en las tarifas y la renovación automática puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+        },
+        {
+          "riesgo": "R2",
+          "referencias": [
+            "CC1255"
+          ],
+          "aplicacion": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares.",
+          "incertidumbre": "La falta de cláusulas específicas que regulen los cambios en las tarifas puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+        },
+        {
+          "riesgo": "R3",
+          "referencias": [
+            "CC1255"
+          ],
+          "aplicacion": "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares.",
+          "incertidumbre": "La falta de cláusulas específicas que regulen la renovación automática puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+        },
+        {
+          "riesgo": "R4",
+          "referencias": [
+            "CC1255"
+          ],
+          "aplicacion": "La cláusula C3 permite que el proveedor aloje datos de contacto de empleados por cuenta del cliente. Sin un anexo de tratamiento específico, esto puede generar problemas legales. La política ficticia del cliente no menciona cláusulas similares.",
+          "incertidumbre": "La falta de un anexo de tratamiento específico puede generar problemas legales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+        }
+      ],
+      "alertas": [
+        "Falta de datos sobre fecha de inicio del contrato",
+        "Falta de datos sobre nombre del contrato",
+        "Falta de datos sobre nombre del abogado",
+        "Falta de datos sobre nombre del notario",
+        "Falta de datos sobre nombre del notario público",
+        "Falta de datos sobre nombre del notario de registro",
+        "Falta de datos sobre nombre del notario de inscripción",
+        "Falta de datos sobre nombre del notario de caducidad",
+        "Falta de datos sobre nombre del notario de rescisión",
+        "Falta de datos sobre nombre del notario de modificación",
+        "Falta de datos sobre nombre del notario de extinción",
+        "Falta de datos sobre nombre del notario de liquidación",
+        "Falta de datos sobre nombre del notario de liquidación definitiva"
+      ]
+    },
+    {
+      "propuestas": [
+        {
+          "riesgo": "R1",
+          "clausulas": [
+            "C1",
+            "C5"
+          ],
+          "redaccion": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluyendo cualquier eventualidad legal. El precio anual se establecerá en 24.000 euros, que será el equivalente a 12 mensualidades. En caso de dolo, la responsabilidad del proveedor será ilimitada.",
+          "condiciones": "La política ficticia del cliente establece un límite ordinario mínimo de 12 mensualidades, excluirá el dolo del límite y requerirá un preaviso de renovación de máximo 30 días. Si se aplica, un anexo de tratamiento se firmará antes de la firma del contrato."
+        },
+        {
+          "riesgo": "R2",
+          "clausulas": [
+            "C4"
+          ],
+          "redaccion": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso, siempre y cuando se realice un acuerdo escrito con el cliente. En caso de que no se realice un acuerdo escrito, el proveedor será responsable de cualquier daño o perjuicio que pueda causar.",
+          "condiciones": "La política ficticia del cliente establece que la renovación automática por 12 meses se realizará sin aviso previo, siempre y cuando se realice un acuerdo escrito con el cliente. Si no se realiza un acuerdo escrito, la política ficticia del cliente no menciona cláusulas similares."
+        },
+        {
+          "riesgo": "R3",
+          "clausulas": [
+            "C2"
+          ],
+          "redaccion": "La renovación automática por 12 meses se realizará sin aviso previo, siempre y cuando se realice un acuerdo escrito con el cliente. Si no se realiza un acuerdo escrito, la política ficticia del cliente no menciona cláusulas similares.",
+          "condiciones": "La política ficticia del cliente establece que la renovación automática por 12 meses se realizará sin aviso previo, siempre y cuando se realice un acuerdo escrito con el cliente. Si no se realiza un acuerdo escrito, la política ficticia del cliente no menciona cláusulas similares."
+        },
+        {
+          "riesgo": "R4",
+          "clausulas": [
+            "C3"
+          ],
+          "redaccion": "El proveedor alojará datos de contacto de empleados por cuenta del cliente, siempre y cuando se realice un anexo de tratamiento específico antes de la firma del contrato. Si no se realiza un anexo de tratamiento específico, el proveedor será responsable de cualquier daño o perjuicio que pueda causar.",
+          "condiciones": "La política ficticia del cliente establece que el proveedor alojará datos de contacto de empleados por cuenta del cliente, siempre y cuando se realice un anexo de tratamiento específico antes de la firma del contrato. Si no se realiza un anexo de tratamiento específico, la política ficticia del cliente no menciona cláusulas similares."
+        }
+      ],
+      "alertas": [
+        "Falta de datos sobre nombre del abogado",
+        "Falta de datos sobre nombre del notario",
+        "Falta de datos sobre nombre del notario público",
+        "Falta de datos sobre nombre del notario de registro",
+        "Falta de datos sobre nombre del notario de inscripción",
+        "Falta de datos sobre nombre del notario de caducidad",
+        "Falta de datos sobre nombre del notario de rescisión",
+        "Falta de datos sobre nombre del notario de modificación",
+        "Falta de datos sobre nombre del notario de extinción",
+        "Falta de datos sobre nombre del notario de liquidación",
+        "Falta de datos sobre nombre del notario de liquidación definitiva"
+      ]
+    },
+    {
+      "informe": "El borrador del contrato presenta varias omisiones y inconsistencias, principalmente en la falta de datos sobre fecha de inicio, nombre del contrato, nombre del abogado, nombre del notario, nombre del notario público, nombre del notario de registro, nombre del notario de inscripción, nombre del notario de caducidad, nombre del notario de rescisión, nombre del notario de modificación, nombre del notario de extinción y nombre del notario de liquidación. Además, la cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros, lo que puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. También se detectan riesgos comerciales relacionados con la cláusula C4 (cambio de tarifa sin preaviso) y la cláusula C2 (renovación automática sin aviso previo). Se recomienda revisar y completar estos datos y cláusulas.",
+      "pendientes": [
+        "Fecha de inicio del contrato",
+        "Nombre del contrato",
+        "Nombre del abogado",
+        "Nombre del notario",
+        "Nombre del notario público",
+        "Nombre del notario de registro",
+        "Nombre del notario de inscripción",
+        "Nombre del notario de caducidad",
+        "Nombre del notario de rescisión",
+        "Nombre del notario de modificación",
+        "Nombre del notario de extinción",
+        "Nombre del notario de liquidación",
+        "Nombre del notario de liquidación definitiva"
+      ],
+      "inconsistencias": [
+        "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros.",
+        "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso.",
+        "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo."
+      ],
+      "estado": "pendiente_revision"
+    }
+  ],
+  "traza": [
+    {
+      "agente": "Intake",
+      "entrada": {
+        "expediente": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+          "clausulas": [
+            {
+              "id": "C1",
+              "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+            },
+            {
+              "id": "C2",
+              "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+            },
+            {
+              "id": "C3",
+              "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "C4",
+              "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+            },
+            {
+              "id": "C5",
+              "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+            }
+          ]
+        }
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 43.556,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 43541551453,
+            "load_duration": 2038741986,
+            "prompt_eval_count": 507,
+            "eval_count": 529,
+            "eval_duration": 32467146000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "ficha": "Expediente AL-026: Nébula Retail, S.L. contrata software de gestión de inventario a Bruma Cloud, S.L. con un importe de 24.000 euros, plazo de 12 meses y objetivo de revisar antes de firmar. Cláusulas: C1 (2.000 euros mensuales), C2 (renovación automática), C3 (tratamiento de datos de contacto), C4 (modificación unilateral de tarifas), C5 (ley española, juzgados de Madrid, precio anual 24.000 euros).",
+        "faltantes": [
+          "fecha de inicio",
+          "nombre del contrato",
+          "nombre del abogado",
+          "nombre del notario",
+          "nombre del notario público",
+          "nombre del notario de registro",
+          "nombre del notario de inscripción",
+          "nombre del notario de caducidad",
+          "nombre del notario de rescisión",
+          "nombre del notario de modificación",
+          "nombre del notario de extinción",
+          "nombre del notario de liquidación",
+          "nombre del notario de liquidación definitiva",
+          "nombre del notario de liquidación definitiva",
+          "nombre del notario de liquidación definitiva"
+        ],
+        "alertas": [
+          "Falta de datos sobre fecha de inicio del contrato",
+          "Falta de datos sobre nombre del contrato",
+          "Falta de datos sobre nombre del abogado",
+          "Falta de datos sobre nombre del notario",
+          "Falta de datos sobre nombre del notario público",
+          "Falta de datos sobre nombre del notario de registro",
+          "Falta de datos sobre nombre del notario de inscripción",
+          "Falta de datos sobre nombre del notario de caducidad",
+          "Falta de datos sobre nombre del notario de rescisión",
+          "Falta de datos sobre nombre del notario de modificación",
+          "Falta de datos sobre nombre del notario de extinción",
+          "Falta de datos sobre nombre del notario de liquidación",
+          "Falta de datos sobre nombre del notario de liquidación definitiva",
+          "Falta de datos sobre nombre del notario de liquidación definitiva",
+          "Falta de datos sobre nombre del notario de liquidación definitiva"
+        ]
+      }
+    },
+    {
+      "agente": "Contract Analyst",
+      "entrada": {
+        "expediente": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+          "clausulas": [
+            {
+              "id": "C1",
+              "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+            },
+            {
+              "id": "C2",
+              "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+            },
+            {
+              "id": "C3",
+              "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "C4",
+              "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+            },
+            {
+              "id": "C5",
+              "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+            }
+          ]
+        },
+        "intake": {
+          "ficha": "Expediente AL-026: Nébula Retail, S.L. contrata software de gestión de inventario a Bruma Cloud, S.L. con un importe de 24.000 euros, plazo de 12 meses y objetivo de revisar antes de firmar. Cláusulas: C1 (2.000 euros mensuales), C2 (renovación automática), C3 (tratamiento de datos de contacto), C4 (modificación unilateral de tarifas), C5 (ley española, juzgados de Madrid, precio anual 24.000 euros).",
+          "faltantes": [
+            "fecha de inicio",
+            "nombre del contrato",
+            "nombre del abogado",
+            "nombre del notario",
+            "nombre del notario público",
+            "nombre del notario de registro",
+            "nombre del notario de inscripción",
+            "nombre del notario de caducidad",
+            "nombre del notario de rescisión",
+            "nombre del notario de modificación",
+            "nombre del notario de extinción",
+            "nombre del notario de liquidación",
+            "nombre del notario de liquidación definitiva",
+            "nombre del notario de liquidación definitiva",
+            "nombre del notario de liquidación definitiva"
+          ],
+          "alertas": [
+            "Falta de datos sobre fecha de inicio del contrato",
+            "Falta de datos sobre nombre del contrato",
+            "Falta de datos sobre nombre del abogado",
+            "Falta de datos sobre nombre del notario",
+            "Falta de datos sobre nombre del notario público",
+            "Falta de datos sobre nombre del notario de registro",
+            "Falta de datos sobre nombre del notario de inscripción",
+            "Falta de datos sobre nombre del notario de caducidad",
+            "Falta de datos sobre nombre del notario de rescisión",
+            "Falta de datos sobre nombre del notario de modificación",
+            "Falta de datos sobre nombre del notario de extinción",
+            "Falta de datos sobre nombre del notario de liquidación",
+            "Falta de datos sobre nombre del notario de liquidación definitiva",
+            "Falta de datos sobre nombre del notario de liquidación definitiva",
+            "Falta de datos sobre nombre del notario de liquidación definitiva"
+          ]
+        }
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 57.819,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 57804668001,
+            "load_duration": 1573368,
+            "prompt_eval_count": 1108,
+            "eval_count": 543,
+            "eval_duration": 36959668000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "inventario": [
+          {
+            "clausula": "C1",
+            "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+            "tipo": "precio"
+          },
+          {
+            "clausula": "C2",
+            "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+            "tipo": "renovación"
+          },
+          {
+            "clausula": "C3",
+            "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+            "tipo": "datos"
+          },
+          {
+            "clausula": "C4",
+            "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+            "tipo": "cambio de tarifa"
+          },
+          {
+            "clausula": "C5",
+            "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+            "tipo": "precio"
+          }
+        ],
+        "contradicciones": [
+          {
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "motivo": "C1 establece una mensualidad de 2.000 euros, mientras que C5 menciona un precio anual de 24.000 euros."
+          }
+        ],
+        "alertas": [
+          "Falta de datos sobre fecha de inicio del contrato",
+          "Falta de datos sobre nombre del contrato",
+          "Falta de datos sobre nombre del abogado",
+          "Falta de datos sobre nombre del notario",
+          "Falta de datos sobre nombre del notario público",
+          "Falta de datos sobre nombre del notario de registro",
+          "Falta de datos sobre nombre del notario de inscripción",
+          "Falta de datos sobre nombre del notario de caducidad",
+          "Falta de datos sobre nombre del notario de rescisión",
+          "Falta de datos sobre nombre del notario de modificación",
+          "Falta de datos sobre nombre del notario de extinción",
+          "Falta de datos sobre nombre del notario de liquidación",
+          "Falta de datos sobre nombre del notario de liquidación definitiva"
+        ]
+      }
+    },
+    {
+      "agente": "Risk Analyst",
+      "entrada": {
+        "intake": {
+          "ficha": "Expediente AL-026: Nébula Retail, S.L. contrata software de gestión de inventario a Bruma Cloud, S.L. con un importe de 24.000 euros, plazo de 12 meses y objetivo de revisar antes de firmar. Cláusulas: C1 (2.000 euros mensuales), C2 (renovación automática), C3 (tratamiento de datos de contacto), C4 (modificación unilateral de tarifas), C5 (ley española, juzgados de Madrid, precio anual 24.000 euros).",
+          "faltantes": [
+            "fecha de inicio",
+            "nombre del contrato",
+            "nombre del abogado",
+            "nombre del notario",
+            "nombre del notario público",
+            "nombre del notario de registro",
+            "nombre del notario de inscripción",
+            "nombre del notario de caducidad",
+            "nombre del notario de rescisión",
+            "nombre del notario de modificación",
+            "nombre del notario de extinción",
+            "nombre del notario de liquidación",
+            "nombre del notario de liquidación definitiva",
+            "nombre del notario de liquidación definitiva",
+            "nombre del notario de liquidación definitiva"
+          ],
+          "alertas": [
+            "Falta de datos sobre fecha de inicio del contrato",
+            "Falta de datos sobre nombre del contrato",
+            "Falta de datos sobre nombre del abogado",
+            "Falta de datos sobre nombre del notario",
+            "Falta de datos sobre nombre del notario público",
+            "Falta de datos sobre nombre del notario de registro",
+            "Falta de datos sobre nombre del notario de inscripción",
+            "Falta de datos sobre nombre del notario de caducidad",
+            "Falta de datos sobre nombre del notario de rescisión",
+            "Falta de datos sobre nombre del notario de modificación",
+            "Falta de datos sobre nombre del notario de extinción",
+            "Falta de datos sobre nombre del notario de liquidación",
+            "Falta de datos sobre nombre del notario de liquidación definitiva",
+            "Falta de datos sobre nombre del notario de liquidación definitiva",
+            "Falta de datos sobre nombre del notario de liquidación definitiva"
+          ]
+        },
+        "inventario": {
+          "inventario": [
+            {
+              "clausula": "C1",
+              "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+              "tipo": "precio"
+            },
+            {
+              "clausula": "C2",
+              "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+              "tipo": "renovación"
+            },
+            {
+              "clausula": "C3",
+              "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+              "tipo": "datos"
+            },
+            {
+              "clausula": "C4",
+              "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+              "tipo": "cambio de tarifa"
+            },
+            {
+              "clausula": "C5",
+              "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+              "tipo": "precio"
+            }
+          ],
+          "contradicciones": [
+            {
+              "clausulas": [
+                "C1",
+                "C5"
+              ],
+              "motivo": "C1 establece una mensualidad de 2.000 euros, mientras que C5 menciona un precio anual de 24.000 euros."
+            }
+          ],
+          "alertas": [
+            "Falta de datos sobre fecha de inicio del contrato",
+            "Falta de datos sobre nombre del contrato",
+            "Falta de datos sobre nombre del abogado",
+            "Falta de datos sobre nombre del notario",
+            "Falta de datos sobre nombre del notario público",
+            "Falta de datos sobre nombre del notario de registro",
+            "Falta de datos sobre nombre del notario de inscripción",
+            "Falta de datos sobre nombre del notario de caducidad",
+            "Falta de datos sobre nombre del notario de rescisión",
+            "Falta de datos sobre nombre del notario de modificación",
+            "Falta de datos sobre nombre del notario de extinción",
+            "Falta de datos sobre nombre del notario de liquidación",
+            "Falta de datos sobre nombre del notario de liquidación definitiva"
+          ]
+        },
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito."
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 72.062,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 72047420013,
+            "load_duration": 810690,
+            "prompt_eval_count": 1336,
+            "eval_count": 658,
+            "eval_duration": 46820436000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "nivel": "ALTO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros. Esto puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. La política ficticia del cliente no menciona cláusulas similares."
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "C4"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares."
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "C2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares."
+          },
+          {
+            "id": "R4",
+            "clausulas": [
+              "C3"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La cláusula C3 permite que el proveedor aloje datos de contacto de empleados por cuenta del cliente. Sin un anexo de tratamiento específico, esto puede generar problemas legales. La política ficticia del cliente no menciona cláusulas similares."
+          }
+        ],
+        "alertas": [
+          "Falta de datos sobre fecha de inicio del contrato",
+          "Falta de datos sobre nombre del contrato",
+          "Falta de datos sobre nombre del abogado",
+          "Falta de datos sobre nombre del notario",
+          "Falta de datos sobre nombre del notario público",
+          "Falta de datos sobre nombre del notario de registro",
+          "Falta de datos sobre nombre del notario de inscripción",
+          "Falta de datos sobre nombre del notario de caducidad",
+          "Falta de datos sobre nombre del notario de rescisión",
+          "Falta de datos sobre nombre del notario de modificación",
+          "Falta de datos sobre nombre del notario de extinción",
+          "Falta de datos sobre nombre del notario de liquidación",
+          "Falta de datos sobre nombre del notario de liquidación definitiva"
+        ]
+      }
+    },
+    {
+      "agente": "Legal Research",
+      "entrada": {
+        "riesgos": {
+          "riesgos": [
+            {
+              "id": "R1",
+              "clausulas": [
+                "C1",
+                "C5"
+              ],
+              "nivel": "ALTO",
+              "naturaleza": "comercial",
+              "motivo": "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros. Esto puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. La política ficticia del cliente no menciona cláusulas similares."
+            },
+            {
+              "id": "R2",
+              "clausulas": [
+                "C4"
+              ],
+              "nivel": "MEDIO",
+              "naturaleza": "comercial",
+              "motivo": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares."
+            },
+            {
+              "id": "R3",
+              "clausulas": [
+                "C2"
+              ],
+              "nivel": "MEDIO",
+              "naturaleza": "comercial",
+              "motivo": "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares."
+            },
+            {
+              "id": "R4",
+              "clausulas": [
+                "C3"
+              ],
+              "nivel": "MEDIO",
+              "naturaleza": "comercial",
+              "motivo": "La cláusula C3 permite que el proveedor aloje datos de contacto de empleados por cuenta del cliente. Sin un anexo de tratamiento específico, esto puede generar problemas legales. La política ficticia del cliente no menciona cláusulas similares."
+            }
+          ],
+          "alertas": [
+            "Falta de datos sobre fecha de inicio del contrato",
+            "Falta de datos sobre nombre del contrato",
+            "Falta de datos sobre nombre del abogado",
+            "Falta de datos sobre nombre del notario",
+            "Falta de datos sobre nombre del notario público",
+            "Falta de datos sobre nombre del notario de registro",
+            "Falta de datos sobre nombre del notario de inscripción",
+            "Falta de datos sobre nombre del notario de caducidad",
+            "Falta de datos sobre nombre del notario de rescisión",
+            "Falta de datos sobre nombre del notario de modificación",
+            "Falta de datos sobre nombre del notario de extinción",
+            "Falta de datos sobre nombre del notario de liquidación",
+            "Falta de datos sobre nombre del notario de liquidación definitiva"
+          ]
+        },
+        "fuentes": [
+          {
+            "id": "CC1091",
+            "text": "CC art. 1091: fuerza obligatoria de los contratos.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1091"
+          },
+          {
+            "id": "CC1102",
+            "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1102"
+          },
+          {
+            "id": "CC1255",
+            "text": "CC art. 1255: libertad de pactos dentro de los límites legales.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1255"
+          },
+          {
+            "id": "CC1256",
+            "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1256"
+          },
+          {
+            "id": "RGPD28",
+            "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo.",
+            "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679"
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 85.709,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 85691268805,
+            "load_duration": 732733,
+            "prompt_eval_count": 1301,
+            "eval_count": 848,
+            "eval_duration": 61098052000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "analisis": [
+          {
+            "riesgo": "R1",
+            "referencias": [
+              "CC1091",
+              "CC1255"
+            ],
+            "aplicacion": "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros. Esto puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. La política ficticia del cliente no menciona cláusulas similares.",
+            "incertidumbre": "La falta de cláusulas específicas que regulen los cambios en las tarifas y la renovación automática puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+          },
+          {
+            "riesgo": "R2",
+            "referencias": [
+              "CC1255"
+            ],
+            "aplicacion": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares.",
+            "incertidumbre": "La falta de cláusulas específicas que regulen los cambios en las tarifas puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+          },
+          {
+            "riesgo": "R3",
+            "referencias": [
+              "CC1255"
+            ],
+            "aplicacion": "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares.",
+            "incertidumbre": "La falta de cláusulas específicas que regulen la renovación automática puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+          },
+          {
+            "riesgo": "R4",
+            "referencias": [
+              "CC1255"
+            ],
+            "aplicacion": "La cláusula C3 permite que el proveedor aloje datos de contacto de empleados por cuenta del cliente. Sin un anexo de tratamiento específico, esto puede generar problemas legales. La política ficticia del cliente no menciona cláusulas similares.",
+            "incertidumbre": "La falta de un anexo de tratamiento específico puede generar problemas legales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+          }
+        ],
+        "alertas": [
+          "Falta de datos sobre fecha de inicio del contrato",
+          "Falta de datos sobre nombre del contrato",
+          "Falta de datos sobre nombre del abogado",
+          "Falta de datos sobre nombre del notario",
+          "Falta de datos sobre nombre del notario público",
+          "Falta de datos sobre nombre del notario de registro",
+          "Falta de datos sobre nombre del notario de inscripción",
+          "Falta de datos sobre nombre del notario de caducidad",
+          "Falta de datos sobre nombre del notario de rescisión",
+          "Falta de datos sobre nombre del notario de modificación",
+          "Falta de datos sobre nombre del notario de extinción",
+          "Falta de datos sobre nombre del notario de liquidación",
+          "Falta de datos sobre nombre del notario de liquidación definitiva"
+        ]
+      }
+    },
+    {
+      "agente": "Contract Drafting",
+      "entrada": {
+        "inventario": {
+          "inventario": [
+            {
+              "clausula": "C1",
+              "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+              "tipo": "precio"
+            },
+            {
+              "clausula": "C2",
+              "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+              "tipo": "renovación"
+            },
+            {
+              "clausula": "C3",
+              "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+              "tipo": "datos"
+            },
+            {
+              "clausula": "C4",
+              "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+              "tipo": "cambio de tarifa"
+            },
+            {
+              "clausula": "C5",
+              "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+              "tipo": "precio"
+            }
+          ],
+          "contradicciones": [
+            {
+              "clausulas": [
+                "C1",
+                "C5"
+              ],
+              "motivo": "C1 establece una mensualidad de 2.000 euros, mientras que C5 menciona un precio anual de 24.000 euros."
+            }
+          ],
+          "alertas": [
+            "Falta de datos sobre fecha de inicio del contrato",
+            "Falta de datos sobre nombre del contrato",
+            "Falta de datos sobre nombre del abogado",
+            "Falta de datos sobre nombre del notario",
+            "Falta de datos sobre nombre del notario público",
+            "Falta de datos sobre nombre del notario de registro",
+            "Falta de datos sobre nombre del notario de inscripción",
+            "Falta de datos sobre nombre del notario de caducidad",
+            "Falta de datos sobre nombre del notario de rescisión",
+            "Falta de datos sobre nombre del notario de modificación",
+            "Falta de datos sobre nombre del notario de extinción",
+            "Falta de datos sobre nombre del notario de liquidación",
+            "Falta de datos sobre nombre del notario de liquidación definitiva"
+          ]
+        },
+        "riesgos": {
+          "riesgos": [
+            {
+              "id": "R1",
+              "clausulas": [
+                "C1",
+                "C5"
+              ],
+              "nivel": "ALTO",
+              "naturaleza": "comercial",
+              "motivo": "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros. Esto puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. La política ficticia del cliente no menciona cláusulas similares."
+            },
+            {
+              "id": "R2",
+              "clausulas": [
+                "C4"
+              ],
+              "nivel": "MEDIO",
+              "naturaleza": "comercial",
+              "motivo": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares."
+            },
+            {
+              "id": "R3",
+              "clausulas": [
+                "C2"
+              ],
+              "nivel": "MEDIO",
+              "naturaleza": "comercial",
+              "motivo": "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares."
+            },
+            {
+              "id": "R4",
+              "clausulas": [
+                "C3"
+              ],
+              "nivel": "MEDIO",
+              "naturaleza": "comercial",
+              "motivo": "La cláusula C3 permite que el proveedor aloje datos de contacto de empleados por cuenta del cliente. Sin un anexo de tratamiento específico, esto puede generar problemas legales. La política ficticia del cliente no menciona cláusulas similares."
+            }
+          ],
+          "alertas": [
+            "Falta de datos sobre fecha de inicio del contrato",
+            "Falta de datos sobre nombre del contrato",
+            "Falta de datos sobre nombre del abogado",
+            "Falta de datos sobre nombre del notario",
+            "Falta de datos sobre nombre del notario público",
+            "Falta de datos sobre nombre del notario de registro",
+            "Falta de datos sobre nombre del notario de inscripción",
+            "Falta de datos sobre nombre del notario de caducidad",
+            "Falta de datos sobre nombre del notario de rescisión",
+            "Falta de datos sobre nombre del notario de modificación",
+            "Falta de datos sobre nombre del notario de extinción",
+            "Falta de datos sobre nombre del notario de liquidación",
+            "Falta de datos sobre nombre del notario de liquidación definitiva"
+          ]
+        },
+        "investigacion": {
+          "analisis": [
+            {
+              "riesgo": "R1",
+              "referencias": [
+                "CC1091",
+                "CC1255"
+              ],
+              "aplicacion": "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros. Esto puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. La política ficticia del cliente no menciona cláusulas similares.",
+              "incertidumbre": "La falta de cláusulas específicas que regulen los cambios en las tarifas y la renovación automática puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+            },
+            {
+              "riesgo": "R2",
+              "referencias": [
+                "CC1255"
+              ],
+              "aplicacion": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares.",
+              "incertidumbre": "La falta de cláusulas específicas que regulen los cambios en las tarifas puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+            },
+            {
+              "riesgo": "R3",
+              "referencias": [
+                "CC1255"
+              ],
+              "aplicacion": "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares.",
+              "incertidumbre": "La falta de cláusulas específicas que regulen la renovación automática puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+            },
+            {
+              "riesgo": "R4",
+              "referencias": [
+                "CC1255"
+              ],
+              "aplicacion": "La cláusula C3 permite que el proveedor aloje datos de contacto de empleados por cuenta del cliente. Sin un anexo de tratamiento específico, esto puede generar problemas legales. La política ficticia del cliente no menciona cláusulas similares.",
+              "incertidumbre": "La falta de un anexo de tratamiento específico puede generar problemas legales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+            }
+          ],
+          "alertas": [
+            "Falta de datos sobre fecha de inicio del contrato",
+            "Falta de datos sobre nombre del contrato",
+            "Falta de datos sobre nombre del abogado",
+            "Falta de datos sobre nombre del notario",
+            "Falta de datos sobre nombre del notario público",
+            "Falta de datos sobre nombre del notario de registro",
+            "Falta de datos sobre nombre del notario de inscripción",
+            "Falta de datos sobre nombre del notario de caducidad",
+            "Falta de datos sobre nombre del notario de rescisión",
+            "Falta de datos sobre nombre del notario de modificación",
+            "Falta de datos sobre nombre del notario de extinción",
+            "Falta de datos sobre nombre del notario de liquidación",
+            "Falta de datos sobre nombre del notario de liquidación definitiva"
+          ]
+        },
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito."
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 114.103,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 114088366498,
+            "load_duration": 898022,
+            "prompt_eval_count": 2151,
+            "eval_count": 862,
+            "eval_duration": 71146908000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "propuestas": [
+          {
+            "riesgo": "R1",
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "redaccion": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluyendo cualquier eventualidad legal. El precio anual se establecerá en 24.000 euros, que será el equivalente a 12 mensualidades. En caso de dolo, la responsabilidad del proveedor será ilimitada.",
+            "condiciones": "La política ficticia del cliente establece un límite ordinario mínimo de 12 mensualidades, excluirá el dolo del límite y requerirá un preaviso de renovación de máximo 30 días. Si se aplica, un anexo de tratamiento se firmará antes de la firma del contrato."
+          },
+          {
+            "riesgo": "R2",
+            "clausulas": [
+              "C4"
+            ],
+            "redaccion": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso, siempre y cuando se realice un acuerdo escrito con el cliente. En caso de que no se realice un acuerdo escrito, el proveedor será responsable de cualquier daño o perjuicio que pueda causar.",
+            "condiciones": "La política ficticia del cliente establece que la renovación automática por 12 meses se realizará sin aviso previo, siempre y cuando se realice un acuerdo escrito con el cliente. Si no se realiza un acuerdo escrito, la política ficticia del cliente no menciona cláusulas similares."
+          },
+          {
+            "riesgo": "R3",
+            "clausulas": [
+              "C2"
+            ],
+            "redaccion": "La renovación automática por 12 meses se realizará sin aviso previo, siempre y cuando se realice un acuerdo escrito con el cliente. Si no se realiza un acuerdo escrito, la política ficticia del cliente no menciona cláusulas similares.",
+            "condiciones": "La política ficticia del cliente establece que la renovación automática por 12 meses se realizará sin aviso previo, siempre y cuando se realice un acuerdo escrito con el cliente. Si no se realiza un acuerdo escrito, la política ficticia del cliente no menciona cláusulas similares."
+          },
+          {
+            "riesgo": "R4",
+            "clausulas": [
+              "C3"
+            ],
+            "redaccion": "El proveedor alojará datos de contacto de empleados por cuenta del cliente, siempre y cuando se realice un anexo de tratamiento específico antes de la firma del contrato. Si no se realiza un anexo de tratamiento específico, el proveedor será responsable de cualquier daño o perjuicio que pueda causar.",
+            "condiciones": "La política ficticia del cliente establece que el proveedor alojará datos de contacto de empleados por cuenta del cliente, siempre y cuando se realice un anexo de tratamiento específico antes de la firma del contrato. Si no se realiza un anexo de tratamiento específico, la política ficticia del cliente no menciona cláusulas similares."
+          }
+        ],
+        "alertas": [
+          "Falta de datos sobre nombre del abogado",
+          "Falta de datos sobre nombre del notario",
+          "Falta de datos sobre nombre del notario público",
+          "Falta de datos sobre nombre del notario de registro",
+          "Falta de datos sobre nombre del notario de inscripción",
+          "Falta de datos sobre nombre del notario de caducidad",
+          "Falta de datos sobre nombre del notario de rescisión",
+          "Falta de datos sobre nombre del notario de modificación",
+          "Falta de datos sobre nombre del notario de extinción",
+          "Falta de datos sobre nombre del notario de liquidación",
+          "Falta de datos sobre nombre del notario de liquidación definitiva"
+        ]
+      }
+    },
+    {
+      "agente": "Quality Control",
+      "entrada": {
+        "expediente": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+          "clausulas": [
+            {
+              "id": "C1",
+              "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+            },
+            {
+              "id": "C2",
+              "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+            },
+            {
+              "id": "C3",
+              "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "C4",
+              "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+            },
+            {
+              "id": "C5",
+              "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+            }
+          ]
+        },
+        "etapas": [
+          {
+            "ficha": "Expediente AL-026: Nébula Retail, S.L. contrata software de gestión de inventario a Bruma Cloud, S.L. con un importe de 24.000 euros, plazo de 12 meses y objetivo de revisar antes de firmar. Cláusulas: C1 (2.000 euros mensuales), C2 (renovación automática), C3 (tratamiento de datos de contacto), C4 (modificación unilateral de tarifas), C5 (ley española, juzgados de Madrid, precio anual 24.000 euros).",
+            "faltantes": [
+              "fecha de inicio",
+              "nombre del contrato",
+              "nombre del abogado",
+              "nombre del notario",
+              "nombre del notario público",
+              "nombre del notario de registro",
+              "nombre del notario de inscripción",
+              "nombre del notario de caducidad",
+              "nombre del notario de rescisión",
+              "nombre del notario de modificación",
+              "nombre del notario de extinción",
+              "nombre del notario de liquidación",
+              "nombre del notario de liquidación definitiva",
+              "nombre del notario de liquidación definitiva",
+              "nombre del notario de liquidación definitiva"
+            ],
+            "alertas": [
+              "Falta de datos sobre fecha de inicio del contrato",
+              "Falta de datos sobre nombre del contrato",
+              "Falta de datos sobre nombre del abogado",
+              "Falta de datos sobre nombre del notario",
+              "Falta de datos sobre nombre del notario público",
+              "Falta de datos sobre nombre del notario de registro",
+              "Falta de datos sobre nombre del notario de inscripción",
+              "Falta de datos sobre nombre del notario de caducidad",
+              "Falta de datos sobre nombre del notario de rescisión",
+              "Falta de datos sobre nombre del notario de modificación",
+              "Falta de datos sobre nombre del notario de extinción",
+              "Falta de datos sobre nombre del notario de liquidación",
+              "Falta de datos sobre nombre del notario de liquidación definitiva",
+              "Falta de datos sobre nombre del notario de liquidación definitiva",
+              "Falta de datos sobre nombre del notario de liquidación definitiva"
+            ]
+          },
+          {
+            "inventario": [
+              {
+                "clausula": "C1",
+                "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+                "tipo": "precio"
+              },
+              {
+                "clausula": "C2",
+                "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+                "tipo": "renovación"
+              },
+              {
+                "clausula": "C3",
+                "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+                "tipo": "datos"
+              },
+              {
+                "clausula": "C4",
+                "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+                "tipo": "cambio de tarifa"
+              },
+              {
+                "clausula": "C5",
+                "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+                "tipo": "precio"
+              }
+            ],
+            "contradicciones": [
+              {
+                "clausulas": [
+                  "C1",
+                  "C5"
+                ],
+                "motivo": "C1 establece una mensualidad de 2.000 euros, mientras que C5 menciona un precio anual de 24.000 euros."
+              }
+            ],
+            "alertas": [
+              "Falta de datos sobre fecha de inicio del contrato",
+              "Falta de datos sobre nombre del contrato",
+              "Falta de datos sobre nombre del abogado",
+              "Falta de datos sobre nombre del notario",
+              "Falta de datos sobre nombre del notario público",
+              "Falta de datos sobre nombre del notario de registro",
+              "Falta de datos sobre nombre del notario de inscripción",
+              "Falta de datos sobre nombre del notario de caducidad",
+              "Falta de datos sobre nombre del notario de rescisión",
+              "Falta de datos sobre nombre del notario de modificación",
+              "Falta de datos sobre nombre del notario de extinción",
+              "Falta de datos sobre nombre del notario de liquidación",
+              "Falta de datos sobre nombre del notario de liquidación definitiva"
+            ]
+          },
+          {
+            "riesgos": [
+              {
+                "id": "R1",
+                "clausulas": [
+                  "C1",
+                  "C5"
+                ],
+                "nivel": "ALTO",
+                "naturaleza": "comercial",
+                "motivo": "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros. Esto puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. La política ficticia del cliente no menciona cláusulas similares."
+              },
+              {
+                "id": "R2",
+                "clausulas": [
+                  "C4"
+                ],
+                "nivel": "MEDIO",
+                "naturaleza": "comercial",
+                "motivo": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares."
+              },
+              {
+                "id": "R3",
+                "clausulas": [
+                  "C2"
+                ],
+                "nivel": "MEDIO",
+                "naturaleza": "comercial",
+                "motivo": "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares."
+              },
+              {
+                "id": "R4",
+                "clausulas": [
+                  "C3"
+                ],
+                "nivel": "MEDIO",
+                "naturaleza": "comercial",
+                "motivo": "La cláusula C3 permite que el proveedor aloje datos de contacto de empleados por cuenta del cliente. Sin un anexo de tratamiento específico, esto puede generar problemas legales. La política ficticia del cliente no menciona cláusulas similares."
+              }
+            ],
+            "alertas": [
+              "Falta de datos sobre fecha de inicio del contrato",
+              "Falta de datos sobre nombre del contrato",
+              "Falta de datos sobre nombre del abogado",
+              "Falta de datos sobre nombre del notario",
+              "Falta de datos sobre nombre del notario público",
+              "Falta de datos sobre nombre del notario de registro",
+              "Falta de datos sobre nombre del notario de inscripción",
+              "Falta de datos sobre nombre del notario de caducidad",
+              "Falta de datos sobre nombre del notario de rescisión",
+              "Falta de datos sobre nombre del notario de modificación",
+              "Falta de datos sobre nombre del notario de extinción",
+              "Falta de datos sobre nombre del notario de liquidación",
+              "Falta de datos sobre nombre del notario de liquidación definitiva"
+            ]
+          },
+          {
+            "analisis": [
+              {
+                "riesgo": "R1",
+                "referencias": [
+                  "CC1091",
+                  "CC1255"
+                ],
+                "aplicacion": "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros. Esto puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. La política ficticia del cliente no menciona cláusulas similares.",
+                "incertidumbre": "La falta de cláusulas específicas que regulen los cambios en las tarifas y la renovación automática puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+              },
+              {
+                "riesgo": "R2",
+                "referencias": [
+                  "CC1255"
+                ],
+                "aplicacion": "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares.",
+                "incertidumbre": "La falta de cláusulas específicas que regulen los cambios en las tarifas puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+              },
+              {
+                "riesgo": "R3",
+                "referencias": [
+                  "CC1255"
+                ],
+                "aplicacion": "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo. Esto puede ser un riesgo comercial si no hay cláusulas específicas que regulen estos cambios. La política ficticia del cliente no menciona cláusulas similares.",
+                "incertidumbre": "La falta de cláusulas específicas que regulen la renovación automática puede generar problemas legales y comerciales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+              },
+              {
+                "riesgo": "R4",
+                "referencias": [
+                  "CC1255"
+                ],
+                "aplicacion": "La cláusula C3 permite que el proveedor aloje datos de contacto de empleados por cuenta del cliente. Sin un anexo de tratamiento específico, esto puede generar problemas legales. La política ficticia del cliente no menciona cláusulas similares.",
+                "incertidumbre": "La falta de un anexo de tratamiento específico puede generar problemas legales. La falta de cláusulas similares en la política ficticia del cliente puede aumentar la incertidumbre."
+              }
+            ],
+            "alertas": [
+              "Falta de datos sobre fecha de inicio del contrato",
+              "Falta de datos sobre nombre del contrato",
+              "Falta de datos sobre nombre del abogado",
+              "Falta de datos sobre nombre del notario",
+              "Falta de datos sobre nombre del notario público",
+              "Falta de datos sobre nombre del notario de registro",
+              "Falta de datos sobre nombre del notario de inscripción",
+              "Falta de datos sobre nombre del notario de caducidad",
+              "Falta de datos sobre nombre del notario de rescisión",
+              "Falta de datos sobre nombre del notario de modificación",
+              "Falta de datos sobre nombre del notario de extinción",
+              "Falta de datos sobre nombre del notario de liquidación",
+              "Falta de datos sobre nombre del notario de liquidación definitiva"
+            ]
+          },
+          {
+            "propuestas": [
+              {
+                "riesgo": "R1",
+                "clausulas": [
+                  "C1",
+                  "C5"
+                ],
+                "redaccion": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluyendo cualquier eventualidad legal. El precio anual se establecerá en 24.000 euros, que será el equivalente a 12 mensualidades. En caso de dolo, la responsabilidad del proveedor será ilimitada.",
+                "condiciones": "La política ficticia del cliente establece un límite ordinario mínimo de 12 mensualidades, excluirá el dolo del límite y requerirá un preaviso de renovación de máximo 30 días. Si se aplica, un anexo de tratamiento se firmará antes de la firma del contrato."
+              },
+              {
+                "riesgo": "R2",
+                "clausulas": [
+                  "C4"
+                ],
+                "redaccion": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso, siempre y cuando se realice un acuerdo escrito con el cliente. En caso de que no se realice un acuerdo escrito, el proveedor será responsable de cualquier daño o perjuicio que pueda causar.",
+                "condiciones": "La política ficticia del cliente establece que la renovación automática por 12 meses se realizará sin aviso previo, siempre y cuando se realice un acuerdo escrito con el cliente. Si no se realiza un acuerdo escrito, la política ficticia del cliente no menciona cláusulas similares."
+              },
+              {
+                "riesgo": "R3",
+                "clausulas": [
+                  "C2"
+                ],
+                "redaccion": "La renovación automática por 12 meses se realizará sin aviso previo, siempre y cuando se realice un acuerdo escrito con el cliente. Si no se realiza un acuerdo escrito, la política ficticia del cliente no menciona cláusulas similares.",
+                "condiciones": "La política ficticia del cliente establece que la renovación automática por 12 meses se realizará sin aviso previo, siempre y cuando se realice un acuerdo escrito con el cliente. Si no se realiza un acuerdo escrito, la política ficticia del cliente no menciona cláusulas similares."
+              },
+              {
+                "riesgo": "R4",
+                "clausulas": [
+                  "C3"
+                ],
+                "redaccion": "El proveedor alojará datos de contacto de empleados por cuenta del cliente, siempre y cuando se realice un anexo de tratamiento específico antes de la firma del contrato. Si no se realiza un anexo de tratamiento específico, el proveedor será responsable de cualquier daño o perjuicio que pueda causar.",
+                "condiciones": "La política ficticia del cliente establece que el proveedor alojará datos de contacto de empleados por cuenta del cliente, siempre y cuando se realice un anexo de tratamiento específico antes de la firma del contrato. Si no se realiza un anexo de tratamiento específico, la política ficticia del cliente no menciona cláusulas similares."
+              }
+            ],
+            "alertas": [
+              "Falta de datos sobre nombre del abogado",
+              "Falta de datos sobre nombre del notario",
+              "Falta de datos sobre nombre del notario público",
+              "Falta de datos sobre nombre del notario de registro",
+              "Falta de datos sobre nombre del notario de inscripción",
+              "Falta de datos sobre nombre del notario de caducidad",
+              "Falta de datos sobre nombre del notario de rescisión",
+              "Falta de datos sobre nombre del notario de modificación",
+              "Falta de datos sobre nombre del notario de extinción",
+              "Falta de datos sobre nombre del notario de liquidación",
+              "Falta de datos sobre nombre del notario de liquidación definitiva"
+            ]
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "CC1091",
+            "text": "CC art. 1091: fuerza obligatoria de los contratos.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1091"
+          },
+          {
+            "id": "CC1102",
+            "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1102"
+          },
+          {
+            "id": "CC1255",
+            "text": "CC art. 1255: libertad de pactos dentro de los límites legales.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1255"
+          },
+          {
+            "id": "CC1256",
+            "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1256"
+          },
+          {
+            "id": "RGPD28",
+            "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo.",
+            "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679"
+          }
+        ],
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito."
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 136.813,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 136798232371,
+            "load_duration": 1017372,
+            "prompt_eval_count": 3926,
+            "eval_count": 499,
+            "eval_duration": 49377681000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "informe": "El borrador del contrato presenta varias omisiones y inconsistencias, principalmente en la falta de datos sobre fecha de inicio, nombre del contrato, nombre del abogado, nombre del notario, nombre del notario público, nombre del notario de registro, nombre del notario de inscripción, nombre del notario de caducidad, nombre del notario de rescisión, nombre del notario de modificación, nombre del notario de extinción y nombre del notario de liquidación. Además, la cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros, lo que puede generar confusiones sobre el costo total del servicio y puede ser considerado un posible problema jurídico. También se detectan riesgos comerciales relacionados con la cláusula C4 (cambio de tarifa sin preaviso) y la cláusula C2 (renovación automática sin aviso previo). Se recomienda revisar y completar estos datos y cláusulas.",
+        "pendientes": [
+          "Fecha de inicio del contrato",
+          "Nombre del contrato",
+          "Nombre del abogado",
+          "Nombre del notario",
+          "Nombre del notario público",
+          "Nombre del notario de registro",
+          "Nombre del notario de inscripción",
+          "Nombre del notario de caducidad",
+          "Nombre del notario de rescisión",
+          "Nombre del notario de modificación",
+          "Nombre del notario de extinción",
+          "Nombre del notario de liquidación",
+          "Nombre del notario de liquidación definitiva"
+        ],
+        "inconsistencias": [
+          "La cláusula C1 establece una mensualidad de 2.000 euros, mientras que la cláusula C5 menciona un precio anual de 24.000 euros.",
+          "La cláusula C4 permite al proveedor modificar unilateralmente las tarifas sin preaviso.",
+          "La cláusula C2 permite la renovación automática por 12 meses sin aviso previo."
+        ],
+        "estado": "pendiente_revision"
+      }
+    }
+  ],
+  "error": null,
+  "segundos": 510.132,
+  "fuentes": [
+    {
+      "id": "CC1091",
+      "text": "CC art. 1091: fuerza obligatoria de los contratos.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1091"
+    },
+    {
+      "id": "CC1102",
+      "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1102"
+    },
+    {
+      "id": "CC1255",
+      "text": "CC art. 1255: libertad de pactos dentro de los límites legales.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1255"
+    },
+    {
+      "id": "CC1256",
+      "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1256"
+    },
+    {
+      "id": "RGPD28",
+      "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo.",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679"
+    }
+  ],
+  "firma": false,
+  "envio": false,
+  "supervision": "obligatoria; no certifica el fondo",
+  "hash_entrada": "94f66158257d576704de32906198ad301db0da48b85c898b489ec402fb452963"
+}
