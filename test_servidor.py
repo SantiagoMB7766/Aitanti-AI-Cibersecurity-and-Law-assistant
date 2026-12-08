@@ -1,0 +1,55 @@
+"""Pruebas HTTP reales sin modelo: rutas, origen, tamaño y concurrencia."""
+import http.client
+import json
+import threading
+import unittest
+from unittest.mock import patch
+import servidor as s
+
+class HTTPTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server=s.ThreadingHTTPServer(('127.0.0.1',0),s.Handler)
+        cls.port=cls.server.server_address[1]
+        cls.old_port=s.PORT
+        s.PORT=cls.port
+        cls.thread=threading.Thread(target=cls.server.serve_forever,daemon=True)
+        cls.thread.start()
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown(); cls.server.server_close(); cls.thread.join(); s.PORT=cls.old_port
+    def request(self, method, path, body=None, headers=None):
+        c=http.client.HTTPConnection('127.0.0.1',self.port,timeout=5)
+        try:
+            h={'Origin':f'http://127.0.0.1:{self.port}','Content-Type':'application/json'}
+            h.update(headers or {})
+            c.request(method,path,body=body,headers=h)
+            r=c.getresponse(); return r.status,r.read(),dict(r.getheaders())
+        finally: c.close()
+    def test_root_security_headers(self):
+        status,body,headers=self.request('GET','/')
+        self.assertEqual(status,200); self.assertIn(b'APOLO',body.upper()); self.assertEqual(headers['Cache-Control'],'no-store')
+        self.assertIn("frame-ancestors 'none'",headers['Content-Security-Policy'])
+    def test_no_access_to_files(self):
+        for path in ('/colmena.py','/datos_proyecto.json','/../README.md','/evidencias/traza_reglas_real.json'):
+            self.assertEqual(self.request('GET',path)[0],404)
+    def test_invalid_host(self):
+        self.assertEqual(self.request('GET','/',headers={'Host':'evil.example'})[0],403)
+    def test_invalid_origin(self):
+        self.assertEqual(self.request('POST','/api/run','{}',{'Origin':'https://evil.example'})[0],403)
+    def test_invalid_body(self):
+        for body in ('not json','{}','x'*40001):
+            self.assertEqual(self.request('POST','/api/run',body)[0],400)
+    def test_missing_job(self):
+        self.assertEqual(self.request('GET','/api/run/not-a-job')[0],404)
+    def test_active_job_conflict(self):
+        with s.LOCK: s.JOBS['test-active']={'activo':True}
+        try:
+            self.assertEqual(self.request('POST','/api/run',json.dumps(s.colmena.DATA['CASE']))[0],409)
+        finally:
+            with s.LOCK: s.JOBS.pop('test-active',None)
+    def test_model_unavailable(self):
+        with patch.object(s.colmena,'model_info',side_effect=s.colmena.Unavailable('Prueba controlada')):
+            status,body,_=self.request('GET','/api/status')
+        self.assertEqual(status,200); self.assertFalse(json.loads(body)['disponible'])
+if __name__=='__main__': unittest.main(verbosity=2)

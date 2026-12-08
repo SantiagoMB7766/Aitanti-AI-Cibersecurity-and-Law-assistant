@@ -1,0 +1,37 @@
+{
+  "tipo": "Prueba adicional de contrato HTTP mediante transporte sustituido; NO inferencia",
+  "resultado": "PASS",
+  "llamadas": [
+    {
+      "agente": "Intake",
+      "esquema_correcto": true,
+      "contexto_correcto": true
+    },
+    {
+      "agente": "Contract Analyst",
+      "esquema_correcto": true,
+      "contexto_correcto": true
+    },
+    {
+      "agente": "Risk Analyst",
+      "esquema_correcto": true,
+      "contexto_correcto": true
+    },
+    {
+      "agente": "Legal Research",
+      "esquema_correcto": true,
+      "contexto_correcto": true
+    },
+    {
+      "agente": "Contract Drafting",
+      "esquema_correcto": true,
+      "contexto_correcto": true
+    },
+    {
+      "agente": "Quality Control",
+      "esquema_correcto": true,
+      "contexto_correcto": true
+    }
+  ],
+  "nota": "La función generate real construye seis peticiones; respuesta de modelo controlada. No se exporta la traza como ejecución generativa."
+}

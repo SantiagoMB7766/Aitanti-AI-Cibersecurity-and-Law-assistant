@@ -1,0 +1,74 @@
+{
+  "tipo": "Fixtures de transporte y validación; NO inferencia generativa",
+  "pruebas": [
+    {
+      "prueba": "test_bad_clause_link",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_bad_final_status",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_contradiction_link",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_duplicate",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_fabricated_reference",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_injection",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_literal_evidence",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_missing",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_missing_risk_link",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_model_down",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_persistent_json",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_semantic_limit",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_six",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_size",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_transport_failure",
+      "resultado": "PASS"
+    },
+    {
+      "prueba": "test_wrong_json_retry",
+      "resultado": "PASS"
+    }
+  ],
+  "disponibilidad_real": {
+    "disponible": false,
+    "error": "Ollama no disponible o respuesta de transporte inválida: <urlopen error [Errno 111] Connection refused>"
+  },
+  "nota": "test_semantic_limit PASS significa que se reproduce una limitación conocida, no que la falsedad se detecte."
+}

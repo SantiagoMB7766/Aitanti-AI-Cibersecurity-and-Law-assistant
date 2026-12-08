@@ -1,0 +1,51 @@
+name: APOLO CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: apolo-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: Pruebas de software
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Compilación y pruebas de regresión
+        run: |
+          python -m compileall -q .
+          node test.js > pruebas_ci_reglas.json
+          python test_colmena.py
+          python test_servidor.py
+      - name: Instalar Chromium de pruebas
+        run: |
+          python -m pip install playwright==1.51.0
+          python -m playwright install --with-deps chromium
+      - name: Pruebas de interfaz HTTP directa (sin modelo)
+        run: python browser_test.py
+      - name: Conservar evidencias de CI
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apolo-pruebas-software
+          path: |
+            pruebas_ci_reglas.json
+            pruebas_colmena.json
+            pruebas_interfaz.json
+            evidencias/*.png
+            evidencias/traza_reglas_real.json
+          retention-days: 14

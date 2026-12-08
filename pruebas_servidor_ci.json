@@ -1,0 +1,7 @@
+{
+  "tipo": "Pruebas HTTP reales locales con modelo no disponible simulado solo para el endpoint de estado",
+  "resultado": "PASS",
+  "pruebas": 8,
+  "detalle": ["cabeceras de seguridad", "rutas no publicadas", "Host inválido", "Origin inválido", "cuerpo inválido o excesivo", "expediente inexistente", "ejecución concurrente rechazada", "estado del modelo no disponible"],
+  "nota": "No son inferencias. Se ejecutaron también 8 pruebas JS, 16 Python y 8 de interfaz mediante puente de pruebas. Los workflows remotos aún no han sido ejecutados."
+}

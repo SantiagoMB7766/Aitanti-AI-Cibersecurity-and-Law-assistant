@@ -1,0 +1,15 @@
+APOLO LAW FIRM · COMPROBACIÓN DE ENTREGA
+
+[X] Empresa ficticia española, inspiración pública Arceus, sin afiliación.
+[X] Seis agentes, instrucciones independientes, entradas/salidas JSON, una acción de ejecución.
+[X] Implementación de integración con Ollama y modo de reglas separado.
+[X] Caso ficticio, corpus BOE/EUR-Lex, fuentes y limitaciones.
+[X] Interfaz, trazas, exportación, control humano, gestión de errores.
+[X] 8 pruebas base JS + contradicción, 16 pruebas Python con fixtures, 8 comprobaciones de interfaz con puente HTTP.
+[X] Capturas reales de reglas y fallo de modelo, vídeo de capturas; PPTX/PDF, DOCX/PDF, guiones y documentación.
+[ ] Ejecutar colmena generativa local y guardar JSON real; no está verificada aún.
+[ ] Verificar calidad jurídica de la salida generativa y comparar con referencia de reglas.
+[ ] Medir tiempo, RAM, CPU/GPU y consumo si hay instrumental; no hay mediciones de modelo en este entorno.
+[ ] Cotejar con NHAD_Caso_practico.html (archivo no disponible en la entrega recibida), especialmente fecha, formato y enlaces.
+[ ] Aitana López González incorporada; confirmar integrantes restantes y número de grupo; revisar declaración IA y formato UFV.
+[ ] Ensayar y enviar por el canal oficial del profesor.

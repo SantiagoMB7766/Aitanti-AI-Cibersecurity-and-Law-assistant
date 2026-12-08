@@ -1,0 +1,12 @@
+Asunto: NHAD – Caso práctico final – APOLO LAW FIRM – Grupo [número]
+
+Buenos días, Luismi y Luis María:
+
+Adjuntamos la presentación, la memoria y el prototipo de Apolo Law Firm, junto con la documentación de sus seis agentes, las pruebas realizadas y las instrucciones de ejecución local. La memoria distingue los resultados comprobados de las limitaciones de la aplicación.
+
+Integrantes: Aitana López González (resto por confirmar).
+
+Un saludo,
+Aitana López González
+
+Nota de preparación (no enviar): confirmar destinatarios y plazo con el enunciado original; la guía histórica indicaba lmprieto@ejaso.com con copia a luis.latasa@ufv.es y 9/12/2026 a las 23:59. Confirmar la prueba generativa y adjuntar la traza real antes de enviar si se consigue; no afirmar que se ha ejecutado si no es cierto.
