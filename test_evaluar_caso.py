@@ -20,6 +20,13 @@ class AuditTests(unittest.TestCase):
         trace=copy.deepcopy(TRACE);trace['resultados']=trace['resultados'][:2];trace['traza']=trace['traza'][:2];trace['estado']='interrumpido'
         self.assertEqual(assess(trace)['etapas_validadas'],2)
         self.assertEqual(len(assess(trace)['comprobaciones']),3)
+    def test_raw_not_working_output(self):
+        trace=copy.deepcopy(TRACE)
+        trace['traza'][1]['salida_generada']=copy.deepcopy(trace['resultados'][1])
+        trace['traza'][1]['ajustes_deterministas']=[{'campo':'tipo'}]
+        trace['resultados'][1]['inventario'][0]['tipo']='responsabilidad'
+        self.assertEqual(assess(trace)['comprobaciones'],assess(TRACE)['comprobaciones'])
+        self.assertEqual(assess(trace)['ajustes_deterministas'],1)
     def test_wrong_case(self):
         trace=copy.deepcopy(TRACE);trace['expediente']['id']='OTRO'
         with self.assertRaises(ValueError):assess(trace)

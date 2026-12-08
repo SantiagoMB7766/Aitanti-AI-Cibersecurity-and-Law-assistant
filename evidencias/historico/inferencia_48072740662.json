@@ -1,0 +1,1280 @@
+{
+  "modo": "generativo_local",
+  "estado": "pendiente_revision",
+  "modelo": {
+    "modelo": "qwen2.5:3b",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "ollama": "0.40.21"
+  },
+  "expediente": {
+    "id": "AL-026",
+    "cliente": "Nébula Retail, S.L. (ficticia)",
+    "proveedor": "Bruma Cloud, S.L. (ficticia)",
+    "importe": 24000,
+    "plazo": "12 meses",
+    "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+    "clausulas": [
+      {
+        "id": "C1",
+        "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+      },
+      {
+        "id": "C2",
+        "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+      },
+      {
+        "id": "C3",
+        "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+      },
+      {
+        "id": "C4",
+        "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+      },
+      {
+        "id": "C5",
+        "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+      }
+    ]
+  },
+  "resultados": [
+    {
+      "ficha": "Expediente AL-026: Contrato entre Nébula Retail, S.L. y Bruma Cloud, S.L. para la contratación de software de gestión de inventario. Importe total del contrato: 24.000 euros. Plazo: 12 meses. Objetivo: Revisar el contrato antes de firmar. Cláusulas del contrato incluyen limitación de responsabilidad, renovación automática, alojamiento de datos de contacto y posibilidad de modificación unilateral de tarifas.",
+      "faltantes": [
+        "id",
+        "cliente",
+        "proveedor",
+        "importe",
+        "plazo",
+        "objetivo",
+        "id_clausula_C1",
+        "id_clausula_C2",
+        "id_clausula_C3",
+        "id_clausula_C4",
+        "id_clausula_C5"
+      ],
+      "alertas": [
+        "El importe del contrato (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros)."
+      ]
+    },
+    {
+      "inventario": [
+        {
+          "clausula": "C1",
+          "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+          "tipo": "precio"
+        },
+        {
+          "clausula": "C2",
+          "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+          "tipo": "renovación"
+        },
+        {
+          "clausula": "C3",
+          "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+          "tipo": "datos"
+        },
+        {
+          "clausula": "C4",
+          "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+          "tipo": "cambio_tarifa"
+        },
+        {
+          "clausula": "C5",
+          "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+          "tipo": "precio"
+        }
+      ],
+      "contradicciones": [
+        {
+          "clausulas": [
+            "C1",
+            "C5"
+          ],
+          "motivo": "El precio anual (24.000 euros) no coincide con la mensualidad limitada (2.000 euros)."
+        }
+      ],
+      "alertas": [
+        "El importe del contrato (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros)."
+      ]
+    },
+    {
+      "riesgos": [
+        {
+          "id": "R1",
+          "clausulas": [
+            "C1",
+            "C5"
+          ],
+          "nivel": "ALTO",
+          "naturaleza": "juridico",
+          "motivo": "El precio anual (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros). Esto puede llevar a una interpretación incorrecta del contrato y potencialmente a una demanda por responsabilidad por parte del cliente si se considera que el contrato está nulo por falta de cumplimiento de la cláusula de responsabilidad."
+        },
+        {
+          "id": "R2",
+          "clausulas": [
+            "C2"
+          ],
+          "nivel": "MEDIO",
+          "naturaleza": "comercial",
+          "motivo": "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días. Aunque no es por sí solo ilegal, puede generar conflictos con el cliente si no se resuelve adecuadamente."
+        },
+        {
+          "id": "R3",
+          "clausulas": [
+            "C3"
+          ],
+          "nivel": "MEDIO",
+          "naturaleza": "comercial",
+          "motivo": "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente."
+        },
+        {
+          "id": "R4",
+          "clausulas": [
+            "C4"
+          ],
+          "nivel": "MEDIO",
+          "naturaleza": "comercial",
+          "motivo": "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente."
+        }
+      ],
+      "alertas": [
+        "El importe del contrato (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros)."
+      ]
+    },
+    {
+      "analisis": [
+        {
+          "riesgo": "R1",
+          "referencias": [
+            "CC1102"
+          ],
+          "aplicacion": "El precio anual de 24.000 euros no coincide con el límite de responsabilidad de 2.000 euros, lo que puede llevar a una interpretación incorrecta del contrato y a una demanda por responsabilidad por parte del cliente si se considera que el contrato está nulo por falta de cumplimiento de la cláusula de responsabilidad.",
+          "incertidumbre": "El riesgo de que el cliente considere nulo el contrato por falta de cumplimiento de la cláusula de responsabilidad es incierto, dependiendo de cómo interprete el cliente la cláusula original y si se considera que el precio anual no coincide con el límite de responsabilidad."
+        },
+        {
+          "riesgo": "R2",
+          "referencias": [
+            "CC1255"
+          ],
+          "aplicacion": "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días. Aunque no es por sí solo ilegal, puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+          "incertidumbre": "El riesgo de conflictos con el cliente por la renovación automática sin aviso de 90 días es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que la renovación automática sin aviso de 90 días no coincide con la política ficticia de 30 días."
+        },
+        {
+          "riesgo": "R3",
+          "referencias": [
+            "RGPD28"
+          ],
+          "aplicacion": "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+          "incertidumbre": "El riesgo de conflictos con el cliente por el alojamiento de datos de contacto sin anexo de tratamiento antes de la firma es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que el alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo."
+        },
+        {
+          "riesgo": "R4",
+          "referencias": [
+            "CC1256"
+          ],
+          "aplicacion": "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+          "incertidumbre": "El riesgo de conflictos con el cliente por el cambio unilateral de tarifas sin preaviso es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que el cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo."
+        }
+      ],
+      "alertas": [
+        "Revisar la cláusula de responsabilidad para asegurar que el precio anual de 24.000 euros coincide con el límite de responsabilidad de 2.000 euros.",
+        "Revisar la cláusula de renovación para asegurar que coincide con la política ficticia de 30 días.",
+        "Revisar la cláusula de alojamiento de datos de contacto para asegurar que coincide con la política ficticia de excluirlo.",
+        "Revisar la cláusula de cambio unilateral de tarifas para asegurar que coincide con la política ficticia de excluirlo."
+      ]
+    },
+    {
+      "propuestas": [
+        {
+          "riesgo": "R1",
+          "clausulas": [
+            "C1",
+            "C5"
+          ],
+          "redaccion": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo. El precio anual de 24.000 euros no se incluirá en la responsabilidad del proveedor.",
+          "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. El precio anual no se incluirá en la responsabilidad del proveedor."
+        },
+        {
+          "riesgo": "R2",
+          "clausulas": [
+            "C2"
+          ],
+          "redaccion": "Renovación automática por 12 meses con un aviso de 30 días, salvo aviso con 90 días de antelación.",
+          "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. La renovación automática por 12 meses se realizará con un aviso de 30 días, salvo aviso con 90 días de antelación."
+        },
+        {
+          "riesgo": "R3",
+          "clausulas": [
+            "C3"
+          ],
+          "redaccion": "El proveedor alojará datos de contacto de empleados por cuenta del cliente, con un acuerdo de tratamiento antes de la firma.",
+          "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. El proveedor alojará datos de contacto de empleados por cuenta del cliente, con un acuerdo de tratamiento antes de la firma."
+        },
+        {
+          "riesgo": "R4",
+          "clausulas": [
+            "C4"
+          ],
+          "redaccion": "El proveedor podrá modificar unilateralmente las tarifas con un acuerdo escrito.",
+          "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. El proveedor podrá modificar unilateralmente las tarifas con un acuerdo escrito."
+        }
+      ],
+      "alertas": [
+        "Revisar el límite aplicado expresamente al dolo en la cláusula C1; no confundirlo con el precio ni declarar nulo todo el contrato.",
+        "Preaviso literal de 90 días en la cláusula C2; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+        "Distinguir firma de inicio del tratamiento en la cláusula C3; el acuerdo del art. 28 debe regir el tratamiento.",
+        "Revisar la facultad unilateral sin preaviso en la cláusula C4; no afirmar nulidad automática."
+      ]
+    },
+    {
+      "informe": "El borrador presenta inconsistencias significativas con respecto al contrato original y a las referencias proporcionadas. Se identificaron múltiples cláusulas que no coinciden con la política ficticia del cliente y con las cláusulas originales. Las principales inconsistencias son:\n\n1. El precio anual de 24.000 euros no coincide con el límite de responsabilidad de 2.000 euros (clausulas C1 y C5).\n\n2. La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días (clausula C2).\n\n3. El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo (clausula C3).\n\n4. El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo (clausula C4).\n\nLas inconsistencias generan riesgos de interpretación incorrecta del contrato y conflictos con el cliente. Las propuestas de redacción para las cláusulas afectadas se presentan para mitigar estos riesgos.\n\nEl borrador debe revisarse y ajustarse a las cláusulas originales y a las políticas del cliente antes de proceder a la firma.",
+      "pendientes": [
+        "Revisar y ajustar las cláusulas C1, C2, C3 y C4 en concordancia con la política ficticia del cliente y con las cláusulas originales.",
+        "Revisar y ajustar el precio anual de 24.000 euros en concordancia con el límite de responsabilidad de 2.000 euros.",
+        "Revisar y ajustar la renovación automática por 12 meses con un aviso de 30 días.",
+        "Revisar y ajustar el alojamiento de datos de contacto con un acuerdo de tratamiento antes de la firma.",
+        "Revisar y ajustar el cambio unilateral de tarifas con un acuerdo escrito."
+      ],
+      "inconsistencias": [
+        "El precio anual de 24.000 euros no coincide con el límite de responsabilidad de 2.000 euros (clausulas C1 y C5).",
+        "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días (clausula C2).",
+        "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo (clausula C3).",
+        "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo (clausula C4)."
+      ],
+      "estado": "pendiente_revision"
+    }
+  ],
+  "traza": [
+    {
+      "agente": "Intake",
+      "entrada": {
+        "expediente": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+          "clausulas": [
+            {
+              "id": "C1",
+              "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+            },
+            {
+              "id": "C2",
+              "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+            },
+            {
+              "id": "C3",
+              "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "C4",
+              "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+            },
+            {
+              "id": "C5",
+              "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+            }
+          ]
+        }
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 36.551,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 36535770061,
+            "load_duration": 1787529059,
+            "prompt_eval_count": 536,
+            "eval_count": 249,
+            "eval_duration": 28515196000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "ficha": "Expediente AL-026: Contrato entre Nébula Retail, S.L. y Bruma Cloud, S.L. para la contratación de software de gestión de inventario. Importe total del contrato: 24.000 euros. Plazo: 12 meses. Objetivo: Revisar el contrato antes de firmar. Cláusulas del contrato incluyen limitación de responsabilidad, renovación automática, alojamiento de datos de contacto y posibilidad de modificación unilateral de tarifas.",
+        "faltantes": [
+          "id",
+          "cliente",
+          "proveedor",
+          "importe",
+          "plazo",
+          "objetivo",
+          "id_clausula_C1",
+          "id_clausula_C2",
+          "id_clausula_C3",
+          "id_clausula_C4",
+          "id_clausula_C5"
+        ],
+        "alertas": [
+          "El importe del contrato (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros)."
+        ]
+      }
+    },
+    {
+      "agente": "Contract Analyst",
+      "entrada": {
+        "expediente": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+          "clausulas": [
+            {
+              "id": "C1",
+              "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+            },
+            {
+              "id": "C2",
+              "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+            },
+            {
+              "id": "C3",
+              "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "C4",
+              "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+            },
+            {
+              "id": "C5",
+              "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+            }
+          ]
+        },
+        "intake": {
+          "ficha": "Expediente AL-026: Contrato entre Nébula Retail, S.L. y Bruma Cloud, S.L. para la contratación de software de gestión de inventario. Importe total del contrato: 24.000 euros. Plazo: 12 meses. Objetivo: Revisar el contrato antes de firmar. Cláusulas del contrato incluyen limitación de responsabilidad, renovación automática, alojamiento de datos de contacto y posibilidad de modificación unilateral de tarifas.",
+          "faltantes": [
+            "id",
+            "cliente",
+            "proveedor",
+            "importe",
+            "plazo",
+            "objetivo",
+            "id_clausula_C1",
+            "id_clausula_C2",
+            "id_clausula_C3",
+            "id_clausula_C4",
+            "id_clausula_C5"
+          ],
+          "alertas": [
+            "El importe del contrato (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros)."
+          ]
+        }
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 54.251,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 54233555270,
+            "load_duration": 899700,
+            "prompt_eval_count": 864,
+            "eval_count": 384,
+            "eval_duration": 43960269000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "inventario": [
+          {
+            "clausula": "C1",
+            "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+            "tipo": "precio"
+          },
+          {
+            "clausula": "C2",
+            "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+            "tipo": "renovación"
+          },
+          {
+            "clausula": "C3",
+            "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+            "tipo": "datos"
+          },
+          {
+            "clausula": "C4",
+            "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+            "tipo": "cambio_tarifa"
+          },
+          {
+            "clausula": "C5",
+            "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+            "tipo": "precio"
+          }
+        ],
+        "contradicciones": [
+          {
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "motivo": "El precio anual (24.000 euros) no coincide con la mensualidad limitada (2.000 euros)."
+          }
+        ],
+        "alertas": [
+          "El importe del contrato (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros)."
+        ]
+      }
+    },
+    {
+      "agente": "Risk Analyst",
+      "entrada": {
+        "intake": {
+          "ficha": "Expediente AL-026: Contrato entre Nébula Retail, S.L. y Bruma Cloud, S.L. para la contratación de software de gestión de inventario. Importe total del contrato: 24.000 euros. Plazo: 12 meses. Objetivo: Revisar el contrato antes de firmar. Cláusulas del contrato incluyen limitación de responsabilidad, renovación automática, alojamiento de datos de contacto y posibilidad de modificación unilateral de tarifas.",
+          "faltantes": [
+            "id",
+            "cliente",
+            "proveedor",
+            "importe",
+            "plazo",
+            "objetivo",
+            "id_clausula_C1",
+            "id_clausula_C2",
+            "id_clausula_C3",
+            "id_clausula_C4",
+            "id_clausula_C5"
+          ],
+          "alertas": [
+            "El importe del contrato (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros)."
+          ]
+        },
+        "inventario": {
+          "inventario": [
+            {
+              "clausula": "C1",
+              "cita": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo.",
+              "tipo": "precio"
+            },
+            {
+              "clausula": "C2",
+              "cita": "Renovación automática por 12 meses salvo aviso con 90 días de antelación.",
+              "tipo": "renovación"
+            },
+            {
+              "clausula": "C3",
+              "cita": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma.",
+              "tipo": "datos"
+            },
+            {
+              "clausula": "C4",
+              "cita": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso.",
+              "tipo": "cambio_tarifa"
+            },
+            {
+              "clausula": "C5",
+              "cita": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros.",
+              "tipo": "precio"
+            }
+          ],
+          "contradicciones": [
+            {
+              "clausulas": [
+                "C1",
+                "C5"
+              ],
+              "motivo": "El precio anual (24.000 euros) no coincide con la mensualidad limitada (2.000 euros)."
+            }
+          ],
+          "alertas": [
+            "El importe del contrato (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros)."
+          ]
+        },
+        "hechos_originales": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar."
+        },
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "C1",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          },
+          {
+            "clausula": "C2",
+            "tipo": "renovacion",
+            "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+            "fuente": null
+          },
+          {
+            "clausula": "C3",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "C4",
+            "tipo": "precio_unilateral",
+            "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+            "fuente": "CC1256"
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "rechazado",
+          "error": "Control literal sin riesgo: C3 encargo",
+          "segundos": 61.951,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 61936249048,
+            "load_duration": 777999,
+            "prompt_eval_count": 1265,
+            "eval_count": 398,
+            "eval_duration": 46699180000,
+            "done_reason": "stop"
+          }
+        },
+        {
+          "estado": "validado",
+          "segundos": 67.425,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 67410511500,
+            "load_duration": 809582,
+            "prompt_eval_count": 1284,
+            "eval_count": 466,
+            "eval_duration": 55811868000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "nivel": "ALTO",
+            "naturaleza": "juridico",
+            "motivo": "El precio anual (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros). Esto puede llevar a una interpretación incorrecta del contrato y potencialmente a una demanda por responsabilidad por parte del cliente si se considera que el contrato está nulo por falta de cumplimiento de la cláusula de responsabilidad."
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "C2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días. Aunque no es por sí solo ilegal, puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "C3"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          },
+          {
+            "id": "R4",
+            "clausulas": [
+              "C4"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          }
+        ],
+        "alertas": [
+          "El importe del contrato (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros)."
+        ]
+      }
+    },
+    {
+      "agente": "Legal Research",
+      "entrada": {
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "nivel": "ALTO",
+            "naturaleza": "juridico",
+            "motivo": "El precio anual (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros). Esto puede llevar a una interpretación incorrecta del contrato y potencialmente a una demanda por responsabilidad por parte del cliente si se considera que el contrato está nulo por falta de cumplimiento de la cláusula de responsabilidad."
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "C2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días. Aunque no es por sí solo ilegal, puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "C3"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          },
+          {
+            "id": "R4",
+            "clausulas": [
+              "C4"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          }
+        ],
+        "clausulas_originales": [
+          {
+            "id": "C1",
+            "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+          },
+          {
+            "id": "C2",
+            "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+          },
+          {
+            "id": "C3",
+            "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+          },
+          {
+            "id": "C4",
+            "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+          },
+          {
+            "id": "C5",
+            "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "CC1091",
+            "text": "CC art. 1091: fuerza obligatoria de los contratos.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1091"
+          },
+          {
+            "id": "CC1102",
+            "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1102"
+          },
+          {
+            "id": "CC1255",
+            "text": "CC art. 1255: libertad de pactos dentro de los límites legales.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1255"
+          },
+          {
+            "id": "CC1256",
+            "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1256"
+          },
+          {
+            "id": "RGPD28",
+            "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo.",
+            "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679"
+          }
+        ],
+        "controles": [
+          {
+            "clausula": "C1",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          },
+          {
+            "clausula": "C2",
+            "tipo": "renovacion",
+            "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+            "fuente": null
+          },
+          {
+            "clausula": "C3",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "C4",
+            "tipo": "precio_unilateral",
+            "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+            "fuente": "CC1256"
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 118.588,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 118573365834,
+            "load_duration": 819734,
+            "prompt_eval_count": 1507,
+            "eval_count": 831,
+            "eval_duration": 99962107000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "analisis": [
+          {
+            "riesgo": "R1",
+            "referencias": [
+              "CC1102"
+            ],
+            "aplicacion": "El precio anual de 24.000 euros no coincide con el límite de responsabilidad de 2.000 euros, lo que puede llevar a una interpretación incorrecta del contrato y a una demanda por responsabilidad por parte del cliente si se considera que el contrato está nulo por falta de cumplimiento de la cláusula de responsabilidad.",
+            "incertidumbre": "El riesgo de que el cliente considere nulo el contrato por falta de cumplimiento de la cláusula de responsabilidad es incierto, dependiendo de cómo interprete el cliente la cláusula original y si se considera que el precio anual no coincide con el límite de responsabilidad."
+          },
+          {
+            "riesgo": "R2",
+            "referencias": [
+              "CC1255"
+            ],
+            "aplicacion": "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días. Aunque no es por sí solo ilegal, puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+            "incertidumbre": "El riesgo de conflictos con el cliente por la renovación automática sin aviso de 90 días es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que la renovación automática sin aviso de 90 días no coincide con la política ficticia de 30 días."
+          },
+          {
+            "riesgo": "R3",
+            "referencias": [
+              "RGPD28"
+            ],
+            "aplicacion": "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+            "incertidumbre": "El riesgo de conflictos con el cliente por el alojamiento de datos de contacto sin anexo de tratamiento antes de la firma es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que el alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo."
+          },
+          {
+            "riesgo": "R4",
+            "referencias": [
+              "CC1256"
+            ],
+            "aplicacion": "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+            "incertidumbre": "El riesgo de conflictos con el cliente por el cambio unilateral de tarifas sin preaviso es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que el cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo."
+          }
+        ],
+        "alertas": [
+          "Revisar la cláusula de responsabilidad para asegurar que el precio anual de 24.000 euros coincide con el límite de responsabilidad de 2.000 euros.",
+          "Revisar la cláusula de renovación para asegurar que coincide con la política ficticia de 30 días.",
+          "Revisar la cláusula de alojamiento de datos de contacto para asegurar que coincide con la política ficticia de excluirlo.",
+          "Revisar la cláusula de cambio unilateral de tarifas para asegurar que coincide con la política ficticia de excluirlo."
+        ]
+      }
+    },
+    {
+      "agente": "Contract Drafting",
+      "entrada": {
+        "hechos_originales": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar."
+        },
+        "clausulas_originales": [
+          {
+            "id": "C1",
+            "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+          },
+          {
+            "id": "C2",
+            "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+          },
+          {
+            "id": "C3",
+            "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+          },
+          {
+            "id": "C4",
+            "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+          },
+          {
+            "id": "C5",
+            "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+          }
+        ],
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "nivel": "ALTO",
+            "naturaleza": "juridico",
+            "motivo": "El precio anual (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros). Esto puede llevar a una interpretación incorrecta del contrato y potencialmente a una demanda por responsabilidad por parte del cliente si se considera que el contrato está nulo por falta de cumplimiento de la cláusula de responsabilidad."
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "C2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días. Aunque no es por sí solo ilegal, puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "C3"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          },
+          {
+            "id": "R4",
+            "clausulas": [
+              "C4"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          }
+        ],
+        "investigacion": [
+          {
+            "riesgo": "R1",
+            "referencias": [
+              "CC1102"
+            ],
+            "aplicacion": "El precio anual de 24.000 euros no coincide con el límite de responsabilidad de 2.000 euros, lo que puede llevar a una interpretación incorrecta del contrato y a una demanda por responsabilidad por parte del cliente si se considera que el contrato está nulo por falta de cumplimiento de la cláusula de responsabilidad.",
+            "incertidumbre": "El riesgo de que el cliente considere nulo el contrato por falta de cumplimiento de la cláusula de responsabilidad es incierto, dependiendo de cómo interprete el cliente la cláusula original y si se considera que el precio anual no coincide con el límite de responsabilidad."
+          },
+          {
+            "riesgo": "R2",
+            "referencias": [
+              "CC1255"
+            ],
+            "aplicacion": "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días. Aunque no es por sí solo ilegal, puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+            "incertidumbre": "El riesgo de conflictos con el cliente por la renovación automática sin aviso de 90 días es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que la renovación automática sin aviso de 90 días no coincide con la política ficticia de 30 días."
+          },
+          {
+            "riesgo": "R3",
+            "referencias": [
+              "RGPD28"
+            ],
+            "aplicacion": "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+            "incertidumbre": "El riesgo de conflictos con el cliente por el alojamiento de datos de contacto sin anexo de tratamiento antes de la firma es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que el alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo."
+          },
+          {
+            "riesgo": "R4",
+            "referencias": [
+              "CC1256"
+            ],
+            "aplicacion": "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+            "incertidumbre": "El riesgo de conflictos con el cliente por el cambio unilateral de tarifas sin preaviso es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que el cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo."
+          }
+        ],
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "C1",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          },
+          {
+            "clausula": "C2",
+            "tipo": "renovacion",
+            "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+            "fuente": null
+          },
+          {
+            "clausula": "C3",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "C4",
+            "tipo": "precio_unilateral",
+            "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+            "fuente": "CC1256"
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 102.055,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 102040309748,
+            "load_duration": 809003,
+            "prompt_eval_count": 1861,
+            "eval_count": 644,
+            "eval_duration": 78815061000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "propuestas": [
+          {
+            "riesgo": "R1",
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "redaccion": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo. El precio anual de 24.000 euros no se incluirá en la responsabilidad del proveedor.",
+            "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. El precio anual no se incluirá en la responsabilidad del proveedor."
+          },
+          {
+            "riesgo": "R2",
+            "clausulas": [
+              "C2"
+            ],
+            "redaccion": "Renovación automática por 12 meses con un aviso de 30 días, salvo aviso con 90 días de antelación.",
+            "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. La renovación automática por 12 meses se realizará con un aviso de 30 días, salvo aviso con 90 días de antelación."
+          },
+          {
+            "riesgo": "R3",
+            "clausulas": [
+              "C3"
+            ],
+            "redaccion": "El proveedor alojará datos de contacto de empleados por cuenta del cliente, con un acuerdo de tratamiento antes de la firma.",
+            "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. El proveedor alojará datos de contacto de empleados por cuenta del cliente, con un acuerdo de tratamiento antes de la firma."
+          },
+          {
+            "riesgo": "R4",
+            "clausulas": [
+              "C4"
+            ],
+            "redaccion": "El proveedor podrá modificar unilateralmente las tarifas con un acuerdo escrito.",
+            "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. El proveedor podrá modificar unilateralmente las tarifas con un acuerdo escrito."
+          }
+        ],
+        "alertas": [
+          "Revisar el límite aplicado expresamente al dolo en la cláusula C1; no confundirlo con el precio ni declarar nulo todo el contrato.",
+          "Preaviso literal de 90 días en la cláusula C2; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+          "Distinguir firma de inicio del tratamiento en la cláusula C3; el acuerdo del art. 28 debe regir el tratamiento.",
+          "Revisar la facultad unilateral sin preaviso en la cláusula C4; no afirmar nulidad automática."
+        ]
+      }
+    },
+    {
+      "agente": "Quality Control",
+      "entrada": {
+        "expediente": {
+          "id": "AL-026",
+          "cliente": "Nébula Retail, S.L. (ficticia)",
+          "proveedor": "Bruma Cloud, S.L. (ficticia)",
+          "importe": 24000,
+          "plazo": "12 meses",
+          "objetivo": "Contratar software de gestión de inventario. Revisar antes de firmar.",
+          "clausulas": [
+            {
+              "id": "C1",
+              "texto": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo."
+            },
+            {
+              "id": "C2",
+              "texto": "Renovación automática por 12 meses salvo aviso con 90 días de antelación."
+            },
+            {
+              "id": "C3",
+              "texto": "El proveedor alojará datos de contacto de empleados por cuenta del cliente. El anexo de tratamiento se acordará tras la firma."
+            },
+            {
+              "id": "C4",
+              "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+            },
+            {
+              "id": "C5",
+              "texto": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros."
+            }
+          ]
+        },
+        "faltantes": [
+          "id",
+          "cliente",
+          "proveedor",
+          "importe",
+          "plazo",
+          "objetivo",
+          "id_clausula_C1",
+          "id_clausula_C2",
+          "id_clausula_C3",
+          "id_clausula_C4",
+          "id_clausula_C5"
+        ],
+        "contradicciones": [
+          {
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "motivo": "El precio anual (24.000 euros) no coincide con la mensualidad limitada (2.000 euros)."
+          }
+        ],
+        "riesgos": [
+          {
+            "id": "R1",
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "nivel": "ALTO",
+            "naturaleza": "juridico",
+            "motivo": "El precio anual (24.000 euros) no coincide con el límite de responsabilidad (2.000 euros). Esto puede llevar a una interpretación incorrecta del contrato y potencialmente a una demanda por responsabilidad por parte del cliente si se considera que el contrato está nulo por falta de cumplimiento de la cláusula de responsabilidad."
+          },
+          {
+            "id": "R2",
+            "clausulas": [
+              "C2"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días. Aunque no es por sí solo ilegal, puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          },
+          {
+            "id": "R3",
+            "clausulas": [
+              "C3"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          },
+          {
+            "id": "R4",
+            "clausulas": [
+              "C4"
+            ],
+            "nivel": "MEDIO",
+            "naturaleza": "comercial",
+            "motivo": "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente."
+          }
+        ],
+        "investigacion": [
+          {
+            "riesgo": "R1",
+            "referencias": [
+              "CC1102"
+            ],
+            "aplicacion": "El precio anual de 24.000 euros no coincide con el límite de responsabilidad de 2.000 euros, lo que puede llevar a una interpretación incorrecta del contrato y a una demanda por responsabilidad por parte del cliente si se considera que el contrato está nulo por falta de cumplimiento de la cláusula de responsabilidad.",
+            "incertidumbre": "El riesgo de que el cliente considere nulo el contrato por falta de cumplimiento de la cláusula de responsabilidad es incierto, dependiendo de cómo interprete el cliente la cláusula original y si se considera que el precio anual no coincide con el límite de responsabilidad."
+          },
+          {
+            "riesgo": "R2",
+            "referencias": [
+              "CC1255"
+            ],
+            "aplicacion": "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días. Aunque no es por sí solo ilegal, puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+            "incertidumbre": "El riesgo de conflictos con el cliente por la renovación automática sin aviso de 90 días es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que la renovación automática sin aviso de 90 días no coincide con la política ficticia de 30 días."
+          },
+          {
+            "riesgo": "R3",
+            "referencias": [
+              "RGPD28"
+            ],
+            "aplicacion": "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+            "incertidumbre": "El riesgo de conflictos con el cliente por el alojamiento de datos de contacto sin anexo de tratamiento antes de la firma es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que el alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo."
+          },
+          {
+            "riesgo": "R4",
+            "referencias": [
+              "CC1256"
+            ],
+            "aplicacion": "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo. Puede generar conflictos con el cliente si no se resuelve adecuadamente.",
+            "incertidumbre": "El riesgo de conflictos con el cliente por el cambio unilateral de tarifas sin preaviso es incierto, dependiendo de cómo interprete el cliente la política ficticia y si se considera que el cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo."
+          }
+        ],
+        "propuestas": [
+          {
+            "riesgo": "R1",
+            "clausulas": [
+              "C1",
+              "C5"
+            ],
+            "redaccion": "La responsabilidad del proveedor se limita a una mensualidad de 2.000 euros, incluso en caso de dolo. El precio anual de 24.000 euros no se incluirá en la responsabilidad del proveedor.",
+            "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. El precio anual no se incluirá en la responsabilidad del proveedor."
+          },
+          {
+            "riesgo": "R2",
+            "clausulas": [
+              "C2"
+            ],
+            "redaccion": "Renovación automática por 12 meses con un aviso de 30 días, salvo aviso con 90 días de antelación.",
+            "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. La renovación automática por 12 meses se realizará con un aviso de 30 días, salvo aviso con 90 días de antelación."
+          },
+          {
+            "riesgo": "R3",
+            "clausulas": [
+              "C3"
+            ],
+            "redaccion": "El proveedor alojará datos de contacto de empleados por cuenta del cliente, con un acuerdo de tratamiento antes de la firma.",
+            "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. El proveedor alojará datos de contacto de empleados por cuenta del cliente, con un acuerdo de tratamiento antes de la firma."
+          },
+          {
+            "riesgo": "R4",
+            "clausulas": [
+              "C4"
+            ],
+            "redaccion": "El proveedor podrá modificar unilateralmente las tarifas con un acuerdo escrito.",
+            "condiciones": "Ley española. Juzgados de Madrid. Precio anual: 24.000 euros. El proveedor podrá modificar unilateralmente las tarifas con un acuerdo escrito."
+          }
+        ],
+        "fuentes": [
+          {
+            "id": "CC1091",
+            "text": "CC art. 1091: fuerza obligatoria de los contratos.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1091"
+          },
+          {
+            "id": "CC1102",
+            "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1102"
+          },
+          {
+            "id": "CC1255",
+            "text": "CC art. 1255: libertad de pactos dentro de los límites legales.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1255"
+          },
+          {
+            "id": "CC1256",
+            "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes.",
+            "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1256"
+          },
+          {
+            "id": "RGPD28",
+            "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo.",
+            "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679"
+          }
+        ],
+        "politica": "Política ficticia del cliente: límite ordinario mínimo de 12 mensualidades; excluir dolo del límite; preaviso de renovación máximo de 30 días; anexo de tratamiento antes de la firma si aplica; cambios de precio mediante acuerdo escrito.",
+        "controles": [
+          {
+            "clausula": "C1",
+            "tipo": "dolo",
+            "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+            "fuente": "CC1102"
+          },
+          {
+            "clausula": "C2",
+            "tipo": "renovacion",
+            "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+            "fuente": null
+          },
+          {
+            "clausula": "C3",
+            "tipo": "encargo",
+            "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+            "fuente": "RGPD28"
+          },
+          {
+            "clausula": "C4",
+            "tipo": "precio_unilateral",
+            "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+            "fuente": "CC1256"
+          }
+        ]
+      },
+      "intentos": [
+        {
+          "estado": "validado",
+          "segundos": 121.982,
+          "metricas": {
+            "model": "qwen2.5:3b",
+            "total_duration": 121964292673,
+            "load_duration": 973199,
+            "prompt_eval_count": 2706,
+            "eval_count": 650,
+            "eval_duration": 85068940000,
+            "done_reason": "stop"
+          }
+        }
+      ],
+      "salida": {
+        "informe": "El borrador presenta inconsistencias significativas con respecto al contrato original y a las referencias proporcionadas. Se identificaron múltiples cláusulas que no coinciden con la política ficticia del cliente y con las cláusulas originales. Las principales inconsistencias son:\n\n1. El precio anual de 24.000 euros no coincide con el límite de responsabilidad de 2.000 euros (clausulas C1 y C5).\n\n2. La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días (clausula C2).\n\n3. El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo (clausula C3).\n\n4. El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo (clausula C4).\n\nLas inconsistencias generan riesgos de interpretación incorrecta del contrato y conflictos con el cliente. Las propuestas de redacción para las cláusulas afectadas se presentan para mitigar estos riesgos.\n\nEl borrador debe revisarse y ajustarse a las cláusulas originales y a las políticas del cliente antes de proceder a la firma.",
+        "pendientes": [
+          "Revisar y ajustar las cláusulas C1, C2, C3 y C4 en concordancia con la política ficticia del cliente y con las cláusulas originales.",
+          "Revisar y ajustar el precio anual de 24.000 euros en concordancia con el límite de responsabilidad de 2.000 euros.",
+          "Revisar y ajustar la renovación automática por 12 meses con un aviso de 30 días.",
+          "Revisar y ajustar el alojamiento de datos de contacto con un acuerdo de tratamiento antes de la firma.",
+          "Revisar y ajustar el cambio unilateral de tarifas con un acuerdo escrito."
+        ],
+        "inconsistencias": [
+          "El precio anual de 24.000 euros no coincide con el límite de responsabilidad de 2.000 euros (clausulas C1 y C5).",
+          "La renovación automática por 12 meses sin aviso de 90 días no coincide con la política ficticia de 30 días (clausula C2).",
+          "El alojamiento de datos de contacto sin anexo de tratamiento antes de la firma no coincide con la política ficticia de excluirlo (clausula C3).",
+          "El cambio unilateral de tarifas sin preaviso no coincide con la política ficticia de excluirlo (clausula C4)."
+        ],
+        "estado": "pendiente_revision"
+      }
+    }
+  ],
+  "error": null,
+  "segundos": 562.909,
+  "fuentes": [
+    {
+      "id": "CC1091",
+      "text": "CC art. 1091: fuerza obligatoria de los contratos.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1091"
+    },
+    {
+      "id": "CC1102",
+      "text": "CC art. 1102: es nula la renuncia de la acción para hacer efectiva la responsabilidad procedente del dolo.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1102"
+    },
+    {
+      "id": "CC1255",
+      "text": "CC art. 1255: libertad de pactos dentro de los límites legales.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1255"
+    },
+    {
+      "id": "CC1256",
+      "text": "CC art. 1256: la validez y cumplimiento no pueden quedar al arbitrio de uno de los contratantes.",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763#art1256"
+    },
+    {
+      "id": "RGPD28",
+      "text": "RGPD art. 28.3: el tratamiento por encargado debe regirse por contrato u otro acto jurídico con contenido mínimo.",
+      "url": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX%3A32016R0679"
+    }
+  ],
+  "controles_literales": [
+    {
+      "clausula": "C1",
+      "tipo": "dolo",
+      "observacion": "Revisar el límite aplicado expresamente al dolo; no confundirlo con el precio ni declarar nulo todo el contrato.",
+      "fuente": "CC1102"
+    },
+    {
+      "clausula": "C2",
+      "tipo": "renovacion",
+      "observacion": "Preaviso literal de 90 días; supera la política ficticia de 30 días. No es por sí solo ilegal.",
+      "fuente": null
+    },
+    {
+      "clausula": "C3",
+      "tipo": "encargo",
+      "observacion": "Distinguir firma de inicio del tratamiento: el acuerdo del art. 28 debe regir el tratamiento; la política exige anexo antes de firmar.",
+      "fuente": "RGPD28"
+    },
+    {
+      "clausula": "C4",
+      "tipo": "precio_unilateral",
+      "observacion": "Revisar la facultad unilateral sin preaviso y sus límites; no afirmar nulidad automática.",
+      "fuente": "CC1256"
+    }
+  ],
+  "firma": false,
+  "envio": false,
+  "supervision": "obligatoria; no certifica el fondo",
+  "hash_entrada": "94f66158257d576704de32906198ad301db0da48b85c898b489ec402fb452963"
+}

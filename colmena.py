@@ -1,6 +1,7 @@
 """Coordinador local, sin dependencias externas. No ejecuta acciones jurídicas."""
 import json, re, time, urllib.request, unicodedata, hashlib, os
 from pathlib import Path
+from controles_fondo import screen_stage
 ROOT=Path(__file__).parent
 DATA=json.loads((ROOT/'datos_proyecto.json').read_text(encoding='utf-8'))
 AGENTS=DATA['AGENTS']; SOURCES=DATA['SOURCES']; POLICY=DATA['POLICY']; MODEL=os.getenv('APOLO_MODEL','qwen2.5:3b')
@@ -59,11 +60,11 @@ SCHEMAS=[
  obj(propuestas=arr(obj(riesgo=ID,clausulas=arr(ID,5),redaccion=string(850),condiciones=T),15),alertas=arr(T)),
  obj(informe=string(1200),pendientes=arr(T),inconsistencias=arr(T),estado=enum('pendiente_revision'))]
 EXTRA=[
- 'Usa los campos originales como hechos. No confundas el importe del contrato con el límite de responsabilidad; conserva unidades y plazos. Enumera los campos que faltan usando sus claves exactas: id, cliente, proveedor, importe, plazo, objetivo.',
- 'Incluye cada cláusula exactamente una vez con cita literal completa. Indica contradicciones entre dos o más identificadores y separa hechos de interpretaciones.',
- 'Asigna IDs R1, R2... únicos. Cada riesgo debe indicar cláusulas existentes. Cubre cada control literal suministrado y las contradicciones. Distingue ley de política comercial; no cites normas todavía. No cambies cifras ni unidades.',
- 'Analiza cada riesgo una vez usando la cláusula ORIGINAL y el corpus, no la interpretación anterior como hecho. Cubre las fuentes indicadas en controles pertinentes. Si no hay fuente pertinente, lista vacía. No inventes normativa, sentencias ni formalidades notariales. Diferencia política y ley.',
- 'Una propuesta concreta por riesgo, con las mismas cláusulas. Conserva precio, unidades y plazos salvo cambio negociado explícito. Distingue propuesta de obligación legal. No inventes formalidades ni acuerdos. Si no procede, indica revisión manual.',
+ 'Resume hechos originales. Precio anual y límite de responsabilidad son conceptos distintos. Faltantes solo entre id, cliente, proveedor, importe, plazo, objetivo; si están todos, lista vacía. No exijas formalidades no sustentadas.',
+ 'Incluye cada cláusula exactamente una vez con cita literal completa. Usa controles como guía de tema. Una contradicción requiere textos incompatibles; precio y tope de responsabilidad distintos no constituyen por sí solos contradicción.',
+ 'IDs R1, R2... únicos; cubre cada cláusula marcada en controles, incluso encargo. Describe el problema literal (p. ej., dolo, preaviso) y no una supuesta contradicción de importes. Separa ley y política comercial. No cambies cifras ni unidades.',
+ 'Para cada riesgo aplica el corpus a la cláusula original, no repitas conclusiones de otros agentes. Explica por qué la fuente es pertinente. Art. 1102: no renunciar a exigir responsabilidad por dolo; art. 28 RGPD: el acuerdo debe regir el tratamiento, no exige siempre anexo antes de firma; art. 1256: examinar arbitrio de una parte. Si falta fuente, lista vacía. Sin formalidades inventadas.',
+ 'Una propuesta por riesgo y mismas cláusulas. Si hay límite por dolo, excluir expresamente el dolo de ese límite. Si se negocia preaviso, proponer un único plazo sin contradicción. Cambios de precio por acuerdo de ambas partes, no unilateral. Conserva los demás hechos. Si no puedes redactar con seguridad, revisión manual.',
  'Contrasta riesgos, investigación y propuestas con cláusulas originales y controles. Señala errores de cifras, unidades, plazos, dolo, referencias o formalidades no sustentadas; no repitas conclusiones dudosas como hechos. Resume prioridades; estado pendiente_revision. No autorices firma ni envío.']
 
 def check_schema(x,s,path='$'):
@@ -118,17 +119,23 @@ def validate(i,x,c,prev):
 def context(i,c,p):
     # Build only the current stage's dependencies; never feed generated facts as primary evidence.
     if i==0: return {'expediente':c}
-    if i==1: return {'expediente':c,'intake':p[0]}
     controls=legal_checks(c)
+    if i==1:
+        return {'expediente':c,'faltantes_confirmados':p[0]['faltantes'],'controles':controls}
     if i==2:
-        return {'intake':p[0],'inventario':p[1],'hechos_originales':{k:v for k,v in c.items() if k!='clausulas'},'politica':POLICY,'controles':controls}
+        return {'faltantes_confirmados':p[0]['faltantes'],'inventario':p[1]['inventario'],'contradicciones_por_revisar':p[1]['contradicciones'],'hechos_originales':{k:v for k,v in c.items() if k!='clausulas'},'politica':POLICY,'controles':controls}
     risks=p[2]['riesgos']; ids={cid for risk in risks for cid in risk['clausulas']}
     clauses=[v for v in c['clausulas'] if v['id'] in ids]
+    # Share identifiers, not earlier generated explanations, with the research/drafting stages.
+    links=[{k:v[k] for k in ('id','clausulas','nivel','naturaleza')} for v in risks]
+    corpus=[{k:v[k] for k in ('id','text')} for v in SOURCES]
     if i==3:
-        return {'riesgos':risks,'clausulas_originales':clauses,'fuentes':SOURCES,'controles':controls}
+        return {'riesgos':links,'clausulas_originales':clauses,'fuentes':corpus,'politica':POLICY,'controles':controls}
     if i==4:
-        return {'hechos_originales':{k:v for k,v in c.items() if k!='clausulas'},'clausulas_originales':clauses,'riesgos':risks,'investigacion':p[3]['analisis'],'politica':POLICY,'controles':controls}
-    return {'expediente':c,'faltantes':p[0]['faltantes'],'contradicciones':p[1]['contradicciones'],'riesgos':risks,'investigacion':p[3]['analisis'],'propuestas':p[4]['propuestas'],'fuentes':SOURCES,'politica':POLICY,'controles':controls}
+        refs=[{k:v[k] for k in ('riesgo','referencias')} for v in p[3]['analisis']]
+        selected={ref for v in refs for ref in v['referencias']}
+        return {'hechos_originales':{k:v for k,v in c.items() if k!='clausulas'},'clausulas_originales':clauses,'riesgos':links,'investigacion':refs,'fuentes':[s for s in corpus if s['id'] in selected],'politica':POLICY,'controles':controls}
+    return {'expediente':c,'faltantes':p[0]['faltantes'],'contradicciones':p[1]['contradicciones'],'riesgos':risks,'investigacion':p[3]['analisis'],'propuestas':p[4]['propuestas'],'fuentes':corpus,'politica':POLICY,'controles':controls}
 
 def request_json(path,body=None,timeout=8):
     try:
@@ -174,7 +181,20 @@ def run(c,emit=lambda e:None,backend=generate,info=model_info):
                     if not isinstance(raw,str) or len(raw)>100000: raise Invalid('Salida excesiva o no textual')
                     try: x=json.loads(raw)
                     except ValueError as e: raise Invalid('JSON incorrecto') from e
-                    validate(i,x,c,prev); entry['intentos'].append({'estado':'validado','segundos':round(time.monotonic()-t,3),'metricas':metrics}); entry['salida']=x; prev.append(x); emit({'etapa':i,'estado':'completado','salida':x,'traza':entry}); break
+                    # Structural validation precedes any adjustment. Intake missing keys
+                    # are computed from the original case; never spend a retry on that fact.
+                    check_schema(x,SCHEMAS[i])
+                    if i != 0:
+                        validate(i,x,c,prev)
+                    generated=x
+                    x, adjustments=screen_stage(i,generated,c,prev,controls)
+                    validate(i,x,c,prev)
+                    if adjustments:
+                        entry['salida_generada']=generated
+                        entry['ajustes_deterministas']=adjustments
+                    entry['intentos'].append({'estado':'validado','segundos':round(time.monotonic()-t,3),'metricas':metrics})
+                    entry['salida']=x; prev.append(x)
+                    emit({'etapa':i,'estado':'completado','salida':x,'traza':entry}); break
                 except Invalid as e:
                     entry['intentos'].append({'estado':'rechazado','error':str(e),'segundos':round(time.monotonic()-t,3),'metricas':metrics});
                     if attempt: raise

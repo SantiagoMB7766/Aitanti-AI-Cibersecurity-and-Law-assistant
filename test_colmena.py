@@ -113,7 +113,24 @@ class Tests(unittest.TestCase):
             v=sample(i,c,p)
             if i==0: v['faltantes']=[]
             return json.dumps(v),{}
-        x=self.run_case(c,b);self.assertEqual(x['resultados'],[]);self.assertIn('importe',x['error'])
+        x=self.run_case(c,b);self.assertEqual(x['estado'],'pendiente_revision')
+        self.assertIn('importe',x['resultados'][0]['faltantes'])
+        self.assertEqual(x['traza'][0]['salida_generada']['faltantes'],[])
+        self.assertEqual(len(x['traza'][0]['intentos']),1)
+    def test_false_missing_preserved(self):
+        def b(i,c,p,r):
+            v=sample(i,c,p)
+            if i==0: v['faltantes']=['id','nombre del notario']
+            return json.dumps(v),{}
+        x=self.run_case(b=b)
+        self.assertEqual(x['resultados'][0]['faltantes'],[])
+        self.assertEqual(x['traza'][0]['salida_generada']['faltantes'],['id','nombre del notario'])
+        self.assertTrue(x['traza'][0]['ajustes_deterministas'])
+    def test_research_context_no_prior_claims(self):
+        x=self.run_case()
+        self.assertNotIn('motivo',x['traza'][3]['entrada']['riesgos'][0])
+        self.assertNotIn('aplicacion',x['traza'][4]['entrada']['investigacion'][0])
+        self.assertIn('referencias',x['traza'][4]['entrada']['investigacion'][0])
     def test_size(self):
         c=copy.deepcopy(C);c['objetivo']='x'*7000;self.assertIn('6.500',self.run_case(c)['error'])
 class Recorder(unittest.TextTestResult):
