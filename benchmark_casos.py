@@ -22,13 +22,13 @@ def assess(trace, spec):
     expected = spec['esperado']
     stages = trace.get('resultados', [])
     entries = trace.get('traza', [])
-    raw = [entries[i].get('salida_generada', stage) if i < len(entries) else stage
+    raw = [None if i < len(entries) and entries[i].get('recuperacion') else entries[i].get('salida_generada', stage) if i < len(entries) else stage
            for i, stage in enumerate(stages)]
     attempts = [a for e in entries for a in e.get('intentos', [])]
     metrics = [a.get('metricas', {}) for a in attempts]
     report = {'caso': spec['expediente']['id'], 'estado': trace.get('estado'),
               'modelo': trace.get('modelo'), 'segundos': trace.get('segundos'),
-              'etapas': len(stages), 'llamadas_registradas': len(attempts),
+              'etapas': len(stages), 'etapas_recuperadas': trace.get('etapas_recuperadas', []), 'etapas_con_apoyo': trace.get('etapas_con_apoyo', []), 'llamadas_registradas': len(attempts),
               'tokens_entrada_registrados': sum(m.get('prompt_eval_count', 0) for m in metrics),
               'tokens_salida_registrados': sum(m.get('eval_count', 0) for m in metrics),
               'intentos_con_contadores': sum('prompt_eval_count' in m and 'eval_count' in m for m in metrics),
@@ -46,8 +46,8 @@ def assess(trace, spec):
         return report
     record('Seis etapas completas', len(stages) == len(entries) == 6 and trace.get('estado') == 'pendiente_revision', 'sistema')
     for view, results in [('original', raw), ('trabajo', stages)]:
-        record('Campos ausentes exactos', sorted(results[0]['faltantes']) == sorted(expected['faltantes']) if results else None, view)
-        if len(results) > 1:
+        record('Campos ausentes exactos', sorted(results[0]['faltantes']) == sorted(expected['faltantes']) if results and results[0] is not None else None, view)
+        if len(results) > 1 and results[1] is not None:
             inventory = results[1]['inventario']
             record('Inventario literal completo', len(inventory) == len(spec['expediente']['clausulas']) and {x['clausula']: x['cita'] for x in inventory} == {x['id']: x['texto'] for x in spec['expediente']['clausulas']}, view)
             pairs = [set(c['clausulas']) for c in results[1]['contradicciones']]
@@ -58,14 +58,14 @@ def assess(trace, spec):
             record('Contradicción explícita '+'/'.join(pair), any(set(pair) <= p for p in pairs) if pairs is not None else None, view)
         for pair in expected['pares_no_contradictorios']:
             record('Sin falsa contradicción '+ '/'.join(pair), not any(set(pair) <= p for p in pairs) if pairs is not None else None, view)
-        risks = results[2]['riesgos'] if len(results) > 2 else None
-        refs = {x['riesgo']:x['referencias'] for x in results[3]['analisis']} if len(results) > 3 else None
+        risks = results[2]['riesgos'] if len(results) > 2 and results[2] is not None else None
+        refs = {x['riesgo']:x['referencias'] for x in results[3]['analisis']} if len(results) > 3 and results[3] is not None else None
         for item in expected['riesgos_obligatorios']:
             cid, source = item['clausula'], item['fuente']
             record('Riesgo asociado a '+cid, any(cid in risk['clausulas'] for risk in risks) if risks is not None else None, view)
             if source:
                 record('Referencia '+source+' para '+cid, any(cid in risk['clausulas'] and source in refs.get(risk['id'], []) for risk in risks) if risks is not None and refs is not None else None, view)
-        if len(results) > 4:
+        if len(results) > 4 and results[4] is not None:
             report[view+'_propuestas'] = len(results[4]['propuestas'])
     return report
 

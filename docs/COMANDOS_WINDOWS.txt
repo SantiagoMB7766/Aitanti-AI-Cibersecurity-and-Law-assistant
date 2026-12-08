@@ -39,4 +39,6 @@ SIGUIENTES VECES:
 cd "$HOME\APOLO-Law-Firm"
 .\INICIAR_APOLO.cmd
 
+Si un paso dice «Respaldo», la IA falló y se muestran comprobaciones automáticas; revisa los avisos. Si falla Ollama, vuelve a abrirlo o usa la prueba rápida sin IA.
+
 Datos ficticios únicamente. El informe no autoriza la firma de un contrato.

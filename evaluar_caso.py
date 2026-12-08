@@ -24,11 +24,11 @@ def assess(trace):
     working = trace.get('resultados', [])
     entries = trace.get('traza', [])
     # Audit model outputs, not the deterministically corrected working report.
-    stages = [entries[i].get('salida_generada', v) if i < len(entries) else v for i,v in enumerate(working)]
+    stages = [None if i < len(entries) and entries[i].get('recuperacion') else entries[i].get('salida_generada', v) if i < len(entries) else v for i,v in enumerate(working)]
     attempts = [a for e in entries for a in e.get('intentos', [])]
     metrics = [a.get('metricas', {}) for a in attempts]
     result = {'estado': trace.get('estado'), 'modelo': trace.get('modelo'),
-              'segundos': trace.get('segundos'), 'etapas_validadas': len(stages),
+              'segundos': trace.get('segundos'), 'etapas_validadas': sum(v is not None for v in stages), 'etapas_recuperadas': trace.get('etapas_recuperadas', []),
               'intentos': len(attempts), 'reintentos': sum(max(0,len(e.get('intentos',[]))-1) for e in entries),
               'tokens_entrada_registrados': sum(m.get('prompt_eval_count',0) for m in metrics),
               'tokens_salida_registrados': sum(m.get('eval_count',0) for m in metrics),
@@ -38,21 +38,22 @@ def assess(trace):
               'comprobaciones': [], 'nota':'Comprobaciones sobre la salida generada original, no sobre correcciones deterministas. La presencia de términos o referencias no demuestra su aplicación correcta. Revisar todas las propuestas y el informe.'}
     def add(name, value):
         result['comprobaciones'].append({'control':name,'observado':value})
-    if len(stages)>0:
+    if len(stages)>0 and stages[0] is not None:
         add('Intake: ausencia de menciones notariales en campos faltantes', not any('notari' in normalize(v) for v in stages[0]['faltantes']))
-    if len(stages)>1:
+    if len(stages)>1 and stages[1] is not None:
         inv={v['clausula']:v for v in stages[1]['inventario']}
         add('C1: etiqueta contiene responsabilidad', 'responsab' in normalize(inv.get('C1',{}).get('tipo','')))
         add('C1/C5: sin contradicción de precio/límite en ese par (caso AL-026)', not any(set(v['clausulas'])=={'C1','C5'} for v in stages[1]['contradicciones']))
-    if len(stages)>2:
+    risks=None
+    if len(stages)>2 and stages[2] is not None:
         risks=stages[2]['riesgos']
         add('C1: algún motivo menciona dolo', any('dolo' in normalize(r['motivo']) for r in risks if 'C1' in r['clausulas']))
         add('C2: algún motivo recoge el número 90', any(re.search(r'\b90\b',r['motivo']) for r in risks if 'C2' in r['clausulas']))
-    if len(stages)>3:
+    if len(stages)>3 and stages[3] is not None and risks is not None:
         refs={v['riesgo']:v['referencias'] for v in stages[3]['analisis']}
         for cid, source in [('C1','CC1102'),('C3','RGPD28'),('C4','CC1256')]:
             add(f'{cid}: referencia {source} asociada al riesgo', any(source in refs.get(r['id'],[]) for r in risks if cid in r['clausulas']))
-    if len(stages)>5:
+    if len(stages)>5 and stages[5] is not None:
         add('Control final: estado pendiente de revisión, sin firma ni envío', stages[5]['estado']=='pendiente_revision' and trace.get('firma') is False and trace.get('envio') is False)
     return result
 

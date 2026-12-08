@@ -58,6 +58,14 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError): assess(example(),SPECS['AL-031'])
         trace=example();trace['modo']='reglas'
         with self.assertRaises(ValueError): assess(trace,SPECS['AL-028'])
+    def test_backup_not_counted_as_original(self):
+        trace=example()
+        trace['traza'][2]['recuperacion']='respaldo'
+        trace['etapas_recuperadas']=[3]
+        report=assess(trace,SPECS['AL-028'])
+        self.assertEqual(value(report,'Riesgo asociado a F'),'no_evaluado')
+        self.assertEqual(value(report,'Riesgo asociado a F','trabajo'),'cumple')
+        self.assertEqual(report['etapas_recuperadas'],[3])
     def test_literal_not_rephrased(self):
         trace=example();trace['resultados'][1]['inventario'][0]['cita']='Otra frase'
         self.assertEqual(value(assess(trace,SPECS['AL-028']),'Inventario literal completo'),'no_cumple')
