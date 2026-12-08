@@ -1,0 +1,50 @@
+APOLO LAW FIRM — CARPETA COMPLETA PARA EL EQUIPO
+Proyecto NHAD · Universidad Francisco de Vitoria · diciembre de 2026
+
+1. Abrir Presentacion_Apolo_Law_Firm.pptx. Es la presentación de clase.
+   El PDF del mismo nombre es una copia de respaldo.
+2. Leer docs/Guia_del_equipo.pdf y docs/GUIA_CLASE.md.
+   Repartir los seis agentes entre las cinco personas y ensayar.
+3. En Mac, abrir LEEME_MAC.txt: comandos de instalación desde Terminal.
+   Ya se dispone de Python, Ollama y las herramientas de Xcode.
+   En Windows, seguir docs/COMANDOS_WINDOWS.txt.
+4. Si no se dispone de conexión para clonar, extraer el ZIP de la plataforma
+   que se encuentra en descargables/ (Python y modelo local siguen siendo
+   necesarios para la inferencia). El visor y el vídeo no necesitan Ollama.
+5. Abrir Demo_APOLO.mp4 y Demostracion_interactiva.html para entender la demo.
+   Ambos reproducen una inferencia registrada; no ejecutan IA nueva.
+6. Ensayar AL-032 con IA local. Mostrar el vídeo AL-026 si el modelo tarda.
+   Si se muestra el modo reglas, identificarlo como prueba sin IA generativa.
+7. Leer docs/COTEJO_NHAD.md y confirmar el enunciado Word de Canvas.
+
+REPARTO PROPUESTO (el grupo confirma quién hace cada parte)
+Persona 1: Recepción + Análisis contractual (diapositivas 4 y 5).
+Persona 2: Análisis de riesgos (diapositiva 6).
+Persona 3: Consulta jurídica (diapositiva 7).
+Persona 4: Redacción contractual (diapositiva 8).
+Persona 5: Control de calidad (diapositiva 9).
+Todos: empresa y flujo (diapositivas 1–3); demostración, evaluación,
+fallos, límites y fuentes (diapositivas 10–14).
+Cada persona explica problema, alternativa, funcionamiento, herramientas,
+datos, límites, fallo observado y conexión con los otros agentes.
+El profesor puede elegir quién explica la empresa y el enjambre.
+
+PARA EL PROFESOR (confirmar las instrucciones de Canvas)
+Presentación PPTX o PDF, memoria, instrucciones de agentes, esquemas, capturas,
+vídeo breve, visor y enlaces al repositorio y a la traza real.
+El ZIP completo incluye también guías y paquetes de instalación para el equipo.
+Un único envío por grupo. Plazo según guía cotejada: 9 de diciembre, 23:59.
+Defensa: 11 de diciembre de 8:00 a 10:00. Llevar copia USB.
+No afirmar que el vídeo es una ejecución en vivo ni que las propuestas
+generadas están jurídicamente aprobadas.
+
+Enlaces:
+Repositorio: https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant
+Código de los bots: https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/blob/main/colmena.py
+Instrucciones: https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/blob/main/Instrucciones_agentes.txt
+Traza de la demostración: https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/blob/main/evidencias/historico/inferencia_48112277383.json
+Guía de requisitos: https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/blob/main/docs/COTEJO_NHAD.md
+
+El sistema utiliza seis llamadas separadas a un mismo modelo local Qwen2.5
+mediante Ollama. ChatGPT (GPT-6.2) se utilizó para apoyar desarrollo y documentos.
+No utilizar datos reales de clientes. El informe requiere revisión humana.
