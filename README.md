@@ -21,8 +21,8 @@ Revisión de contratos empresariales con seis agentes de IA locales. Proyecto ac
 - **Ubuntu / WSL:** descargar el código o clonarlo y ejecutar:
 
 ```bash
-git clone https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant.git
-cd Aitanti-AI-Cibersecurity-and-Law-assistant
+git clone https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant.git APOLO-Law-Firm
+cd APOLO-Law-Firm
 bash INICIAR_APOLO.sh --check
 bash INICIAR_APOLO.sh
 ```
@@ -30,6 +30,23 @@ bash INICIAR_APOLO.sh
 Para IA desde Ubuntu, instalar Ollama para Linux, abrir su servicio local (si no está iniciado, `ollama serve` en otra terminal) y ejecutar `bash INICIAR_APOLO.sh --prepare`. En WSL abrir el navegador de Windows en localhost si está disponible el reenvío de puertos; alternativamente usar el ejecutable Windows. No exponer el servidor a internet.
 
 Abrir [http://127.0.0.1:8765](http://127.0.0.1:8765) si el navegador no se abre. Mantener la consola abierta.
+
+## Mac: instalar desde Terminal (recomendado)
+
+Con Python 3.10+, Ollama y las herramientas de Xcode ya instalados, ejecutar en Terminal, una línea cada vez:
+
+```bash
+cd ~/Desktop
+git clone https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant.git APOLO-Law-Firm
+cd APOLO-Law-Firm
+open -a Ollama
+bash INICIAR_APOLO_MAC.command --check
+bash INICIAR_APOLO_MAC.command --prepare
+```
+
+La última orden comprueba y descarga el modelo si falta y abre la interfaz. No cerrar Terminal. Si no abre el navegador, visitar http://127.0.0.1:8765. Para volver a iniciar: `cd ~/Desktop/APOLO-Law-Firm && bash INICIAR_APOLO_MAC.command`. Para actualizar con el programa cerrado: `git pull --ff-only`. No desactivar Gatekeeper ni usar sudo. El nombre del repositorio remoto se mantiene por motivos históricos.
+
+[Guía sencilla de preparación y entrega](docs/GUIA_CLASE.md).
 
 ## Realizar una prueba
 
@@ -39,7 +56,7 @@ Elegir Generativo local · seis agentes y pulsar Ejecutar revisión. El modo pre
 
 ## Enjambre
 
-Intake → Contract Analyst → Risk Analyst → Legal Research → Contract Drafting → Quality Control → revisión humana.
+Recepción → Análisis contractual → Análisis de riesgos → Consulta jurídica → Redacción contractual → Control de calidad → revisión humana.
 
 Cada agente tiene instrucciones y un esquema propios; el coordinador valida los relevos. [Instrucciones](Instrucciones_agentes.txt) · [Implementación](colmena.py) · [Esquemas](esquemas_agentes.json) · [Fuentes y casos](datos_proyecto.json).
 
