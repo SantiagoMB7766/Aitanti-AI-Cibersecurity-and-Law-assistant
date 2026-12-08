@@ -1,0 +1,18 @@
+{
+  "id": "AL-032",
+  "cliente": "Atlas Comercial (ficticia)",
+  "proveedor": "Nova Systems (ficticia)",
+  "importe": 36000,
+  "plazo": "12 meses",
+  "objetivo": "Contratación de software empresarial",
+  "clausulas": [
+    {
+      "id": "C1",
+      "texto": "La responsabilidad se limita a 500 euros, incluso en caso de dolo."
+    },
+    {
+      "id": "C2",
+      "texto": "El proveedor podrá modificar unilateralmente las tarifas sin preaviso."
+    }
+  ]
+}

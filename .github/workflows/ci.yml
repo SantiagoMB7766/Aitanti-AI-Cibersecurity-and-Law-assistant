@@ -42,6 +42,19 @@ jobs:
           python test_demostracion.py
           python benchmark_casos.py --caso AL-030 --ejecutar --salida evidencias/validacion-ci
           python test_servidor.py 2>&1 | tee pruebas_http_ci.log
+      - name: Verificar los paquetes publicados y los lanzadores
+        run: |
+          python test_paquetes.py
+          bash -n INICIAR_APOLO.sh
+          bash -n INICIAR_APOLO_MAC.command PREPARAR_APOLO_MAC.command
+          bash INICIAR_APOLO.sh --check
+          bash INICIAR_APOLO_MAC.command --check
+      - name: Compilar lanzador en Linux y Windows x64
+        run: |
+          go version
+          python launcher/compilar.py --os linux --output /tmp/apolo-linux
+          /tmp/apolo-linux --check
+          python launcher/compilar.py --os windows --output /tmp/APOLO_Windows.exe
       - name: Preparar navegador de pruebas
         timeout-minutes: 6
         run: |
@@ -56,6 +69,19 @@ jobs:
           fi
       - name: Pruebas de interfaz HTTP directa (sin modelo)
         run: python browser_test.py
+      - name: Capturar interfaz con traza generativa histórica
+        run: python capturar_video.py
+      - name: Empaquetar aplicación ligera para macOS
+        run: python empaquetar_mac.py
+      - name: Conservar aplicación y capturas
+        uses: actions/upload-artifact@v4
+        with:
+          name: apolo-mac-y-capturas
+          path: |
+            APOLO_Mac.zip
+            capturas_video/
+          if-no-files-found: error
+          retention-days: 14
       - name: Conservar evidencias de CI
         if: always()
         uses: actions/upload-artifact@v4

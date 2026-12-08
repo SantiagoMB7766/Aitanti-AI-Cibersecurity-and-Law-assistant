@@ -80,3 +80,9 @@ $RECYCLE.BIN/
 
 # Keep reviewed historical evidence, fixtures, document sources, PDFs,
 # videos, dependency lockfiles and the SHA-256 manifest versioned.
+
+# Paquetes generados localmente y capturas nuevas; descargables revisados sí se versionan.
+/APOLO_Mac.zip
+/APOLO_Windows.exe
+/capturas_video/
+/launcher/app/

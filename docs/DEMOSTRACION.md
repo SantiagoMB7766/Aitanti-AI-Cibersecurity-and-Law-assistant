@@ -3,8 +3,8 @@
 ## Material audiovisual actualizado
 
 - [Demostracion_interactiva.html](../Demostracion_interactiva.html): ocho pantallas con el caso, los seis agentes y el resultado. Contiene la traza íntegra de la décima ejecución en JSON, con explicaciones separadas y originales desplegables. Navegación sin red ni dependencias. Se comprobó en Chromium con contenido cargado en modo offline; no se pudo abrir file:// en el entorno de creación por restricciones del navegador. La prueba de doble clic queda para el portátil del grupo.
-- [Demo_APOLO.mp4](../Demo_APOLO.mp4): 78 segundos, 1280 × 800, H.264, sin audio. Capturas del nuevo visor, no grabación en directo. Se comprobó la decodificación completa.
-- [Guía del equipo](Guia_del_equipo.pdf): instalación, ensayo, ocho requisitos docentes, evidencias y preguntas. No asigna agentes a personas.
+- [Demo_APOLO.mp4](../Demo_APOLO.mp4): 70 segundos, 1920 × 1080, H.264, sin audio. Capturas de la aplicación actual reproduciendo la décima inferencia histórica, con tiempo comprimido; no grabación de una inferencia nueva. Se comprobó la decodificación completa.
+- [Guía del equipo](Guia_del_equipo.pdf): 9 páginas: instalación Mac, campos, casos AL-026 y AL-032, seis agentes, ensayo, ocho requisitos docentes, evidencias y preguntas. No asigna agentes a personas.
 
 ## Material anterior (tercera ejecución)
 

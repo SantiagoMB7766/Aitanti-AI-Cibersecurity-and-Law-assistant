@@ -22,7 +22,7 @@ Revisión de la presentación docente «Vuestro enjambre de agentes», caso prá
 | Datos ficticios y fuentes autorizadas | datos_proyecto.json, README, política ficticia | Cubierto en casos incluidos; no introducir datos reales |
 | Sin obligación de pago | Python, Node, Ollama, Qwen2.5 local | No API comercial; explicar hardware, electricidad y descarga |
 | Cita IA final | README, memoria y diapositiva final | Declaración breve de ChatGPT y Qwen/Ollama |
-| Entrega y enlaces | README, cinco archivos finales y enlaces de abajo | Integrantes confirmados; enviar y ensayar |
+| Entrega y enlaces | README, seis archivos académicos (PPTX/PDF, DOCX/PDF, vídeo, visor) y enlaces de abajo | Integrantes confirmados; enviar y ensayar |
 
 ## Enlaces a los bots y conversaciones
 
@@ -31,7 +31,7 @@ No hay seis chats públicos alojados: son seis agentes locales que hacen llamada
 - [Implementación de los seis agentes](../colmena.py).
 - [Instrucciones por agente: Intake, Contract Analyst, Risk Analyst, Legal Research, Contract Drafting y Quality Control](../Instrucciones_agentes.txt).
 - [Esquemas de intercambio](../esquemas_agentes.json).
-- [Visor de las seis etapas](../Demostracion_AL026.html) y [vídeo de 60 s](../Demo_Generativa_AL026.mp4).
+- [Visor de las seis etapas](../Demostracion_interactiva.html) y [vídeo de 70 s](../Demo_APOLO.mp4).
 - [Traza real de la tercera ejecución](../evidencias/historico/inferencia_48088222904.json) y [ejecución original de Actions](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/actions/runs/48088222904).
 - [Validación de cinco casos ficticios](VALIDACION.md) y [estado de las pruebas](ESTADO_ENTREGA.md).
 
@@ -45,6 +45,6 @@ Los cinco integrantes ya figuran en los materiales. El grupo debe acordar el rep
 
 ## Materiales finales
 
-[Guía de preparación interna](Guia_del_equipo.pdf) (reparto elegido por el grupo). [Visor de la décima ejecución](../Demostracion_interactiva.html), autónomo y sin conexión. El vídeo de entrega dura 78 segundos y reproduce las pantallas del visor. La cuarta evaluación y su fallo están descritos en memoria y presentación.
+[Guía de preparación interna](Guia_del_equipo.pdf) (reparto elegido por el grupo). [Visor de la décima ejecución](../Demostracion_interactiva.html), autónomo y sin conexión. El vídeo de entrega dura 70 segundos y reproduce la traza histórica en la interfaz actual. La presentación tiene 14 diapositivas; la guía interna, 9 páginas. La cuarta evaluación y su fallo están descritos en memoria y presentación.
 
 [Presentación](../Presentacion_Apolo_Law_Firm.pdf) · [Memoria](../Memoria_Apolo_Law_Firm.pdf) · [Vídeo](../Demo_APOLO.mp4) · [Traza de la décima ejecución](../evidencias/historico/inferencia_48112277383.json).

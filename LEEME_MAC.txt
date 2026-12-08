@@ -1,0 +1,12 @@
+APOLO LAW FIRM — INICIO EN MAC
+1. Extraer el ZIP entero en Descargas. No abrir archivos dentro del ZIP.
+2. Instalar Python 3.10+ desde https://www.python.org/downloads/macos/ (instalador universal2).
+3. Para IA generativa: macOS 14 o posterior, instalar Ollama desde https://ollama.com/download/mac. Mover a Aplicaciones y abrir. Recomendado un Mac con chip M y memoria suficiente; Intel funciona por CPU y puede tardar mucho.
+4. Abrir PREPARAR_APOLO_MAC.command. Descarga el modelo local qwen2.5:3b si falta y abre la aplicación. Mantener Terminal abierto.
+5. En adelante, abrir INICIAR_APOLO_MAC.command. Si el navegador no se abre, acceder a http://127.0.0.1:8765.
+Si Finder no abre el archivo: abre Terminal, escribe /bin/bash seguido de un espacio, arrastra PREPARAR_APOLO_MAC.command a Terminal y pulsa Intro. No desactives la seguridad del Mac.
+Prueba rápida: seleccionar AL-032 o importar CASO_CLASE_AL032.json. Seleccionar Generativo local · seis agentes y Ejecutar revisión. No existe plazo garantizado ni aprobación jurídica.
+Para comprobar el programa sin Ollama: abrir INICIAR_APOLO_MAC.command, elegir Reglas · demostración sin modelo. El resultado de reglas NO es IA generativa.
+El modo presentación amplía los resultados; se pueden inspeccionar los agentes y las propuestas. Exportar el JSON y revisar las fuentes antes de usar cualquier conclusión.
+Demostracion_interactiva.html contiene una ejecución real histórica; se puede abrir sin instalación y no ejecuta IA nueva.
+No usar datos reales de clientes. Proyecto académico ficticio.
