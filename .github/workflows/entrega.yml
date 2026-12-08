@@ -1,7 +1,7 @@
 name: Materiales de entrega APOLO
 on:
   push:
-    branches: ['apolo/limpieza-*']
+    branches: ['apolo/limpieza-*', 'apolo/correccion-*']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,11 +18,15 @@ jobs:
           python-version: '3.12'
       - name: Sincronizar entrega y manifiesto
         run: |
-          python reconstruir_entrega.py --solo-zip
+          if [[ "$GITHUB_REF_NAME" == apolo/correccion-* ]]; then
+            python reconstruir_entrega.py --solo-software
+          else
+            python reconstruir_entrega.py --solo-zip
+          fi
           sha256sum -c MANIFIESTO_SHA256.txt
-          git add -- descargables/Entrega_Academica_APOLO.zip MANIFIESTO_SHA256.txt
+          git add -- descargables/*.zip MANIFIESTO_SHA256.txt
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sincronizar ZIP y manifiesto tras la limpieza'
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sincronizar instaladores, ZIP y manifiesto'
           git push origin HEAD
   regenerar:
     if: github.event_name == 'workflow_dispatch'

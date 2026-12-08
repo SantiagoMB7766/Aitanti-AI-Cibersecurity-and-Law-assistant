@@ -57,7 +57,7 @@ Consultar [comandos completos de Windows](docs/COMANDOS_WINDOWS.txt). Para el gr
 
 Seleccionar AL-032 (caso breve), AL-026 (caso del vídeo) o Nuevo contrato. Referencia interna, cliente y proveedor ficticios, importe numérico en euros, duración, objetivo y cláusulas. Una cláusula por línea (`C1 | texto`), identificadores únicos; hasta 15 cláusulas y 6.500 caracteres JSON. Si falta un dato, dejarlo vacío.
 
-Elegir IA local · seis agentes y pulsar Ejecutar revisión. El modo presentación permite seguir las etapas y mostrar la mesa de negociación. Exportar el JSON y revisar las fuentes y propuestas. **Reglas no es IA generativa.** La inferencia puede tardar varios minutos o interrumpirse; ensayar antes de clase.
+Elegir IA local · seis agentes y pulsar Ejecutar revisión. El modo presentación permite seguir las etapas y mostrar la mesa de negociación. Exportar el JSON y revisar las fuentes y propuestas. **Reglas no es IA generativa.** La inferencia puede tardar varios minutos. Los datos incompletos y las contradicciones se marcan para revisar, no detienen el flujo. Si una respuesta no cumple el formato o pierde un enlace obligatorio, se reintenta; si sigue fallando, ese paso utiliza comprobaciones automáticas de respaldo, identificadas en pantalla y en el JSON. No se presentan como una respuesta válida del modelo. Los fallos de Ollama, entradas inválidas y las instrucciones hostiles conocidas siguen bloqueando la revisión. Ensayar antes de clase.
 
 ## Enjambre
 

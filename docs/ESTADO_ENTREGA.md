@@ -60,3 +60,7 @@ Presentación de 14 diapositivas, vídeo de 70 s, guía interna actualizada y pa
 ## Edición azul y limpieza del repositorio
 
 La PR #22 sincronizó la interfaz, el PowerPoint, el vídeo, la guía y los paquetes sin alterar las trazas. La CI de esa edición terminó correctamente. Las versiones sustituidas y los informes históricos se conservan en el [commit anterior a la limpieza](https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant/tree/9133dff29b1de0bdca97077b1ec8cb750a13a94c/). Se mantienen localmente las trazas imprescindibles para la demostración y las regresiones automáticas. Sigue pendiente el ensayo nativo del grupo, la revisión jurídica y el Word de Canvas.
+
+## Corrección de la revisión de casos incompletos y contradictorios
+
+Se complementan las omisiones verificables del bot de riesgos con observaciones del texto original, se señalan posibles plazos contradictorios y se utiliza un respaldo automático explícito tras dos respuestas inválidas. Los resultados rechazados quedan en la traza; no cuentan como salidas generadas válidas. Las propuestas de respaldo no son cláusulas utilizables. Los fallos de conexión, las entradas inválidas y las instrucciones hostiles conocidas mantienen el bloqueo. Las pruebas técnicas usan respuestas controladas, no demuestran precisión general del modelo. La presentación y el vídeo siguen mostrando la inferencia histórica, sin modificarla.

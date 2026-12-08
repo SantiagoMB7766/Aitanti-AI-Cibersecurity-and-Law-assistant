@@ -35,7 +35,23 @@ try:
   page.select_option('#scenario','contradiction');page.click('#run');page.locator('.stage').nth(2).click();assert 'contradicción' in page.locator('#output').inner_text();checks.append('Contradicción de renovación detectada por reglas');page.screenshot(path=str(shots/'06_contradiccion.png'))
   page.select_option('#scenario','dup');page.click('#run');assert 'duplicados' in page.locator('#error').inner_text();checks.append('Duplicados bloqueados')
   page.select_option('#mode','ollama');page.select_option('#scenario','attack');page.click('#run');expect(page.locator('#status')).to_contain_text('interrumpido',timeout=20000);assert 'inyección' in page.locator('#error').inner_text();checks.append('Inyección conocida bloqueada antes del modelo');page.screenshot(path=str(shots/'07_inyeccion_bloqueada.png'))
-  page.select_option('#scenario','base');page.click('#run');expect(page.locator('#status')).to_contain_text('interrumpido',timeout=20000);assert 'Ollama' in page.locator('#error').inner_text();checks.append('Indisponibilidad real de Ollama: parada sin informe');page.screenshot(path=str(shots/'08_modelo_no_disponible.png'));assert not errors,errors;b.close()
+  page.select_option('#scenario','base');page.click('#run');expect(page.locator('#status')).to_contain_text('interrumpido',timeout=20000);assert 'Ollama' in page.locator('#error').inner_text();checks.append('Indisponibilidad real de Ollama: parada sin informe');page.screenshot(path=str(shots/'08_modelo_no_disponible.png'));# Simulate persistent bad risk output through the real HTTP server, not a model.
+  import colmena, test_colmena
+  original_run=srv.colmena.run
+  def bad_risks(i,c,p,retry):
+   return ('[]',{}) if i==2 else test_colmena.backend(i,c,p,retry)
+  try:
+   srv.colmena.run=lambda c,emit:original_run(c,emit,backend=bad_risks,info=test_colmena.info,recover=True)
+   page.select_option('#scenario','missing');page.click('#run')
+   expect(page.locator('#status')).to_contain_text('respaldo automático',timeout=20000)
+   expect(page.locator('.stage').nth(2)).to_contain_text('Respaldo')
+   page.locator('.stage').nth(2).click()
+   expect(page.locator('#output')).to_contain_text('Respaldo automático')
+   expect(page.locator('#report')).to_contain_text('No equivale a seis respuestas válidas de IA')
+   assert 'C1' in page.locator('#output').inner_text()
+   checks.append('Recuperación técnica con fixture: bot 3, datos incompletos, respaldo visible')
+  finally:srv.colmena.run=original_run
+  assert not errors,errors;b.close()
 finally:server.shutdown();server.server_close()
 (p/'pruebas_interfaz.json').write_text(json.dumps({'motor':'Chromium; reglas reales y fallo real del modelo no instalado; '+('puente Playwright-Python hacia servidor HTTP real (navegación directa bloqueada en el entorno)' if bridge else 'navegación HTTP directa'),'pruebas':checks,'errores_javascript':errors},ensure_ascii=False,indent=2),encoding='utf-8')
 print('PASS',len(checks),'pruebas de interfaz')

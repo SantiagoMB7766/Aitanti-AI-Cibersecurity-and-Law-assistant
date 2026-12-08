@@ -196,10 +196,14 @@ def manifest():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--solo-zip", action="store_true", help="Sin cambiar vídeo, presentación ni ejecutables")
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument("--solo-zip", action="store_true", help="Sin cambiar vídeo, presentación ni ejecutables")
+    group.add_argument("--solo-software", action="store_true", help="Actualizar los instaladores y el ZIP, sin cambiar presentación ni vídeo")
     args = parser.parse_args()
     if args.solo_zip:
         academic_package()
+    elif args.solo_software:
+        packages()
     else:
         run("python", "capturar_video.py")
         update_slides()

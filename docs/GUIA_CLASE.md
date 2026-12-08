@@ -22,7 +22,7 @@ Ejemplo pedagógico, no transcripción del modelo: el precio de 24.000 € y el 
 ## Qué hacer el día de la presentación
 
 1. Abrir la app según [README](../README.md#mac-instalar-desde-terminal-recomendado).
-2. Seleccionar AL-032 (caso corto) y elegir IA local. Pulsar Ejecutar revisión. Cada tarjeta indica su estado. Clicar una etapa para ver qué recibe y entrega. Ensayar antes: seis llamadas pueden tardar minutos o fallar.
+2. Seleccionar AL-032 (caso corto) y elegir IA local. Pulsar Ejecutar revisión. Cada tarjeta indica su estado. Clicar una etapa para ver qué recibe y entrega. Ensayar antes: seis llamadas pueden tardar minutos. Si la IA omite un riesgo literal, APOLO lo añade como aviso automático. Si un paso rechaza dos respuestas, se activa un respaldo identificado en pantalla; no se debe explicar como respuesta generativa. Si Ollama no responde, abrirlo de nuevo y repetir o probar reglas.
 3. Mostrar AL-026 con el visor offline o el vídeo para explicar los seis pasos dentro del tiempo. Identificarlo como reproducción de una inferencia registrada; no decir que está generando en directo.
 4. Si falla Ollama, mostrar el modo reglas y decir expresamente que no es IA generativa. No borrar ni ocultar los errores.
 5. Mostrar las cláusulas, riesgos, normas y propuestas. El informe siempre requiere revisión humana.
@@ -41,7 +41,7 @@ Para cada bot preparar ocho respuestas: problema, alternativa, funcionamiento, p
 
 ## Qué no funcionó y cómo explicarlo
 
-El modelo inventó datos ausentes, confundió importes, omitió el dolo, aplicó mal referencias y generó propuestas que fueron retiradas. Los controles comprueban formato y referencias y pueden interrumpir una ejecución; no prueban exactitud jurídica. La última evidencia histórica del vídeo muestra seis etapas completas, 680,041 segundos y tres propuestas retiradas. No se debe atribuir esta inferencia a la versión visual nueva.
+El modelo inventó datos ausentes, confundió importes, omitió el dolo, aplicó mal referencias y generó propuestas que fueron retiradas. Los controles comprueban formato y referencias. Pueden recuperar un paso sin aceptar la respuesta inválida, o detener la revisión ante un fallo de conexión o una entrada no válida. No prueban exactitud jurídica. La última evidencia histórica del vídeo muestra seis etapas completas, 680,041 segundos y tres propuestas retiradas. No se debe atribuir esta inferencia a la versión visual nueva.
 
 ## Entrega académica
 
