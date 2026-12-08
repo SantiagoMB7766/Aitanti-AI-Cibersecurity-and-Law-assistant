@@ -160,6 +160,9 @@ def academic_package():
         "docs/GUIA_CLASE.md", "docs/Guia_del_equipo.pdf", "docs/COTEJO_NHAD.md",
         "docs/VALIDACION.md", "docs/ESTADO_ENTREGA.md", "README.md",
         "evidencias/historico/inferencia_48112277383.json",
+        "EMPEZAR_AQUI.txt", "LEEME_MAC.txt", "docs/COMANDOS_WINDOWS.txt",
+        "CASO_CLASE_AL032.json", "Caso_AL-026.json", "docs/RESOLUCION_REFERENCIA_AL026.md",
+        "descargables/APOLO_Mac.zip", "descargables/APOLO_Windows.zip",
     ]
     target = ROOT / "descargables/Entrega_Academica_APOLO.zip"
     frames = sorted((ROOT / "capturas_video").glob("*.png"))

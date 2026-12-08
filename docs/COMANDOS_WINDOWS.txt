@@ -1,0 +1,42 @@
+APOLO LAW FIRM — WINDOWS (PowerShell)
+
+Requisitos: Windows, Git, Python 3.10+ y Ollama para el modo IA.
+No se necesita ejecutar PowerShell como administrador ni desactivar la seguridad.
+Abrir PowerShell. Pegar cada línea y pulsar Intro.
+
+PRIMERA VEZ (si la carpeta no existe):
+cd $HOME
+git clone https://github.com/SantiagoMB7766/Aitanti-AI-Cibersecurity-and-Law-assistant.git APOLO-Law-Firm
+cd APOLO-Law-Firm
+
+SI YA EXISTE LA CARPETA (no volver a clonar):
+cd "$HOME\APOLO-Law-Firm"
+git switch main
+git pull --ff-only
+
+PRUEBA RÁPIDA, SIN IA:
+.\INICIAR_APOLO.cmd
+Abrir http://127.0.0.1:8765 si el navegador no se inicia.
+Seleccionar AL-032 y el modo de reglas. Pulsar Ejecutar revisión.
+Verificar la cabecera azul y las seis tarjetas en español; abrir cada tarjeta.
+Esta prueba NO ejecuta IA generativa. Detener con Ctrl+C.
+
+PRUEBA GENERATIVA:
+Abrir Ollama desde el menú Inicio y mantenerlo activo.
+ollama list
+.\PREPARAR_MODELO.cmd
+Se prepara qwen2.5:3b y se abre APOLO. Elegir AL-032, IA local y Ejecutar revisión.
+No cerrar PowerShell. La primera descarga necesita internet. Una revisión puede
+tardar varios minutos. Si Ollama no responde, abrir otra PowerShell y ejecutar
+ollama serve (solo si no existe un servicio en marcha), y repetir ollama list.
+
+ALTERNATIVA SIN CLONAR:
+Extraer descargables/APOLO_Windows.zip y abrir APOLO_Windows.exe.
+Elegir 1 para preparar el modelo o 2 para abrir la aplicación.
+Si el EXE sin firma es bloqueado, utilizar la instalación desde GitHub anterior.
+
+SIGUIENTES VECES:
+cd "$HOME\APOLO-Law-Firm"
+.\INICIAR_APOLO.cmd
+
+Datos ficticios únicamente. El informe no autoriza la firma de un contrato.

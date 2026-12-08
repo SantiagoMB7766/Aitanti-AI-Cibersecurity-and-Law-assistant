@@ -6,7 +6,7 @@ Revisión de contratos empresariales con seis agentes de IA locales. Proyecto ac
 
 | Archivo | Uso |
 |---|---|
-| [Entrega académica completa — ZIP](descargables/Entrega_Academica_APOLO.zip?raw=true) | Presentación, memoria, vídeo, guía, instrucciones y evidencias para el profesor |
+| [Entrega académica completa — ZIP](descargables/Entrega_Academica_APOLO.zip?raw=true) | Todo en un archivo: presentación, memoria, vídeo, guías, comandos, casos, evidencias y paquetes Mac/Windows |
 | [Windows 64 bits — ZIP con ejecutable](descargables/APOLO_Windows.zip?raw=true) | Extraer y abrir `APOLO_Windows.exe` |
 | [Mac — ZIP con lanzadores](descargables/APOLO_Mac.zip?raw=true) | Extraer y abrir `PREPARAR_APOLO_MAC.command` |
 | [Guía del equipo (PDF)](docs/Guia_del_equipo.pdf?raw=true) | Instalación, campos, casos, seis agentes y defensa |
@@ -48,6 +48,10 @@ bash INICIAR_APOLO_MAC.command --prepare
 La última orden comprueba y descarga el modelo si falta y abre la interfaz. No cerrar Terminal. Si no abre el navegador, visitar http://127.0.0.1:8765. Para volver a iniciar: `cd ~/Desktop/APOLO-Law-Firm && bash INICIAR_APOLO_MAC.command`. Para actualizar con el programa cerrado: `git pull --ff-only`. No desactivar Gatekeeper ni usar sudo. El nombre del repositorio remoto se mantiene por motivos históricos.
 
 [Guía sencilla de preparación y entrega](docs/GUIA_CLASE.md).
+
+## Windows: instalar desde PowerShell
+
+Consultar [comandos completos de Windows](docs/COMANDOS_WINDOWS.txt). Para el grupo, abrir primero [EMPEZAR_AQUI.txt](EMPEZAR_AQUI.txt) dentro del ZIP; incluye el orden de preparación y reparto propuesto.
 
 ## Realizar una prueba
 

@@ -33,7 +33,10 @@ class Packages(unittest.TestCase):
                  "Demo_APOLO.mp4", "Demostracion_interactiva.html", "Instrucciones_agentes.txt",
                  "esquemas_agentes.json", "docs/GUIA_CLASE.md", "docs/Guia_del_equipo.pdf",
                  "docs/COTEJO_NHAD.md", "docs/VALIDACION.md", "docs/ESTADO_ENTREGA.md",
-                 "README.md", "evidencias/historico/inferencia_48112277383.json")
+                 "README.md", "evidencias/historico/inferencia_48112277383.json",
+                 "EMPEZAR_AQUI.txt", "LEEME_MAC.txt", "docs/COMANDOS_WINDOWS.txt",
+                 "CASO_CLASE_AL032.json", "Caso_AL-026.json", "docs/RESOLUCION_REFERENCIA_AL026.md",
+                 "descargables/APOLO_Mac.zip", "descargables/APOLO_Windows.zip")
         with ZipFile(ROOT/"descargables/Entrega_Academica_APOLO.zip") as z:
             self.assertIsNone(z.testzip())
             captures = [n for n in z.namelist() if n.startswith("capturas/") and n.endswith(".png")]
