@@ -17,7 +17,7 @@ Revisión de la presentación docente «Vuestro enjambre de agentes», caso prá
 | Al menos un bot por persona | datos_proyecto.json, Instrucciones_agentes.txt | Seis agentes para cinco integrantes; confirmar reparto oral |
 | Enjambre conectado | colmena.py, esquemas_agentes.json, visor histórico | Cubierto: intercambio JSON, validación y parada ante fallo persistente |
 | Ocho puntos de cada bot | Instrucciones_agentes.txt, memoria y presentación | Una diapositiva y ficha por agente; preparar defensa individual |
-| Qué no funcionó y riesgos | docs/VALIDACION.md, evidencias/historico/ | Errores reales documentados; diapositiva específica de evaluación |
+| Qué no funcionó y riesgos | docs/VALIDACION.md y archivo histórico de Git | Errores reales documentados; diapositiva específica de evaluación |
 | Evidencia de uso | Actions, trazas, capturas, vídeo y visor | Cubierto para revisiones históricas; no atribuirlas a otra revisión |
 | Datos ficticios y fuentes autorizadas | datos_proyecto.json, README, política ficticia | Cubierto en casos incluidos; no introducir datos reales |
 | Sin obligación de pago | Python, Node, Ollama, Qwen2.5 local | No API comercial; explicar hardware, electricidad y descarga |
@@ -45,6 +45,6 @@ Los cinco integrantes ya figuran en los materiales. El grupo debe acordar el rep
 
 ## Materiales finales
 
-[Guía de preparación interna](Guia_del_equipo.pdf) (reparto elegido por el grupo). [Visor de la décima ejecución](../Demostracion_interactiva.html), autónomo y sin conexión. El vídeo de entrega dura 70 segundos y reproduce la traza histórica en la interfaz actual. La presentación tiene 14 diapositivas; la guía interna, 9 páginas. La cuarta evaluación y su fallo están descritos en memoria y presentación.
+[Guía de preparación interna](Guia_del_equipo.pdf) (reparto elegido por el grupo). [Visor de la décima ejecución](../Demostracion_interactiva.html), autónomo y sin conexión. El vídeo de entrega dura 70 segundos y reproduce la traza histórica en la interfaz actual. La presentación tiene 14 diapositivas; la guía interna explica los seis agentes y el ensayo. La cuarta evaluación y su fallo están descritos en memoria y presentación.
 
 [Presentación](../Presentacion_Apolo_Law_Firm.pdf) · [Memoria](../Memoria_Apolo_Law_Firm.pdf) · [Vídeo](../Demo_APOLO.mp4) · [Traza de la décima ejecución](../evidencias/historico/inferencia_48112277383.json).

@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verificar integridad y separar evidencias anteriores
+      - name: Verificar integridad y limpiar resultados locales
         run: |
           sha256sum -c MANIFIESTO_SHA256.txt
           rm -f pruebas_colmena.json pruebas_interfaz.json

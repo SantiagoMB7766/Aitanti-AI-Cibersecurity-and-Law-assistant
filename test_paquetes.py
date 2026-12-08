@@ -27,5 +27,19 @@ class Packages(unittest.TestCase):
                 self.assertEqual(z.read(info),(ROOT/name).read_bytes(),name)
                 if name.endswith(".command"):
                     self.assertTrue(info.external_attr>>16 & 0o111)
+    def test_academic_delivery(self):
+        files = ("Presentacion_Apolo_Law_Firm.pptx", "Presentacion_Apolo_Law_Firm.pdf",
+                 "Memoria_Apolo_Law_Firm.docx", "Memoria_Apolo_Law_Firm.pdf",
+                 "Demo_APOLO.mp4", "Demostracion_interactiva.html", "Instrucciones_agentes.txt",
+                 "esquemas_agentes.json", "docs/GUIA_CLASE.md", "docs/Guia_del_equipo.pdf",
+                 "docs/COTEJO_NHAD.md", "docs/VALIDACION.md", "docs/ESTADO_ENTREGA.md",
+                 "README.md", "evidencias/historico/inferencia_48112277383.json")
+        with ZipFile(ROOT/"descargables/Entrega_Academica_APOLO.zip") as z:
+            self.assertIsNone(z.testzip())
+            captures = [n for n in z.namelist() if n.startswith("capturas/") and n.endswith(".png")]
+            self.assertEqual(len(captures),10)
+            self.assertEqual(set(z.namelist()),set(files)|set(captures))
+            for name in files:
+                self.assertEqual(z.read(name),(ROOT/name).read_bytes(),name)
 if __name__=="__main__":
     unittest.main()

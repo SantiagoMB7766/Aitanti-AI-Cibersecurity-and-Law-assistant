@@ -4,6 +4,7 @@ Requiere herramientas de desarrollo (no necesarias para ejecutar APOLO):
 Go, LibreOffice, ffmpeg, Python con playwright, python-pptx, python-docx, reportlab y Pillow.
 No llama a Ollama ni modifica trazas históricas.
 """
+import argparse
 import hashlib
 from pathlib import Path
 import re
@@ -149,6 +150,9 @@ def packages():
                 else: data = old.read(name)
                 new.writestr(info, data)
         shutil.copyfile(target, path)
+    academic_package()
+
+def academic_package():
     materials = [
         "Presentacion_Apolo_Law_Firm.pptx", "Presentacion_Apolo_Law_Firm.pdf",
         "Memoria_Apolo_Law_Firm.docx", "Memoria_Apolo_Law_Firm.pdf", "Demo_APOLO.mp4",
@@ -157,13 +161,26 @@ def packages():
         "docs/VALIDACION.md", "docs/ESTADO_ENTREGA.md", "README.md",
         "evidencias/historico/inferencia_48112277383.json",
     ]
-    with ZipFile(ROOT / "descargables/Entrega_Academica_APOLO.zip", "w", ZIP_DEFLATED, compresslevel=6) as z:
+    target = ROOT / "descargables/Entrega_Academica_APOLO.zip"
+    frames = sorted((ROOT / "capturas_video").glob("*.png"))
+    if frames:
+        assert len(frames) == 10, "Capturas incompletas"
+        captures = {"capturas/" + frame.name: frame.read_bytes() for frame in frames}
+    else:
+        with ZipFile(target) as old:
+            captures = {name: old.read(name) for name in old.namelist()
+                        if name.startswith("capturas/") and name.endswith(".png")}
+        assert len(captures) == 10, "El ZIP anterior no contiene las diez capturas"
+    tmp = target.with_suffix(".tmp")
+    with ZipFile(tmp, "w", ZIP_DEFLATED, compresslevel=6) as z:
         for name in materials:
             z.write(ROOT / name, name)
-        for frame in sorted((ROOT / "capturas_video").glob("*.png")):
-            z.write(frame, "capturas/" + frame.name)
-    with ZipFile(ROOT / "descargables/Entrega_Academica_APOLO.zip") as z:
+        for name, data in sorted(captures.items()):
+            z.writestr(name, data)
+    with ZipFile(tmp) as z:
         assert z.testzip() is None
+        assert set(z.namelist()) == set(materials) | set(captures)
+    tmp.replace(target)
 
 def manifest():
     tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).decode().split("\0")
@@ -175,11 +192,17 @@ def manifest():
     ), encoding="utf-8")
 
 if __name__ == "__main__":
-    run("python", "capturar_video.py")
-    update_slides()
-    guide()
-    video()
-    packages()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--solo-zip", action="store_true", help="Sin cambiar vídeo, presentación ni ejecutables")
+    args = parser.parse_args()
+    if args.solo_zip:
+        academic_package()
+    else:
+        run("python", "capturar_video.py")
+        update_slides()
+        guide()
+        video()
+        packages()
     manifest()
     run("python", "test_paquetes.py")
-    print("Materiales regenerados; revisar visualmente PDF y presentación antes de entregar.")
+    print("Paquete verificado; revisar visualmente los materiales antes de entregar.")

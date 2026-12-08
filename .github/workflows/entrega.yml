@@ -1,0 +1,64 @@
+name: Materiales de entrega APOLO
+on:
+  push:
+    branches: ['apolo/limpieza-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  actualizar-zip:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Sincronizar entrega y manifiesto
+        run: |
+          python reconstruir_entrega.py --solo-zip
+          sha256sum -c MANIFIESTO_SHA256.txt
+          git add -- descargables/Entrega_Academica_APOLO.zip MANIFIESTO_SHA256.txt
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Sincronizar ZIP y manifiesto tras la limpieza'
+          git push origin HEAD
+  regenerar:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Preparar herramientas
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libreoffice-impress libreoffice-writer ffmpeg poppler-utils
+          python -m pip install playwright==1.51.0 python-pptx reportlab Pillow
+          browser="$(command -v google-chrome || command -v chromium || true)"
+          if [ -n "$browser" ]; then
+            echo "APOLO_CHROMIUM=$browser" >> "$GITHUB_ENV"
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Regenerar y comprobar
+        run: |
+          python reconstruir_entrega.py
+          sha256sum -c MANIFIESTO_SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apolo-materiales-revisables
+          path: |
+            Presentacion_Apolo_Law_Firm.pptx
+            Presentacion_Apolo_Law_Firm.pdf
+            Memoria_Apolo_Law_Firm.docx
+            Memoria_Apolo_Law_Firm.pdf
+            docs/Guia_del_equipo.pdf
+            Demo_APOLO.mp4
+            descargables/*.zip
+            MANIFIESTO_SHA256.txt
